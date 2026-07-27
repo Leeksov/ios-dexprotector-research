@@ -1,0 +1,32 @@
+# --- Proprietary target material — never commit ---
+# Mach-O binaries / frameworks / IPAs
+*.ipa
+*.app/
+*.framework/
+ios_runtime
+Revolut
+**/Payload/**
+# IDA databases and decompiler output
+*.i64
+*.idb
+*.til
+*.nam
+*.id0
+*.id1
+*.id2
+# Decompiled / deflattened corpus (derivative of proprietary code)
+validation_f5_*/
+**/decompiled/
+**/decoded_records/
+decoded_records.*
+*.suspicious_strings.txt
+full_ipa*/
+
+# --- Local / generated ---
+__pycache__/
+*.pyc
+.DS_Store
+out/
+*.log
+.venv/
+venv/

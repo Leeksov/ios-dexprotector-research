@@ -1,0 +1,739 @@
+{
+  "summary": {
+    "total_svcs": 39,
+    "functions": {
+      "null": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": false
+      },
+      "0x11AA88": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0x7146C": {
+        "count": 3,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0x85D4C": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0x86C90": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0x87974": {
+        "count": 14,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0x8AE18": {
+        "count": 8,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": false
+      },
+      "0xE5C58": {
+        "count": 4,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": false
+      },
+      "0xE7A0C": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": false
+      },
+      "0xEC690": {
+        "count": 1,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": true
+      },
+      "0xECBA8": {
+        "count": 4,
+        "syscalls": [
+          "runtime"
+        ],
+        "all_runtime_decoded": false
+      }
+    }
+  },
+  "sites": [
+    {
+      "svc": "0x79950",
+      "func": "0x7146C",
+      "func_name": "rasp_csops_sysctl_core",
+      "x16": {
+        "disasm": "LDR             X16, [X19,#0x3F8]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x3E0]",
+        "X1": "LDR             X1, [X19,#0x408]",
+        "X2": "LDR             X2, [X19,#0x3E8]",
+        "X3": "LDR             X3, [X19,#0x3F0]",
+        "X4": "LDR             X4, [X19,#0x420]"
+      }
+    },
+    {
+      "svc": "0x79AF8",
+      "func": "0x7146C",
+      "func_name": "rasp_csops_sysctl_core",
+      "x16": {
+        "disasm": "LDR             X16, [X19,#0x568]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x578]",
+        "X1": "LDR             X1, [X19,#0x590]",
+        "X2": "LDR             X2, [X19,#0x560]",
+        "X3": "LDR             X3, [X19,#0x598]"
+      }
+    },
+    {
+      "svc": "0x7B184",
+      "func": "0x7146C",
+      "func_name": "rasp_csops_sysctl_core",
+      "x16": {
+        "disasm": "LDR             X16, [X19,#0x4E8]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x4F8]",
+        "X1": "LDR             X1, [X19,#0x510]",
+        "X2": "LDR             X2, [X19,#0x4E0]"
+      }
+    },
+    {
+      "svc": "0x85F48",
+      "func": "0x85D4C",
+      "func_name": "rasp_sysctl_kern_proc",
+      "x16": {
+        "disasm": "LDP             X16, X1, [X29,#var_C0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDUR            X0, [X29,#var_E0]",
+        "X2": "LDP             X2, X3, [X29,#var_D8]",
+        "X4": "LDP             X4, X8, [X29,#var_B0]"
+      }
+    },
+    {
+      "svc": "0x87058",
+      "func": "0x86C90",
+      "func_name": "rasp_sysctlbyname_check",
+      "x16": {
+        "disasm": "AND             X16, X8, #0xFFFF",
+        "mnem": "AND",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X1": "LDP             X1, X0, [X19,#0x60]",
+        "X2": "LDP             X2, X3, [X19,#0x70]",
+        "X4": "LDP             X4, X5, [X19,#0x80]"
+      }
+    },
+    {
+      "svc": "0x87B70",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x210]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x208]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x87D98",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0x170]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x168]",
+        "X1": "MOV             X1, X8; a2",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x881B8",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0x80]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x78]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x88454",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0x120]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x118]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x88ED4",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x3A0]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x398]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x89210",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0x1C0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x1B8]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x895A0",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X19,#0x68]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x60]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x898BC",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X19,#0x18]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x10]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x89DA8",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x2B0]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x2A8]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x89F14",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x350]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x348]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x8A1C4",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x300]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x2F8]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x8A538",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0xD0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0xC8]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x8AA78",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x260]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x258]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x8ACB0",
+      "func": "0x87974",
+      "func_name": "jb_access_path_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X26,#0x30]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x28]",
+        "X2": "CMP             X2, X23"
+      }
+    },
+    {
+      "svc": "0x8B014",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0xF0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0xE8]"
+      }
+    },
+    {
+      "svc": "0x8B338",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0x1E0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0x1D8]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8B7B0",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x80]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8B828",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0x50]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0x48]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8BBF0",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": null,
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": false,
+      "args": {
+        "X0": "LDR             X0, [X19,#0x28]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8BEC8",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0xA0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0x98]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8C7E0",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0x190]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0x188]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0x8CB04",
+      "func": "0x8AE18",
+      "func_name": "jb_access_path_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X20,#0x140]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X20,#0x138]",
+        "X2": "CMP             X2, X24"
+      }
+    },
+    {
+      "svc": "0xE5F24",
+      "func": "0xE5C58",
+      "func_name": "jb_filesystem_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0x1C0]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0xF0]",
+        "X2": "CMP             X2, X22"
+      }
+    },
+    {
+      "svc": "0xE6824",
+      "func": "0xE5C58",
+      "func_name": "jb_filesystem_scan_1",
+      "x16": {
+        "disasm": "LDR             X16, [X26,#0xA8]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X26,#0x70]",
+        "X1": "LDR             X1, [X26,#0x98]",
+        "X2": "CMP             X2, X22"
+      }
+    },
+    {
+      "svc": "0xE7200",
+      "func": "0xE5C58",
+      "func_name": "jb_filesystem_scan_1",
+      "x16": {
+        "disasm": "LDP             X16, X0, [X26]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X1": "LDR             X1, [X26,#0x18]",
+        "X2": "CMP             X2, X22"
+      }
+    },
+    {
+      "svc": "0xE7864",
+      "func": "0xE5C58",
+      "func_name": "jb_filesystem_scan_1",
+      "x16": null,
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": false,
+      "args": {
+        "X0": "LDP             X0, X1, [X26,#0xF0]",
+        "X1": "LDR             X1, [X26,#0x1B8]",
+        "X2": "CMP             X2, X9"
+      }
+    },
+    {
+      "svc": "0xE82C0",
+      "func": "0xE7A0C",
+      "func_name": "rasp_setpgid_check",
+      "x16": null,
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": false,
+      "args": {
+        "X0": "LDUR            X0, [X29,#var_E8]",
+        "X1": "LDP             X1, X8, [X29,#var_E0]",
+        "X2": "CMP             X2, X22"
+      }
+    },
+    {
+      "svc": "0xECA48",
+      "func": "0xEC690",
+      "func_name": "obf_sysctl_wrapper",
+      "x16": {
+        "disasm": "LDP             X16, X9, [X29,#var_A8]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDUR            X0, [X29,#var_D0]",
+        "X2": "LDP             X2, X3, [X29,#var_C8]",
+        "X4": "LDP             X4, X5, [X29,#var_B8]"
+      }
+    },
+    {
+      "svc": "0xED130",
+      "func": "0xECBA8",
+      "func_name": "jb_filesystem_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X0, [X27,#0x20]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X1": "LDP             X1, X8, [X27,#0x30]",
+        "X2": "CMP             X2, X28"
+      }
+    },
+    {
+      "svc": "0xEDF78",
+      "func": "0xECBA8",
+      "func_name": "jb_filesystem_scan_2",
+      "x16": null,
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": false,
+      "args": {
+        "X0": "LDP             X0, X1, [X27,#0x128]"
+      }
+    },
+    {
+      "svc": "0xEE764",
+      "func": "0xECBA8",
+      "func_name": "jb_filesystem_scan_2",
+      "x16": {
+        "disasm": "LDP             X16, X8, [X27,#0xD8]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X27,#0x90]",
+        "X1": "LDR             X1, [X27,#0xC0]",
+        "X2": "CMP             X2, X28"
+      }
+    },
+    {
+      "svc": "0xEE8B4",
+      "func": "0xECBA8",
+      "func_name": "jb_filesystem_scan_2",
+      "x16": {
+        "disasm": "LDR             X16, [X27,#0x208]",
+        "mnem": "LDR",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [X27,#0x128]",
+        "X2": "CMP             X2, X28"
+      }
+    },
+    {
+      "svc": "0x11ABA8",
+      "func": "0x11AA88",
+      "func_name": "rasp_sysctl_check",
+      "x16": {
+        "disasm": "LDP             X16, X1, [SP,#0x110+var_D0]",
+        "mnem": "LDP",
+        "imm": null
+      },
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": true,
+      "args": {
+        "X0": "LDR             X0, [SP,#0x110+var_E8]",
+        "X2": "LDP             X2, X3, [SP,#0x110+var_E0]",
+        "X4": "LDR             X4, [SP,#0x110+var_B8]"
+      }
+    },
+    {
+      "svc": "0x132044",
+      "func": null,
+      "func_name": null,
+      "x16": null,
+      "sysno": null,
+      "syscall": null,
+      "x16_runtime_decoded": false,
+      "args": {}
+    }
+  ]
+}
