@@ -1,0 +1,7 @@
+# offline tooling
+unicorn>=2.0
+capstone>=5.0
+lief>=0.14
+cryptography>=41      # bench TLS/CT fakes, static_decrypt (AES-GCM/CTR, HKDF)
+pycryptodome>=3.19    # white-box model / DFA helpers
+chomper==0.3.8        # test bench (needs an iOS rootfs, see docs/11-test-bench.md)
