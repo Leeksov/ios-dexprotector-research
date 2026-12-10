@@ -48,6 +48,10 @@ legacy/             v1 of this repo (Hex-Rays microcode deflattener, older notes
 
 ## Setup
 
+The expected input is the decrypted Revolut 10.159 (33817) bundle listed in
+the [README](../README.md#target); verify `ios_runtime` with
+`shasum -a 256` before running the tools.
+
 ```bash
 python3 -m pip install -r requirements.txt
 export DP_BIN=/path/to/Frameworks/ios_runtime.framework/ios_runtime

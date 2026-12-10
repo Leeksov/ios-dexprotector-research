@@ -1,8 +1,8 @@
 # DexProtector iOS runtime: reverse engineering
 
 Reverse engineering of `ios_runtime.framework`, the iOS runtime component of
-DexProtector (Licel), build `20261106-202612031342`, as shipped in a production
-fintech app. The repository contains the deobfuscation tooling, static
+DexProtector (Licel), build `20261106-202612031342`, as shipped in the Revolut
+iOS app 10.159 (see [Target](#target)). The repository contains the deobfuscation tooling, static
 decryptors for every protected section, the extracted white-box AES key, a
 complete inventory of the RASP checks, and an emulation bench that runs the
 binary and triggers each check individually.
@@ -44,6 +44,33 @@ flowchart TB
     FL --> TEL["telemetry to licelus.com"]
     FL --> API["RtcStatus API, getJWT:"]
 ```
+
+## Target
+
+All results come from one specific build. To reproduce them, use the same
+build and check the hashes.
+
+| | |
+|---|---|
+| App | Revolut (`com.revolut.revolut`) |
+| Version | 10.159 (build 33817), App Store |
+| Minimum iOS | 15.0 (built with Xcode 27.1, iPhoneOS 27.1 SDK) |
+| Protector | DexProtector, `com.licel.dexprotector:20261106-202612031342` |
+| Analysed file | `Revolut.app/Frameworks/ios_runtime.framework/ios_runtime` |
+
+| File | Size | SHA-256 | UUID (arm64) |
+|---|---|---|---|
+| `Frameworks/ios_runtime.framework/ios_runtime` | 3 387 776 | `f5609545ee85e600407882e05e74a2bc03baa25036ff835af9f111c2af7ee380` | `4D443FA6-8521-38FA-A5D6-9B6A106357AB` |
+| `Revolut` (main executable) | 281 836 912 | `19f2511fb9a8f9d01724faf2d4910c1bd76fc9c4500899c233dde233c85fa04c` | `2721D5B7-CF12-3246-88A7-8D65DDBCD4FE` |
+
+The App Store binaries are FairPlay-encrypted. The analysis needs a decrypted
+copy (`cryptid 0`), for example one dumped from a device you own with
+`frida-ios-dump`, `bagbak` or a similar tool. The bundle HMAC check
+([10](docs/10-integrity-blob.md)) can only be reproduced offline with decrypted
+binaries, because it hashes the plaintext `__text` of every image in the bundle.
+
+Other versions of the app ship other DexProtector builds; addresses, salts,
+keys and table offsets in this repository will differ.
 
 ## Main findings
 

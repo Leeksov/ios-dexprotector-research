@@ -1,8 +1,9 @@
 # Architecture
 
 `ios_runtime.framework` is the iOS runtime of DexProtector (Licel).
-It is shipped inside the protected app (here: a large fintech app), linked by
-the main executable, and does all of its work at load time and from background
+It is shipped inside the protected app (here: Revolut 10.159, build 33817; see
+the Target section of the [README](../README.md#target)), linked by the main
+executable, and does all of its work at load time and from background
 timers. It exports nothing useful to the host app except a tiny ObjC status API.
 
 | | |
