@@ -1,0 +1,15 @@
+{
+  "build": "20261106-202612031342",
+  "note": "Library code in __text of the analysed build, used by the coverage report and the pattern scan. Ranges are [start, end) image addresses. Functions named lib_* or containing 'mbedtls' are library code anywhere.",
+  "ranges": [
+    ["0x10d0bc", "0x12eea4", "mbedTLS"],
+    ["0x147b88", "0x191074", "Licel Alice SDK"],
+    ["0x199ee4", "0x19ad74", "Licel Alice SDK"],
+    ["0x1366a0", "0x136dd8", "libc-like"]
+  ],
+  "name_rules": [
+    ["mbedtls", "mbedTLS"],
+    ["compilerrt", "compiler-rt"],
+    ["lib_wb_", "white-box"]
+  ]
+}

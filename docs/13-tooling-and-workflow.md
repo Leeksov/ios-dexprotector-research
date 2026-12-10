@@ -49,11 +49,15 @@ tools/
   whitebox/         white-box AES analysis + model
   netcfg/           runtime-config TLV builder
   bench/            Chomper test bench
+  telemetry/        telemetry capture, decoder, nanopb descriptor extraction
+  audit/            coverage audit (coverage/) and string-less pattern scan (patterns/)
+  checks/           documentation checks
 data/
   build/            build files (located addresses), reference names and signatures
   decrypted/        plaintext virtual sections
   maps/             GOT map, strings, ObjC names, SVC table, WB keys/matrix, cfstrings
   idb/              IDB patch log, reverted patches, rename list
+  audit/            coverage-audit inputs: library ranges, manual classification
   bench/            result matrices
 legacy/             v1 of this repo (Hex-Rays microcode deflattener, older notes)
 ```
@@ -242,6 +246,63 @@ Observations from the second build:
 
 The located values for this build are in
 [`data/build/20261202-202612031548.json`](../data/build/20261202-202612031548.json).
+
+## Verification scripts
+
+Each number in the write-up that comes from an analysis run can be reproduced with
+one of the scripts below. They read paths from `tools/dpenv.py` (`DP_BIN`, `DP_WORK`)
+and addresses from the build file (`tools/dpbuild.py`); output goes to `$DP_WORK`.
+Scripts with `--check` compare their result with the document and exit non-zero on a
+difference.
+
+| Script | Checks | Claims |
+|---|---|---|
+| `audit/coverage/ida_functions.py` (IDA) | exports every IDB function with code / data references, system instructions and imports; resumable, rerun until `state.json` says done | [12](12-coverage.md) section 1 |
+| `audit/coverage/dataptrs.py` | function pointers in `__DATA` from the rebase opcodes, grouped by the table that references them | 192 data pointers |
+| `audit/coverage/reach.py` | reachability from constructors, `__interpose` and ObjC method IMPs over direct, address-taken and table edges | 1 148 reachable |
+| `audit/coverage/report.py --check docs/12-coverage.md` | stubs, separators, library split, protector functions, SVC functions, inventory lookup in `docs/` | 2 111 / 223 / 651 / 1 148 / 89 / 814 / 334 |
+| `audit/patterns/funcs.py` | function list without IDA (`LC_FUNCTION_STARTS`, else the locator's scanner; `--ida` takes the IDA export) | |
+| `audit/patterns/scan.py` | capstone pass over original and patched `__text`: system instructions, Mach traps, exclusive-monitor probes, constants, decoded compares | [12](12-coverage.md) section 2 |
+| `emu/config_map.py --check docs/07-config.md` | emulates `dp_parse_config_tlv` on the original bytes and diffs the cfg struct per tag | tag table in [07](07-config.md) |
+| `telemetry/pb_extract.py` | finds the nanopb `pb_msgdesc_t` descriptors in `__DATA,__const` | 24 messages |
+| `telemetry/pbdesc.py --check` | decodes the descriptors and compares field numbers, labels, widths and submessage types with `dexprotector_telemetry.proto` | [15](15-telemetry-format.md) schema |
+| `ida/audit_heads.py` (IDA) | every flattening head patch overwrote a dispatcher-head instruction, is applied, and matches the original byte | [04](04-obfuscation.md) |
+| `bench/matrix.py`, `bench/entry_table.py` | rebuild both tables of `data/bench/results_network.md` from the runs of `bench/runnet.sh` | [08](08-network-module.md) |
+| `checks/check_docs.py` | Mermaid blocks render, relative links and anchors resolve, style rules (no emoji, em dashes, Cyrillic, local paths) | all docs |
+
+```bash
+export DP_BIN=/path/to/ios_runtime DP_WORK=work
+# coverage (after ida_functions.py has written $DP_WORK/audit/coverage/funcs/)
+python3 tools/audit/coverage/dataptrs.py
+python3 tools/audit/coverage/reach.py
+python3 tools/audit/coverage/report.py --check docs/12-coverage.md
+# pattern scan, config map, telemetry schema
+python3 tools/audit/patterns/scan.py
+python3 tools/emu/config_map.py --check docs/07-config.md
+python3 tools/telemetry/pb_extract.py && python3 tools/telemetry/pbdesc.py --check -q
+# docs (mermaid-cli from --mmdc, $MMDC, PATH or npx)
+python3 tools/checks/check_docs.py
+```
+
+Inside IDA:
+
+```python
+import os; os.environ["DP_TOOLS"] = "/path/to/repo/tools"
+exec(open(os.environ["DP_TOOLS"] + "/audit/coverage/ida_functions.py").read())   # repeat until done
+exec(open(os.environ["DP_TOOLS"] + "/ida/audit_heads.py").read())
+```
+
+Results on build `20261106-202612031342`:
+
+| Script | Result |
+|---|---|
+| `ida_functions.py` | run on a new IDA 9.5 database of the binary (auto-analysis, then the patch log applied as in [Setup](#setup)): 2 111 functions, the same as the working database |
+| `report.py --check` | all counts of [12](12-coverage.md) section 1 match, including 40 `SVC` sites; every function of class CHECK is named in [05](05-detections.md) |
+| `scan.py` | original and patched bytes give the same counts: 40 `SVC` in 12 functions, `MRS` / `MSR` / `ISB` in 2 functions, 5 `LDAXR` with 1 exclusive-monitor probe, 608 `BRK` / 608 `UDF` / 0 `HLT`, no Mach traps, no Mach-O magic immediates; on the patched bytes the decoded Mach-O compares are in `rasp_check_main_exe_cryptid` and `dp_rebind_image`, the instruction-byte compares in `rasp_check_avcapture_imp_inline_hook` and `rasp_check_code_integrity` |
+| `config_map.py --check` | 35 tags, cfg offsets equal to [07](07-config.md) |
+| `pbdesc.py --check` | 24 descriptors, 24 messages, no difference to the schema |
+| `audit_heads.py` | 121 head patches (7 reverted ones skipped): 115 replaced the state `LDR W`, 6 the `SUB Xn, X29, #k` that addresses the state slot; all applied, all equal to the original bytes in the log, all keep a reachable predecessor |
+| `entry_table.py` | reproduces the second table of `data/bench/results_network.md` from the stored runs |
 
 ## Notes
 

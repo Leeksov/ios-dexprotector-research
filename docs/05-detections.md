@@ -101,6 +101,9 @@ macOS 11). Several checks enforce only on that branch.
 Aggregated reaction (dispatcher `0x3FF20`): any JB-04…13 hit ⇒ one event
 listing all hits ⇒ block screen with 797 (or wipe if the block screen is off).
 
+JB-09 (`0x104964`, `rasp_check_stub_disabled`, event slot 39) is compiled out
+and always returns 0.
+
 ## Emulator / VM (gate: tag `0x06` = on, startup)
 
 | Id | Function | Indicator | Evt | Reaction |
@@ -156,7 +159,8 @@ Frida/Substrate strings, URL-scheme probes, provisioning-profile / team-id check
 |---|---|---|---|---|
 | INT-03 | `0x9A384` | main executable `LC_ENCRYPTION_INFO(_64).cryptid == 0` (returns 1 = OK) | 0x10 → 773 | 22 |
 | INT-05 | `0x109CAC` / `0x10BEB0` | HMAC-SHA256 of `__TEXT,__text` of every image under the bundle, set membership in tag 0x23 (18 tags), see [10-integrity-blob.md](10-integrity-blob.md) | 0x80 → 750 | 1 |
-| INT-04 | `0x10C518` | Adler-32 of every bundle resource (skips `/_CodeSignature/`, `.lproj/`) snapshot at startup, compared every 2 s | 0x200 → 750 | 20 |
+| INT-04 | `0x10C518` / `0x49E04` | Adler-32 of every bundle resource (skips `/_CodeSignature/`, `.lproj/`) snapshot at startup, compared every 2 s | 0x200 → 750 | 20 |
+| INT-06 | `0x7F8A4` | one-shot `TASK_DYLD_INFO` image walk at startup: looks up `VTee.framework` and `ios_runtime` and checks a section value with `dp_find_section_by_hash` / `dp_read_section_value`; gated by tag `0x26` (off in this build) | - | - |
 
 ## Camera / KYC (InitFunc_1, fast monitor)
 

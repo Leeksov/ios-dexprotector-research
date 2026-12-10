@@ -1,0 +1,179 @@
+{
+ "build": "20261106-202612031342",
+ "note": "Manual classification of reachable non-library functions of the analysed build that the name rules below do not cover (unnamed helpers). Keys are image addresses. Bracketed ids refer to the detection inventory (docs/05-detections.md). A bracket names the chapter or inventory id that documents the function; such entries count as inventoried.",
+ "manual": {
+  "0x16fec": "utility (IOKit string helper for iokit walk)",
+  "0x33560": "alert action block thunk",
+  "0x5529c": "network guard: send() payload parser (HTTP/TLS SNI) [08]",
+  "0x59038": "network guard: send() host extraction [08]",
+  "0x5ba68": "network guard: host/port policy match [08]",
+  "0x60ef4": "block copy helper",
+  "0x60f78": "block dispose helper",
+  "0x62dd4": "block copy helper",
+  "0x62ecc": "block dispose helper",
+  "0x6e910": "network probe: TLS ctx free [08]",
+  "0x6ec60": "network probe: TLS record helper [08]",
+  "0x6f99c": "network probe: TLS handshake step [08]",
+  "0x6fc9c": "network probe: TLS1.3 key schedule [08]",
+  "0x714f8": "network probe: AEAD record crypt [08]",
+  "0x72168": "network probe: buffer append [08]",
+  "0x72710": "network probe: RNG callback (arc4random_buf) [08]",
+  "0x727ec": "network probe: HKDF-expand-label [08]",
+  "0x72dbc": "network guard: string copy [08]",
+  "0x74240": "network guard: PEM key parse for support policy [08]",
+  "0x75d70": "WebView prompt secret bridge IMP [07 tag 0x12, off]",
+  "0x77928": "empty notification block (screenshot) [07 tag 0x14]",
+  "0x77934": "empty notification block (capture) [07 tag 0x14]",
+  "0x77940": "re-mask block [07 tag 0x14]",
+  "0x77e14": "re-mask block [07 tag 0x14]",
+  "0x77ea8": "find key window [07 tag 0x14]",
+  "0x78790": "isKindOfClass UIWindow [07 tag 0x14]",
+  "0x78934": "retry-mask timer [07 tag 0x14]",
+  "0x7962c": "isKindOfClass UIWindow [07 tag 0x14]",
+  "0x7bd74": "network report: event list send [08]",
+  "0x7c050": "network report: NSArray->C strings [08]",
+  "0x7ca64": "network report: free list [08]",
+  "0x7d184": "public-API callback: post report",
+  "0x8ee18": "bootstrap no-op free stub",
+  "0xa6d7c": "whitebox table ptr getter",
+  "0xa6d90": "whitebox table ptr setter",
+  "0x10927c": "qsort cmp (timing median) [JB-15]",
+  "0x137e5c": "bootstrap checksum helper",
+  "0x1380a0": "bootstrap CTR nonce getter",
+  "0x139d2c": "own-image presence gate / section decrypt [INT-05, bootstrap]",
+  "0x13a520": "network probe buffer",
+  "0x13a85c": "network probe buffer",
+  "0x13aa34": "network probe buffer",
+  "0x13ad30": "network probe buffer",
+  "0x13afdc": "network probe buffer",
+  "0x13b378": "network probe buffer",
+  "0x13b5b4": "network probe buffer",
+  "0x13b7f0": "network probe buffer",
+  "0x13bb14": "network probe buffer",
+  "0x13bbf8": "network probe buffer",
+  "0x13bd54": "network probe recv",
+  "0x13c064": "network probe send",
+  "0x13c4bc": "network probe SCT/cert parse [08]",
+  "0x13cfcc": "dyn buffer init",
+  "0x13d1f8": "dyn buffer append",
+  "0x13d688": "dyn buffer append",
+  "0x13db18": "dyn buffer free",
+  "0x13dcf0": "event buffer alloc",
+  "0x145558": "evt varint size",
+  "0x145740": "evt put varint",
+  "0x145c10": "evt size",
+  "0x145e48": "evt put",
+  "0x146bf4": "evt put tag",
+  "0x146e0c": "evt put tag+u16",
+  "0x1471e8": "evt put method id",
+  "0x190e68": "report uuid const",
+  "0x193aa8": "report helper",
+  "0x193b90": "report format",
+  "0x194e08": "report queue push",
+  "0x195174": "report free",
+  "0x1959c0": "report build (callback path)",
+  "0x196008": "net event report send",
+  "0x197170": "report url build",
+  "0x197814": "report send",
+  "0x198774": "report free",
+  "0x198800": "report list free",
+  "0x1988a0": "report list free",
+  "0x198950": "report node free",
+  "0x198c2c": "report list free",
+  "0x198ccc": "report list free",
+  "0x198d7c": "report node free",
+  "0x199064": "report list free",
+  "0x199104": "report list free",
+  "0x1991b4": "report node free",
+  "0x199d54": "report free all"
+ },
+ "name_rules": [
+  [
+   [
+    "rasp_check_",
+    "rasp_memsig",
+    "rasp_scan_",
+    "rasp_dyld_addimage",
+    "rasp_first_run"
+   ],
+   "CHECK"
+  ],
+  [
+   [
+    "rasp_react",
+    "rasp_report",
+    "rasp_evt",
+    "rasp_api_set",
+    "rasp_telemetry",
+    "dp_report",
+    "dp_evt"
+   ],
+   "reaction/reporting"
+  ],
+  [
+   [
+    "rasp_api",
+    "rasp_jwe"
+   ],
+   "public API / attestation"
+  ],
+  [
+   [
+    "rasp_net",
+    "rasp_hook_"
+   ],
+   "network module (config off)"
+  ],
+  [
+   [
+    "rasp_snapshot",
+    "rasp_get_method_imp",
+    "rasp_swizzled",
+    "rasp_create_photo",
+    "rasp_photo_proxy",
+    "rasp_jpeg"
+   ],
+   "check support (camera / swizzle)"
+  ],
+  [
+   [
+    "rasp_env",
+    "rasp_iokit"
+   ],
+   "check support (environment / IOKit)"
+  ],
+  [
+   [
+    "rasp_schedule",
+    "rasp_fast",
+    "rasp_slow",
+    "rasp_main",
+    "rasp_bootstrap",
+    "rasp_cfi"
+   ],
+   "scheduler"
+  ],
+  [
+   [
+    "rasp_"
+   ],
+   "check helper / utility"
+  ],
+  [
+   [
+    "dp_",
+    "hook_",
+    "InitFunc"
+   ],
+   "plumbing"
+  ],
+  [
+   [
+    "+[",
+    "-["
+   ],
+   "ObjC method"
+  ]
+ ],
+ "default": "utility"
+}

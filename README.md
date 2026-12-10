@@ -121,7 +121,7 @@ Full inventory: [docs/05-detections.md](docs/05-detections.md).
 
 ```
 docs/       write-up, 13 chapters
-tools/      locate/  ida/  emu/  decrypt/  whitebox/  netcfg/  bench/  telemetry/
+tools/      locate/  ida/  emu/  decrypt/  whitebox/  netcfg/  bench/  telemetry/  audit/  checks/
 data/       build files (located addresses, names, signatures), decrypted sections, maps (GOT, strings, ObjC, syscalls, white-box keys),
             IDB patch log, bench results, telemetry captures
 legacy/     first iteration (Hex-Rays microcode deflattener, early helpers)
