@@ -1,0 +1,22 @@
+# target material (bring your own)
+target/
+rootfs/
+*.ipa
+*.app/
+ios_runtime
+*.i64
+*.idb
+*.til
+*.nam
+*.id0
+*.id1
+*.id2
+
+# generated
+work/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+*.log

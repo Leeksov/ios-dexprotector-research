@@ -1,0 +1,42 @@
+{
+  "binary": "ios_runtime",
+  "ida_version": "9.4",
+  "architecture": "ARM64",
+  "detected_cff_functions": 208,
+  "cache_version": 5,
+  "cache_functions": 208,
+  "full_ready": 208,
+  "edge_exact": 198,
+  "localized_residual_root": 10,
+  "edge_exact_before_residual_finsel": 196,
+  "residual_finite_selector_gained": 2,
+  "recovered_states": 6013,
+  "direct_case_mappings": 5829,
+  "resolved_case_or_exit": 6013,
+  "f5_success": 208,
+  "f5_failures": 0,
+  "empty_f5_files": 0,
+  "real_f5_confirmed_edge_exact_flippers": ["0xCDCC", "0x10A208"],
+  "residual_finsel_allowlist": ["0xCDCC", "0x10A208"],
+  "preflight_edge_exact_but_real_f5_unsafe": {
+    "0x3CF24": "residual finite selector -> mba.verify() ok but Hex-Rays returns no cfunc; kept localized",
+    "0x7146C": "residual finite selector -> decompiles but degenerate (while(1), ~16KB vs 172KB); kept localized"
+  },
+  "localized_functions": [
+    "0x2640C",
+    "0x32968",
+    "0x34550",
+    "0x38620",
+    "0x3CF24",
+    "0x50E3C",
+    "0x53D74",
+    "0x7146C",
+    "0x7E1C8",
+    "0x123294"
+  ],
+  "notes": [
+    "The residual-finite-selector pass is additive and gated by RESIDUAL_FINSEL_ALLOW; non-allowlisted functions are byte-identical to the original transform.",
+    "Semantic equivalence of the two flippers was confirmed by call/sub/string set comparison against the localized corpus (0 missing).",
+    "Full-corpus manifest not recomputed: headless idat is license-blocked (GUI holds the license), so the 208 corpus was not regenerated through one consistent decompile path. mba.verify() + preflight passed for all 208; real F5 spot-confirmed for the 2 flippers, both big residual functions, all 10 localized, and 196-set controls (0 regressions)."
+  ]
+}
