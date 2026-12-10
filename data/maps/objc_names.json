@@ -1,0 +1,2796 @@
+{
+ "key": "4b7f9173f3e3247d9bee20455450d2be",
+ "ctr_prefix": "649e724a828db4b5",
+ "sections": {
+  "__content7": [
+   {
+    "va": "0xbd4000",
+    "index": 0,
+    "hex": "E80CE39C7FD9A1DB",
+    "name": "BaseDir",
+    "ok": true
+   },
+   {
+    "va": "0xbd4011",
+    "index": 1,
+    "hex": "752480370BEA374A3C225AA42CBA8F10C9D9C6B2DCB50978E663AA57FBE6ECF22E269974DDB1797B30D0",
+    "name": "DEXPROTECTOR_REPLACE_2573_loadRequestDXP:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4066",
+    "index": 2,
+    "hex": "C6EE2FB5E05F84AA37A07047E50E19FE",
+    "name": "DXP_openTwitter",
+    "ok": true
+   },
+   {
+    "va": "0xbd4087",
+    "index": 3,
+    "hex": "F2BF1A21365B214AC69C800FB5D7",
+    "name": "DXP_okPressed",
+    "ok": true
+   },
+   {
+    "va": "0xbd40a4",
+    "index": 4,
+    "hex": "4828FD69B33C142B",
+    "name": "_window",
+    "ok": true
+   },
+   {
+    "va": "0xbd40b5",
+    "index": 5,
+    "hex": "57BCD29D8A514A9F6ED9F5C68A86D4E427BF",
+    "name": "DXP_openInstagram",
+    "ok": true
+   },
+   {
+    "va": "0xbd40da",
+    "index": 6,
+    "hex": "6DFE23868CF2B6ED841220022886AF6CBAE065495472ED2A6E06169AE66728EB",
+    "name": "applicationWillEnterForeground:",
+    "ok": true
+   },
+   {
+    "va": "0xbd411b",
+    "index": 7,
+    "hex": "975CEE0F93AED8CAFA1B358BBD14C4E61E15798F841D3452320C6D",
+    "name": "DXP_showDesignedCrashInfo:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4152",
+    "index": 8,
+    "hex": "D0E604F345517FD53E5DEE46B8BA2954",
+    "name": "bundleWithPath:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4173",
+    "index": 9,
+    "hex": "E25A8DCD924CCDB4EB14E51FBE68B69B54F43C95DFD040B0F8A7C57AA7F51DB81A4A",
+    "name": "DXP_sourceURLForBridgeForReplace:",
+    "ok": true
+   },
+   {
+    "va": "0xbd41b8",
+    "index": 10,
+    "hex": "5A9B1D07E349710BEB076CCB8CF822C5",
+    "name": "connectedScenes",
+    "ok": true
+   },
+   {
+    "va": "0xbd41d9",
+    "index": 11,
+    "hex": "4EE6AA4309D915EA7726185CBD938FAF",
+    "name": "containsString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd41fa",
+    "index": 12,
+    "hex": "A7A65202BE7E7C772041F2DED830F235",
+    "name": "filterWithName:",
+    "ok": true
+   },
+   {
+    "va": "0xbd421b",
+    "index": 13,
+    "hex": "84D383836A4B2B13",
+    "name": "isProxy",
+    "ok": true
+   },
+   {
+    "va": "0xbd422c",
+    "index": 14,
+    "hex": "55E44B1A0AAE306EBC523C777D3A2B2D",
+    "name": "numberWithBool:",
+    "ok": true
+   },
+   {
+    "va": "0xbd424d",
+    "index": 15,
+    "hex": "A34F55508535FD7421474EDD2E43CA0FFBDFCD84D3AD3A",
+    "name": "URLByStandardizingPath",
+    "ok": true
+   },
+   {
+    "va": "0xbd427c",
+    "index": 16,
+    "hex": "43F19F8DC98ACDA0F75DA3F383715D33",
+    "name": "protectionSpace",
+    "ok": true
+   },
+   {
+    "va": "0xbd429d",
+    "index": 17,
+    "hex": "7237F5B0B89C583271F47FB159DB4FA8AA9C1E8A3A623A83400BF26E23FA65",
+    "name": "URLFragmentAllowedCharacterSet",
+    "ok": true
+   },
+   {
+    "va": "0xbd42dc",
+    "index": 18,
+    "hex": "74B8C6DB0E09CB43C0041C7643BC502F",
+    "name": "setBorderColor:",
+    "ok": true
+   },
+   {
+    "va": "0xbd42fd",
+    "index": 19,
+    "hex": "778103D16FC0E33B6F5972",
+    "name": "UTF8String",
+    "ok": true
+   },
+   {
+    "va": "0xbd4314",
+    "index": 20,
+    "hex": "6B6055556B90312659AC13C3780A931A",
+    "name": "setContentMode:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4335",
+    "index": 21,
+    "hex": "97A4A41312891B143A27A798A886ED",
+    "name": "absoluteString",
+    "ok": true
+   },
+   {
+    "va": "0xbd4354",
+    "index": 22,
+    "hex": "337C817FFC18D6DAD671BEF64B5083154DADE5666DC1823C8357F1F8BBC2B191",
+    "name": "stringByAppendingPathComponent:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4395",
+    "index": 23,
+    "hex": "BBD75E8E778F9F551C2B78",
+    "name": "addAction:",
+    "ok": true
+   },
+   {
+    "va": "0xbd43ac",
+    "index": 24,
+    "hex": "E1A330B559CF2F6A7741556520E3136A3FEBD4343DA98D34131707BA3E514651",
+    "name": "stringByRemovingPercentEncoding",
+    "ok": true
+   },
+   {
+    "va": "0xbd43ed",
+    "index": 25,
+    "hex": "FDD727001FFF36D20C1DC948EB22868C189D3E00C9",
+    "name": "addObjectsFromArray:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4418",
+    "index": 26,
+    "hex": "A510471452C9D66D",
+    "name": "windows",
+    "ok": true
+   },
+   {
+    "va": "0xbd4429",
+    "index": 27,
+    "hex": "DF13E766D0374BBBDA918B866F2B",
+    "name": ".cxx_destruct",
+    "ok": true
+   },
+   {
+    "va": "0xbd4446",
+    "index": 28,
+    "hex": "DFBEF2F205582601",
+    "name": "CGColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd4457",
+    "index": 29,
+    "hex": "E5720EE3404F2C88B0F88D6065",
+    "name": "DXP_getCode:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4472",
+    "index": 30,
+    "hex": "5E0AAE22F5330D1981A8373C369C939E12",
+    "name": "DXP_openFacebook",
+    "ok": true
+   },
+   {
+    "va": "0xbd4495",
+    "index": 31,
+    "hex": "4026C7B1A0E6998F",
+    "name": "allKeys",
+    "ok": true
+   },
+   {
+    "va": "0xbd44a6",
+    "index": 32,
+    "hex": "6E7369E62610683426EBCA9DA8D57227F8AB9A618E",
+    "name": "DXP_reducedHashCode:",
+    "ok": true
+   },
+   {
+    "va": "0xbd44d1",
+    "index": 33,
+    "hex": "ABF740720CC4394B48A6132A21A43130",
+    "name": "bundleForClass:",
+    "ok": true
+   },
+   {
+    "va": "0xbd44f2",
+    "index": 34,
+    "hex": "FDE440EFA818452BDEDC5090F3B79E9E871C82F3AC1C29499A9FE457403F",
+    "name": "DXP_showOurDesignedCrashInfo:",
+    "ok": true
+   },
+   {
+    "va": "0xbd452f",
+    "index": 35,
+    "hex": "63B63F59F6CBBEEA0B8EB1847316031D",
+    "name": "buttonWithType:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4550",
+    "index": 36,
+    "hex": "C93754E3166E6FDA188F684A0F9E38522207FEA42CC1C8F660054ED9973FDFEA6D9C",
+    "name": "JSONObjectWithData:options:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4595",
+    "index": 37,
+    "hex": "5C7C6A8FEBBC6E12BEFD829D362812A8",
+    "name": "containsObject:",
+    "ok": true
+   },
+   {
+    "va": "0xbd45b6",
+    "index": 38,
+    "hex": "6FCE4F1EAB8896891AD94B8C712437BC",
+    "name": "dataWithLength:",
+    "ok": true
+   },
+   {
+    "va": "0xbd45d7",
+    "index": 39,
+    "hex": "1D3A2A4A13C6B3DBDB5860FEA9EFDDB9",
+    "name": "initWithLength:",
+    "ok": true
+   },
+   {
+    "va": "0xbd45f8",
+    "index": 40,
+    "hex": "0E4C86B814B6DA76B53F944B18AB2BD2DED2C3186081C08FB0779E499D",
+    "name": "URLByResolvingSymlinksInPath",
+    "ok": true
+   },
+   {
+    "va": "0xbd4633",
+    "index": 41,
+    "hex": "143CE6A18D790531803074F6CA8CA74B",
+    "name": "originalRequest",
+    "ok": true
+   },
+   {
+    "va": "0xbd4654",
+    "index": 42,
+    "hex": "3D5D5DF80E343D41A7F8D72DDAB160C450BE4B04E560A6608C685F75CEE8",
+    "name": "URLForResource:withExtension:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4691",
+    "index": 43,
+    "hex": "F0984743DA6F6E51",
+    "name": "release",
+    "ok": true
+   },
+   {
+    "va": "0xbd46a2",
+    "index": 44,
+    "hex": "7157ED23C87C979351A9A86AA686E4",
+    "name": "URLWithString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd46c1",
+    "index": 45,
+    "hex": "F8F5D9C943404F4D85EF5BC4FD49E7C1",
+    "name": "setBorderWidth:",
+    "ok": true
+   },
+   {
+    "va": "0xbd46e2",
+    "index": 46,
+    "hex": "CA711A31EFCE0922C8",
+    "name": "_BaseDir",
+    "ok": true
+   },
+   {
+    "va": "0xbd46f5",
+    "index": 47,
+    "hex": "E0A71C70CD0DD7CFDD15FC7061E2D0E6",
+    "name": "showAlertLogic:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4716",
+    "index": 48,
+    "hex": "47D0164803B2DE5AD50995CF4BFBC9B7EA8C20C858137E8FDD617F13609958",
+    "name": "actionWithTitle:style:handler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4755",
+    "index": 49,
+    "hex": "1D0CDFF48EFBFFCF0B92F08D5962F3D1011696B2EEA373E6751609F8C4CED9F8",
+    "name": "stringByAppendingPathExtension:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4796",
+    "index": 50,
+    "hex": "33F0D40DD424093E88941F",
+    "name": "addObject:",
+    "ok": true
+   },
+   {
+    "va": "0xbd47ad",
+    "index": 51,
+    "hex": "FC446BA3ADEC69479B72D464F7D878F6E62A6D4A382F136EE9711F5972C80716",
+    "name": "swizzled_initWithContentsOfURL:",
+    "ok": true
+   },
+   {
+    "va": "0xbd47ee",
+    "index": 52,
+    "hex": "63DD07EF5ECA4FE4E1F5D5BF607C6BA408DB53052D0EA48B154B98CEEE16E88BE27BEC1E0A7989E5D94B4DF1",
+    "name": "addObserverForName:object:queue:usingBlock:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4847",
+    "index": 53,
+    "hex": "A8730FC78B14A873074880D7",
+    "name": "addSubview:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4860",
+    "index": 54,
+    "hex": "555F4DFA1C60FDAE942BEC4A6D220F2B1768BFFD918E9E1B3F05F1397E2F3B7CF48E19",
+    "name": "addTarget:action:forControlEvents:",
+    "ok": true
+   },
+   {
+    "va": "0xbd48a7",
+    "index": 55,
+    "hex": "E23518C541BA016788744A87EB2DD57CD122AF23436212BD5E273AB3CCF3E99BEFC31F6D4F49EBB7AAA1B3736B45B05B98",
+    "name": "alertControllerWithTitle:message:preferredStyle:",
+    "ok": true
+   },
+   {
+    "va": "0xbd490a",
+    "index": 56,
+    "hex": "FD9C5099973929F926336A6A9723EE4813641590",
+    "name": "appendBytes:length:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4933",
+    "index": 57,
+    "hex": "E8B9BD6AE50638549864453E9324",
+    "name": "appendFormat:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4950",
+    "index": 58,
+    "hex": "CCA1159E56C8E49AAA7E27E59DE1",
+    "name": "appendString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd496d",
+    "index": 59,
+    "hex": "65F06481CE68B485F4172891ED01DE84AB69FC6457637E606A2478CFEC21D4E62D7911D6091D80EA275E14B8F7BEF43A1355F73D3FE305E599D01D00",
+    "name": "application:configurationForConnectingSceneSession:options:",
+    "ok": true
+   },
+   {
+    "va": "0xbd49e6",
+    "index": 60,
+    "hex": "7744AB198EB68EBCE90A75AE2346B51EC843A1974F31B75F6B244E46387FA854609A7FB6DA408EE9DAC7EDC2CC5E62F699871F4828",
+    "name": "application:continueUserActivity:restorationHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4a51",
+    "index": 61,
+    "hex": "D4F5F34152B7DCDD86FD282778D5F4295EB842B3276187D3965E1D4B0A283231F66AFF2230",
+    "name": "application:didChangeStatusBarFrame:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4a9c",
+    "index": 62,
+    "hex": "FC1660C8F45511039CD32DBCB5194330896B692821BD0011011651C0FA84C34ACFB7BF60AC147AD55E567F",
+    "name": "application:didChangeStatusBarOrientation:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4af3",
+    "index": 63,
+    "hex": "61E04EE50C2A6658812EA47DAAB7DF1D94723284F0B4433DC9B62DA8A21DF22FF3F07BABCCEFED0494F61E2FD89C28",
+    "name": "application:didDecodeRestorableStateWithCoder:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4b52",
+    "index": 64,
+    "hex": "12DD9D31BC0211677CE8701B0BD85B53382F0B10694D5A1DCB35FA5BBA2EBB474A5FC3F7F4",
+    "name": "application:didDiscardSceneSessions:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4b9d",
+    "index": 65,
+    "hex": "D8F390980A825863A9DC0EB72C563D4802074F94871675260FFDE82B69D83DBC2783E55F731B5AE062CE4FB102A2708241A746E8960DE2592F",
+    "name": "application:didFailToContinueUserActivityWithType:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4c10",
+    "index": 66,
+    "hex": "C373D8E8B9555DBB6F5B2D218593B08C02133CA805DC4355D395ED5431CD9C49CEF2E8243E7E93BB7C139CCC3A7754EB4C463105440E4C90B4C8B1661DC5",
+    "name": "application:didFailToRegisterForRemoteNotificationsWithError:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4c8d",
+    "index": 67,
+    "hex": "4204E86189CEE7E4DC0A2DA898536B541CE631F9B5B043972DEBF4239B90107947513E46534C2C933DAC18",
+    "name": "application:didFinishLaunchingWithOptions:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4ce4",
+    "index": 68,
+    "hex": "159DFD806AFDA17C4CDF4EE4109E778C5D6BE25753B1EB5956909E43C7A885DE959996A7F7981A4869",
+    "name": "application:didReceiveLocalNotification:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4d37",
+    "index": 69,
+    "hex": "593C3947A2B78ADE7DD31C2F7E0C4E5ED59FB3BB3C170A15EB95B44ED54065A34A854996745F5281212A",
+    "name": "application:didReceiveRemoteNotification:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4d8c",
+    "index": 70,
+    "hex": "A976B9A5076B07191123CB3E2B2BB7A997904CD8D9CA93B722681C48ADC91710D6C6ED5849E5DC9CFBC088E7EC55EA8DB1AF75C0D47DFF4AD760F01C200722685F",
+    "name": "application:didReceiveRemoteNotification:fetchCompletionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4e0f",
+    "index": 71,
+    "hex": "26D90117AAD3D54D815E3204A4FF0A5C53F0534E96E566C8A667923F99CDD0A0AF3C2DD54C57A07B63846F26FB766A6532A1E8328B5FC206A9ED11777A44",
+    "name": "application:didRegisterForRemoteNotificationsWithDeviceToken:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4e8c",
+    "index": 72,
+    "hex": "4E89FE8252FFBE01B419B16C27D9506E66790A269F2B0ECA74CEDFAFE06B8C0542645A0C1EA5C6D814C7090B494E5012EB",
+    "name": "application:didRegisterUserNotificationSettings:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4eef",
+    "index": 73,
+    "hex": "00382BE749ACD5784DE58D79F80746DAA3F3A1094A001F89DFD477CBE0349F0B75C7E4",
+    "name": "application:didUpdateUserActivity:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4f36",
+    "index": 74,
+    "hex": "95BE476A00A2BD0042FFCFA290AE61C2A5DCCB21C5A27B76CCC40921C0F3CB864B7BF0484ADD5255F9295EA3EE133B0C43DB3843E18A3980",
+    "name": "application:dxp_original_didFinishLaunchingWithOptions:",
+    "ok": true
+   },
+   {
+    "va": "0xbd4fa7",
+    "index": 75,
+    "hex": "15A9176E6FD142C64A3B94ABB93C71CF04CE730C60B29A4AD3E545D4E4A5B77EAE38AC93CB6D973BB795594C4AB6F6301365599CEBA5066CB54A4241B276BB5C70B2275C388F0B76E89FE5C0BB3BDC",
+    "name": "application:handleActionWithIdentifier:forLocalNotification:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5046",
+    "index": 76,
+    "hex": "FA49572EB806476BB1D112639780234197B7DCB54BC93920DAAA11BC454988FA422E07782C8416CB7E55A010ACCD93B8BB18E7717534817097EAF435D223E1CDF75CC2E834EA6594E1F8D6226619150C0D8F8E7ABC91156AC8CB798A4042DAC2",
+    "name": "application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5107",
+    "index": 77,
+    "hex": "9EE6E04E21BF46AF561CFCBE7819AA2B1B0F44CF651FD61036CD241AA54777EFEBC5F828A5A5DDD64F8AB68841F57CBFD5B8082167347C51CEC835D57FFD921F05F0397289C373584026A25381354E2A",
+    "name": "application:handleActionWithIdentifier:forRemoteNotification:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd51a8",
+    "index": 78,
+    "hex": "FC458D87CD3F121500F9B5C414D17B6B2E10F6DBD8038079DE7001FE24AFBBD6F91920FCFFFE786CEFB7E6826A0000102805D4E23A7040E13EF90F53227F904E511BFB5B23BB99B24B6404D1EC911C7AA281C79EC63EFD88F00D5B02DB9C218809",
+    "name": "application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd526b",
+    "index": 79,
+    "hex": "41B3885498C4489AD24A08209D8E72C139962B4DF19CDD34C4AEAC107B30962B5BB3E6F1D97FC46F85D3C765116290D51CA9F2314EFD940A8AC32BD681D98CBCC4BD54",
+    "name": "application:handleEventsForBackgroundURLSession:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd52f2",
+    "index": 80,
+    "hex": "8DC05FF94A3193AE3E4588A259A7649A43CBB68A8542F012981B626BF6BAC584D532F69BDE3185E74E825379",
+    "name": "application:handleIntent:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd534b",
+    "index": 81,
+    "hex": "1CF758A1758A8F1E40BFD5CF982C525C142721EAD3032F83A67427",
+    "name": "application:handleOpenURL:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5382",
+    "index": 82,
+    "hex": "176FCD3390B282B5C111DA60ECE7274B8FCDD7299B2A67B01ADFA72DBDBB65EA5AE3DCD72141E11BFD775D44C80098786339",
+    "name": "application:handleWatchKitExtensionRequest:reply:",
+    "ok": true
+   },
+   {
+    "va": "0xbd53e7",
+    "index": 83,
+    "hex": "AAE42B73A36F2DD91C88974D8086A94E6F4B4AE86DD0BA4815544270315D",
+    "name": "application:handlerForIntent:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5424",
+    "index": 84,
+    "hex": "652F02B37EC7DE34D5330BAC1153935ECF943F26E5C15CA3F6668D046A",
+    "name": "application:openURL:options:",
+    "ok": true
+   },
+   {
+    "va": "0xbd545f",
+    "index": 85,
+    "hex": "B67D32B547F066438B49678A3B102E63586A3ACF968DBC8F28EA4BB6AF5BCB0CF6BCAABF1AF4951E3E4484F037C6F80DD05E",
+    "name": "application:openURL:sourceApplication:annotation:",
+    "ok": true
+   },
+   {
+    "va": "0xbd54c4",
+    "index": 86,
+    "hex": "A56BB9988B2822EF077A599EDE0E547C8377428AD5E4B845ABBC03A45F3244AE530D0E057F1D17BD2323F5B6738E2A70B3FB8C2DF5A7F4C345DEE2BB",
+    "name": "application:performActionForShortcutItem:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd553d",
+    "index": 87,
+    "hex": "5D981E920CDC588B5E05B786F8977EAD6736E64E383A072EA9EB4532ACBAD8BBBA1FB2F9FD721A260630804D3EF843",
+    "name": "application:performFetchWithCompletionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd559c",
+    "index": 88,
+    "hex": "FA42A45786D47C49CC09AAE6EC140BA100E6F90259A16973F59BEA46D93220AA3DFA6894044C6F03EF578C3E3682790BA3",
+    "name": "application:shouldAllowExtensionPointIdentifier:",
+    "ok": true
+   },
+   {
+    "va": "0xbd55ff",
+    "index": 89,
+    "hex": "AEAB55841EE578D648A1092F29820F325EE1931669FDE851F7884CB94255F6C91E03AF37020242D6165DC3",
+    "name": "application:shouldRestoreApplicationState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5656",
+    "index": 90,
+    "hex": "E2379E564A875F9BE17B248FC6E1165B7E5426C8ABC009737D16B3C7F30763369549D14133A852E7CB6326B59468461346",
+    "name": "application:shouldRestoreSecureApplicationState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd56b9",
+    "index": 91,
+    "hex": "6AB7034C78E1F0683D33912877FD7ED321457058045593CE6DC9EEE07CCFA070FD4BA0523F1685CF",
+    "name": "application:shouldSaveApplicationState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd570a",
+    "index": 92,
+    "hex": "64E64111CF370659F809620898703F01B637B6015BE70C59A52EE01865A4D69E562D3702C794356412F1B2C5B133",
+    "name": "application:shouldSaveSecureApplicationState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5767",
+    "index": 93,
+    "hex": "EF45281816A572D8F845CA4C9B6C69CCF3DECA1F516F572270962960B439DB1B494CF31D616401EB03830441B8BB119E4F7284C717",
+    "name": "application:supportedInterfaceOrientationsForWindow:",
+    "ok": true
+   },
+   {
+    "va": "0xbd57d2",
+    "index": 94,
+    "hex": "2D74128F3194E8BB1B4E9EDE9EB254D65B074B31280EA14288F2D8C9E7A88C6DBD945B9B4BF844B173F720D4E2106770C77696F8",
+    "name": "application:userDidAcceptCloudKitShareWithMetadata:",
+    "ok": true
+   },
+   {
+    "va": "0xbd583b",
+    "index": 95,
+    "hex": "87C1F08D6FA579ACCC13499052893AEAAAAB3C87F03CC8C5F2162D29EFC744D7241ADDE2ED7EDF3805C690B963A1E3D8B83351C6EACC601ACB18B4A81B2B20",
+    "name": "application:viewControllerWithRestorationIdentifierPath:coder:",
+    "ok": true
+   },
+   {
+    "va": "0xbd58ba",
+    "index": 96,
+    "hex": "713C992318520AD15233A005DB3CD8EBB4C7C08D920165059149D81E1AA0F078E7C5872B1FC4",
+    "name": "application:willChangeStatusBarFrame:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5907",
+    "index": 97,
+    "hex": "65A8B16BB7A188A67CB5101002D1F96F858F9486223E3FB5228AC642963B15F94268E5DCE06D4E681C5641DF6DD50682C6BDE95E16",
+    "name": "application:willChangeStatusBarOrientation:duration:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5972",
+    "index": 98,
+    "hex": "425ED2283765CC447706A5DA1CECF75E8F5F3AAFD5BBA43B2FD84E65B0BA982201B6B728AE0E90DAEFC884C47729",
+    "name": "application:willContinueUserActivityWithType:",
+    "ok": true
+   },
+   {
+    "va": "0xbd59cf",
+    "index": 99,
+    "hex": "FFE41B73906A5AA6C8A94643F0F912086FC95C223686E0E75784B35CD529F12E50AA77CF9E831270C970CDC3CCC29451",
+    "name": "application:willEncodeRestorableStateWithCoder:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5a30",
+    "index": 100,
+    "hex": "FD3B6B5F42B00A194A41D9A285D65AB72D601F5BCB79771AD1EB0C51945FD34269BFA4D8F537DEC568A705E0",
+    "name": "application:willFinishLaunchingWithOptions:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5a89",
+    "index": 101,
+    "hex": "8FBC920132EB765A66B735C796FC9D381EDA9CB675CEF0AD9AC53A6E",
+    "name": "applicationDidBecomeActive:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ac2",
+    "index": 102,
+    "hex": "94A8BA41E93D4BE23AE6DBE4F05FE21E40585A6BC957B33359FC913C63814A",
+    "name": "applicationDidEnterBackground:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5b01",
+    "index": 103,
+    "hex": "EA2533848971E04AE93B52885299915CE692E9E6978E875A6633233B74E3B9",
+    "name": "applicationDidFinishLaunching:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5b40",
+    "index": 104,
+    "hex": "E0C369DF92D10AA6F300E628770C9AA1CA1100D1D8C812B0A0A64491141F9D2C0B3B8203",
+    "name": "applicationDidReceiveMemoryWarning:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5b89",
+    "index": 105,
+    "hex": "04F90D330B68498CB2E3E49648B074FBC42833F0E27C9D36034E210866C3F721DB7415D08AC26AA7028E327D",
+    "name": "applicationProtectedDataDidBecomeAvailable:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5be2",
+    "index": 106,
+    "hex": "A2D5612BFF7450BBD3E9C303F1E188697A063F71ABDEE05C708BB7B3A2B9D54939CC54E64732E0A145F41A94A75942",
+    "name": "applicationProtectedDataWillBecomeUnavailable:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5c41",
+    "index": 107,
+    "hex": "CB3C51686DD37AF2EED5467902777E0FDA624BAA8F1DD7BF8D8AEFF49745A8149747DBFF3810CD16A253E064FC4DDD70089B85",
+    "name": "applicationShouldAutomaticallyLocalizeKeyCommands:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ca8",
+    "index": 108,
+    "hex": "5F63F5EF617B28FBB821553F1D47B6BD977B35CA224A87D6A1A6FACDC6D77BAE2305438F9DC870F5BB490AB3AB",
+    "name": "applicationShouldRequestHealthAuthorization:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5d03",
+    "index": 109,
+    "hex": "788AC93866C76BBE9B1F05BF44825DDFAFD6B2734D5FDDCF780595725DD404013206",
+    "name": "applicationSignificantTimeChange:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5d48",
+    "index": 110,
+    "hex": "2389BE024DE47575C9F0CF8A7BFB83A867E0C6CF4217E5A11B23F4B948",
+    "name": "applicationWillResignActive:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5d83",
+    "index": 111,
+    "hex": "73CDF3D4BF96618E0876A3DC50E787C1229B927632E9783E552A",
+    "name": "applicationWillTerminate:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5db8",
+    "index": 112,
+    "hex": "15E16A79DA7E1DA551455C657E0FB4CD01169AAEF9AF837E54A77CD9",
+    "name": "archivedDataWithRootObject:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5df1",
+    "index": 113,
+    "hex": "616C9DD566CBDDA4DE60",
+    "name": "arguments",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e06",
+    "index": 114,
+    "hex": "1FAF177BB90585C58FCCDEEA",
+    "name": "autorelease",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e1f",
+    "index": 115,
+    "hex": "1FCBD596A478941D395271",
+    "name": "blackColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e36",
+    "index": 116,
+    "hex": "63DDFC8729D109EBBD3EF674",
+    "name": "boolForKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e4f",
+    "index": 117,
+    "hex": "E9AB5D66E9CCD27AB503",
+    "name": "boolValue",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e64",
+    "index": 118,
+    "hex": "D2BA142AC78B36",
+    "name": "bounds",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e73",
+    "index": 119,
+    "hex": "70B15F92A9A6264D643E2B",
+    "name": "bundlePath",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e8a",
+    "index": 120,
+    "hex": "A1AFB084A257",
+    "name": "bytes",
+    "ok": true
+   },
+   {
+    "va": "0xbd5e97",
+    "index": 121,
+    "hex": "6D88305818BC3ECE780DDC84975E5959C6D65EE128CA",
+    "name": "cStringUsingEncoding:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ec4",
+    "index": 122,
+    "hex": "D6C43A8112B11D",
+    "name": "cancel",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ed3",
+    "index": 123,
+    "hex": "4252BF5B1DC6BF357E92B3DD5C1F7BEE98A1",
+    "name": "characterAtIndex:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ef8",
+    "index": 124,
+    "hex": "64E3C3B1B190",
+    "name": "class",
+    "ok": true
+   },
+   {
+    "va": "0xbd5f05",
+    "index": 125,
+    "hex": "0E2116F8728266C084EA929F1C328BBC1632D8407CDB189CFC80",
+    "name": "componentsJoinedByString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5f3a",
+    "index": 126,
+    "hex": "FB47911A81010515CB1783CD701D01EB2F9E0C1959DF728217424C674A",
+    "name": "componentsSeparatedByString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5f75",
+    "index": 127,
+    "hex": "846560927296DB0D1B4BF3860040FF4FAF3F5CC7B5C9CF1A9EDCD5BCEEFC8A407741791B8310D854CBEB4D",
+    "name": "componentsWithURL:resolvingAgainstBaseURL:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5fcc",
+    "index": 128,
+    "hex": "DE0727807C2CA769E36306BE468CB0EE386B3598",
+    "name": "conformsToProtocol:",
+    "ok": true
+   },
+   {
+    "va": "0xbd5ff5",
+    "index": 129,
+    "hex": "55D10ED07825E22CEF7C491374F225129891D7D40B71C0441C55270C99",
+    "name": "copyItemAtPath:toPath:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6030",
+    "index": 130,
+    "hex": "B1C0D0208318",
+    "name": "count",
+    "ok": true
+   },
+   {
+    "va": "0xbd603d",
+    "index": 131,
+    "hex": "61DCE76D7EE006F2DA6F793EDA64C593E499109997ABF9729B3B613C0AAB9B6A9F126E18721CE6C1D2B1C2",
+    "name": "countByEnumeratingWithState:objects:count:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6094",
+    "index": 132,
+    "hex": "4314123DEDB41253A254B841C3AA4B08E577D36C13F1FBB571B585342321C8504CDB7194F68BD6890B82EA5B5ADE93F2B1199887A1DCC38DD7D8D47D1224E9FD7AB5F0E1",
+    "name": "createDirectoryAtPath:withIntermediateDirectories:attributes:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd611d",
+    "index": 133,
+    "hex": "08445CE7D12F5AC20813FFFCCF29E4041F0E92CB47B06729B50B9B2474AAD508E7822E0FF8D3",
+    "name": "createFileAtPath:contents:attributes:",
+    "ok": true
+   },
+   {
+    "va": "0xbd616a",
+    "index": 134,
+    "hex": "A126478502",
+    "name": "data",
+    "ok": true
+   },
+   {
+    "va": "0xbd6175",
+    "index": 135,
+    "hex": "79F6EB7139A67731665C0A04A9797E2070F3AF",
+    "name": "dataUsingEncoding:",
+    "ok": true
+   },
+   {
+    "va": "0xbd619c",
+    "index": 136,
+    "hex": "F58D0FE1F5746A77AF66BF1DCEB11778B13D6AEE8D43",
+    "name": "dataWithBytes:length:",
+    "ok": true
+   },
+   {
+    "va": "0xbd61c9",
+    "index": 137,
+    "hex": "E7B71A9D9CCF5C61B61B17F632A8EE3CA8B822935ACB0D6A",
+    "name": "dataWithContentsOfFile:",
+    "ok": true
+   },
+   {
+    "va": "0xbd61fa",
+    "index": 138,
+    "hex": "9AD5F7234D76EA7CECD450EB90FFC50DE8D6BDCAF8392B4E7BE3DADA20A4AC22FFD32D0314",
+    "name": "dataWithContentsOfURL:options:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6245",
+    "index": 139,
+    "hex": "144E8E6973E0A55CE52BFE74C28612BB11",
+    "name": "debugDescription",
+    "ok": true
+   },
+   {
+    "va": "0xbd6268",
+    "index": 140,
+    "hex": "EF43675F21889660050DB01FCCAD684194DA675A94EDDD",
+    "name": "defaultCStringEncoding",
+    "ok": true
+   },
+   {
+    "va": "0xbd6297",
+    "index": 141,
+    "hex": "D41CA35572FCB581CBCAD0DFC881",
+    "name": "defaultCenter",
+    "ok": true
+   },
+   {
+    "va": "0xbd62b4",
+    "index": 142,
+    "hex": "429103472444A2A52AD8F95FE175FB",
+    "name": "defaultManager",
+    "ok": true
+   },
+   {
+    "va": "0xbd62d3",
+    "index": 143,
+    "hex": "312F57AC50B6DE5F56",
+    "name": "delegate",
+    "ok": true
+   },
+   {
+    "va": "0xbd62e6",
+    "index": 144,
+    "hex": "1F80619A523179FD378F3F9EC6EB9F6B21D7D1EDEB10BD9327D3A8",
+    "name": "deleteFromKeychainWithKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd631d",
+    "index": 145,
+    "hex": "1BC0D34D669877C7AE867204",
+    "name": "description",
+    "ok": true
+   },
+   {
+    "va": "0xbd6336",
+    "index": 146,
+    "hex": "128D51B0137A2FBBB79D08",
+    "name": "dictionary",
+    "ok": true
+   },
+   {
+    "va": "0xbd634d",
+    "index": 147,
+    "hex": "DEFEB99BEA6C9E46BC9E03E16CE6CE4646F884445587EF9F9FF3CFB6E354EC68BC52FE76C3",
+    "name": "dictionaryWithObjects:forKeys:count:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6398",
+    "index": 148,
+    "hex": "6DE87BE5DB4011ECFA402098FF13815DDB0B5E02CEDEE8",
+    "name": "dxpSourceURLForBridge:",
+    "ok": true
+   },
+   {
+    "va": "0xbd63c7",
+    "index": 149,
+    "hex": "0C899D32FA4CA41C3517FE9EE58AAA49596DBC07A6AA3388428B108BE924C16ACAC0108E78991AFA76266F81CAFF1954C35F3E5B2A",
+    "name": "dxp_sendAsynchronousRequest:queue:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6432",
+    "index": 150,
+    "hex": "2BF8EA48DCEC9DC1347DC6CDA0AF1FE2CFCE1938318596EF17EBD7634E7D222E47FE2E31F4385344CE3EE64382B71A147A448761",
+    "name": "dxp_sendSynchronousRequest:returningResponse:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd649b",
+    "index": 151,
+    "hex": "A12199D1159303496B42",
+    "name": "dxp_start",
+    "ok": true
+   },
+   {
+    "va": "0xbd64b0",
+    "index": 152,
+    "hex": "E04D4ECCA417489528634EFD4BA0BEBE256394843A7D795F7D593504241150EC45A70BE23C31ED6024475ECFCEAC563E2F77A0557FD69C5D2C524C34E59D8347CB0EDEA93270C2CF61A18FDD2AB33A0516991E",
+    "name": "dxp_swizzled_application:dxpRestrictKeyboards_shouldAllowExtensionPointIdentifier:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6557",
+    "index": 153,
+    "hex": "E9BDDAA1B962EB146D5089C00A2744EDAB8A2DCE7ECE2241A77025E789BF5C9D6B858AC742FAF2CA4AD3F49F1E4E13C06E687F26902068C49FDEB6",
+    "name": "dxp_swizzled_application:dxpdidFinishLaunchingWithOptions:",
+    "ok": true
+   },
+   {
+    "va": "0xbd65ce",
+    "index": 154,
+    "hex": "926CE3F48E5F261859C84794019E6B6C3E32A7CB74687224AD79A7AE9A3C99F9D28FA2",
+    "name": "enumerateKeysAndObjectsUsingBlock:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6615",
+    "index": 155,
+    "hex": "E09ABB5EA71B9C3BD555A9F7DE6A100DCB2AA0C7FC6D9E46577A1289B5D025EBBD8BDCE5F5486BB9B48846B2C05437",
+    "name": "enumerateKeysAndObjectsWithOptions:usingBlock:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6674",
+    "index": 156,
+    "hex": "1E9D60A193D75ADED3E65E032CCD384FEAB144DCF0210581A9F1825B",
+    "name": "enumerateObjectsUsingBlock:",
+    "ok": true
+   },
+   {
+    "va": "0xbd66ad",
+    "index": 157,
+    "hex": "A402AA87314932F0DA2CC9841DEBD126A023",
+    "name": "enumeratorAtPath:",
+    "ok": true
+   },
+   {
+    "va": "0xbd66d2",
+    "index": 158,
+    "hex": "3D7066E0D58C3325165DDA315EB455393A8709A7C50EBAC939FF6FEFBCE394",
+    "name": "errorWithDomain:code:userInfo:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6711",
+    "index": 159,
+    "hex": "9E31193A3BBDC660D31A8A8B979A00",
+    "name": "executablePath",
+    "ok": true
+   },
+   {
+    "va": "0xbd6730",
+    "index": 160,
+    "hex": "5EB27DB0315C7F",
+    "name": "extent",
+    "ok": true
+   },
+   {
+    "va": "0xbd673f",
+    "index": 161,
+    "hex": "9768D94F1803BE749DE6C35CF01996745625",
+    "name": "fileExistsAtPath:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6764",
+    "index": 162,
+    "hex": "4BDE7549465307AFF4A708029A658726FBA7ABE60727EC75C11B455D3D10",
+    "name": "fileExistsAtPath:isDirectory:",
+    "ok": true
+   },
+   {
+    "va": "0xbd67a1",
+    "index": 163,
+    "hex": "DACC484DE58E8ECA0A5E8BBA8C3722CBB0F6854E0329505B61",
+    "name": "fileSystemRepresentation",
+    "ok": true
+   },
+   {
+    "va": "0xbd67d4",
+    "index": 164,
+    "hex": "5D7C9C344311B4AEB023F611DE82DA65C7",
+    "name": "fileURLWithPath:",
+    "ok": true
+   },
+   {
+    "va": "0xbd67f7",
+    "index": 165,
+    "hex": "66633ADF39A6027AE024CE45",
+    "name": "firstObject",
+    "ok": true
+   },
+   {
+    "va": "0xbd6810",
+    "index": 166,
+    "hex": "5BC34BF22AD4F8C72DA4686F40758E84DE7E151D6280EB5C",
+    "name": "fontNamesForFamilyName:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6841",
+    "index": 167,
+    "hex": "EA126CDCDE436F9CBC6D6A5387A1FBC2D71B4D",
+    "name": "fontWithName:size:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6868",
+    "index": 168,
+    "hex": "1B44E3EAAF4705FD28D77D832CE7",
+    "name": "fontWithSize:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6885",
+    "index": 169,
+    "hex": "70CDFA5A0DC4",
+    "name": "frame",
+    "ok": true
+   },
+   {
+    "va": "0xbd6892",
+    "index": 170,
+    "hex": "F95DA692021D743C6044DBB82B718E4CDF489BCC261B55A381F5",
+    "name": "generateQRCodeFromString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd68c7",
+    "index": 171,
+    "hex": "0260A3E732D2BE850517C81E23DFB099FAEE12908AC1239597F0DDA5",
+    "name": "getDataFromKeychainWithKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6900",
+    "index": 172,
+    "hex": "2DC34EAE3F46B708CC3685CCE5B0700C021F25167BE5F19D",
+    "name": "getFromKeychainWithKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6931",
+    "index": 173,
+    "hex": "FB7908EE5A898E09BEEB",
+    "name": "grayColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd6946",
+    "index": 174,
+    "hex": "74DF2B9E8DE132A8F6A168",
+    "name": "hasPrefix:",
+    "ok": true
+   },
+   {
+    "va": "0xbd695d",
+    "index": 175,
+    "hex": "8924C4289F",
+    "name": "hash",
+    "ok": true
+   },
+   {
+    "va": "0xbd6968",
+    "index": 176,
+    "hex": "4016814129",
+    "name": "host",
+    "ok": true
+   },
+   {
+    "va": "0xbd6973",
+    "index": 177,
+    "hex": "94F05BAE0C8558C510836E34035687C1FD99E55224B99D7DADBE",
+    "name": "imageByApplyingTransform:",
+    "ok": true
+   },
+   {
+    "va": "0xbd69a8",
+    "index": 178,
+    "hex": "34A930ED7812FE644EFF07D3",
+    "name": "imageNamed:",
+    "ok": true
+   },
+   {
+    "va": "0xbd69c1",
+    "index": 179,
+    "hex": "7FE39AC700B1639ABC1B",
+    "name": "imageView",
+    "ok": true
+   },
+   {
+    "va": "0xbd69d6",
+    "index": 180,
+    "hex": "D9226E4BC203925959363FE5A675A2CE6F0A",
+    "name": "imageWithCIImage:",
+    "ok": true
+   },
+   {
+    "va": "0xbd69fb",
+    "index": 181,
+    "hex": "D72410E3BA",
+    "name": "init",
+    "ok": true
+   },
+   {
+    "va": "0xbd6a06",
+    "index": 182,
+    "hex": "6C7FAF0055A3A864024293A6959C6BE91F2825BC329A3A9A200BD130348098B5EEC5397DED",
+    "name": "initWithBase64EncodedString:options:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6a51",
+    "index": 183,
+    "hex": "8A50EB24BC5F9ADCF22E19FF81FD8EA8DBB15CCC250ED2D1B741",
+    "name": "initWithCString:encoding:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6a86",
+    "index": 184,
+    "hex": "F3641267FFAFD0AA98101A3F9E3954",
+    "name": "initWithFrame:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6aa5",
+    "index": 185,
+    "hex": "59733CE26F199951C9B91B6E18DDE6",
+    "name": "initWithImage:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6ac4",
+    "index": 186,
+    "hex": "B688F2FAAD6C7B216E363C49C94EE60E05EA24A64A0C2FE48806",
+    "name": "initWithName:sessionRole:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6af9",
+    "index": 187,
+    "hex": "EDF78C3AAEFE80535CE501C931D0162F727176A9FB",
+    "name": "initWithWindowScene:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6b24",
+    "index": 188,
+    "hex": "728FCC8D3B52910C1CE9D627A9",
+    "name": "integerValue",
+    "ok": true
+   },
+   {
+    "va": "0xbd6b3f",
+    "index": 189,
+    "hex": "B30DE33BA8EC790CE4",
+    "name": "isEqual:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6b52",
+    "index": 190,
+    "hex": "6FA0C1A2B9B641057F93ED81B487D0A845",
+    "name": "isEqualToNumber:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6b75",
+    "index": 191,
+    "hex": "4CF30280623565088BCADE0A345AC6AA66",
+    "name": "isEqualToString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6b98",
+    "index": 192,
+    "hex": "A232100BC5F5FD306588",
+    "name": "isFileURL",
+    "ok": true
+   },
+   {
+    "va": "0xbd6bad",
+    "index": 193,
+    "hex": "DB94FB6ECB9BF934560EBFD4D2678F",
+    "name": "isKindOfClass:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6bcc",
+    "index": 194,
+    "hex": "033D4879D00E62B4417FB70BE54EB1191F",
+    "name": "isMemberOfClass:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6bef",
+    "index": 195,
+    "hex": "302009074DC1A2F56337",
+    "name": "keyWindow",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c04",
+    "index": 196,
+    "hex": "31DDCC8653793F10CFF9FE",
+    "name": "lastObject",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c1b",
+    "index": 197,
+    "hex": "97BB568932DD",
+    "name": "layer",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c28",
+    "index": 198,
+    "hex": "DE17EF8CD7CF81",
+    "name": "length",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c37",
+    "index": 199,
+    "hex": "16AE3D19C7F7F809536EB7E1219390",
+    "name": "lightGrayColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c56",
+    "index": 200,
+    "hex": "C272E25C05",
+    "name": "load",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c61",
+    "index": 201,
+    "hex": "69D9C894716E949E6FAADF8AD4",
+    "name": "loadRequest:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c7c",
+    "index": 202,
+    "hex": "DD7ABBDB494BEC49E6E5F0",
+    "name": "mainBundle",
+    "ok": true
+   },
+   {
+    "va": "0xbd6c93",
+    "index": 203,
+    "hex": "78F5827053237C282C5F",
+    "name": "mainQueue",
+    "ok": true
+   },
+   {
+    "va": "0xbd6ca8",
+    "index": 204,
+    "hex": "E5AF8E52647DCE6C1B55FD",
+    "name": "mainScreen",
+    "ok": true
+   },
+   {
+    "va": "0xbd6cbf",
+    "index": 205,
+    "hex": "62AC21782FE32EE93FCF11CE5B3E40EF86C0",
+    "name": "makeKeyAndVisible",
+    "ok": true
+   },
+   {
+    "va": "0xbd6ce4",
+    "index": 206,
+    "hex": "E697B885669FA9A15D8E8212C7F9059E2A4752",
+    "name": "methodForSelector:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6d0b",
+    "index": 207,
+    "hex": "09781AF6DB6D478FB1C0F086BDA30AE39EDDD0BFB2B8CC8F6CE8E5A5C38C3149D0E1",
+    "name": "moveToSecureStorageWithKey:value:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6d50",
+    "index": 208,
+    "hex": "C84964D0133D52CD5558EC9C48",
+    "name": "mutableBytes",
+    "ok": true
+   },
+   {
+    "va": "0xbd6d6b",
+    "index": 209,
+    "hex": "EDD91665C71E16B55BDE794C",
+    "name": "mutableCopy",
+    "ok": true
+   },
+   {
+    "va": "0xbd6d84",
+    "index": 210,
+    "hex": "5A993AE4D979DACFD09653",
+    "name": "nextObject",
+    "ok": true
+   },
+   {
+    "va": "0xbd6d9b",
+    "index": 211,
+    "hex": "D06F4DDEB1FA6DAE1C92B1BDA5A149",
+    "name": "numberWithInt:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6dba",
+    "index": 212,
+    "hex": "5FB16DF53C88256D89184A1A3B844BBAC7BB82",
+    "name": "numberWithInteger:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6de1",
+    "index": 213,
+    "hex": "9F1E14B15D7F05E5363EA96B73D0628BE9D6ACB3860D6E",
+    "name": "numberWithUnsignedInt:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6e10",
+    "index": 214,
+    "hex": "190584FDC16BF967ED9286A17D4253",
+    "name": "objectAtIndex:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6e2f",
+    "index": 215,
+    "hex": "0281DA42F96F33ADF72E030D996044C86284BD5DB4D4B5FA57C8",
+    "name": "objectAtIndexedSubscript:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6e64",
+    "index": 216,
+    "hex": "0AB80668E200C048880CD7128AE5BFEC3F11A2132C88A0229FD1AA01",
+    "name": "objectForInfoDictionaryKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6e9d",
+    "index": 217,
+    "hex": "2CA20696DA612993518E9E397D2F",
+    "name": "objectForKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6eba",
+    "index": 218,
+    "hex": "1F5CA81C314B150D54512BCC2B9F09B3FD7915C62D95560801",
+    "name": "objectForKeyedSubscript:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6eed",
+    "index": 219,
+    "hex": "889EA58C2B7A1C581E1B9CE793",
+    "name": "openSessions",
+    "ok": true
+   },
+   {
+    "va": "0xbd6f08",
+    "index": 220,
+    "hex": "A4E997009BDB0E0B06FCC228",
+    "name": "orangeColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd6f21",
+    "index": 221,
+    "hex": "357244E4A4BE3CE92A4DCCE3",
+    "name": "outputImage",
+    "ok": true
+   },
+   {
+    "va": "0xbd6f3a",
+    "index": 222,
+    "hex": "FCC02A181E",
+    "name": "path",
+    "ok": true
+   },
+   {
+    "va": "0xbd6f45",
+    "index": 223,
+    "hex": "30968132ADD0125F3B2469162EFE13DAB025E6EF5FBD60F9",
+    "name": "pathForResource:ofType:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6f76",
+    "index": 224,
+    "hex": "C4A2938E84E1270A9F7D48ACD6806215C2C218A60AAC9B33EA16FA0B73938162233C4E23F7",
+    "name": "pathsForResourcesOfType:inDirectory:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6fc1",
+    "index": 225,
+    "hex": "764D42F8C7C75FAF05ED2EB38468AED281",
+    "name": "performSelector:",
+    "ok": true
+   },
+   {
+    "va": "0xbd6fe4",
+    "index": 226,
+    "hex": "F4773C84D9A2D0A0430BC0487B39EC994E64E510198288C9FAC21D62",
+    "name": "performSelector:withObject:",
+    "ok": true
+   },
+   {
+    "va": "0xbd701d",
+    "index": 227,
+    "hex": "6730D7F31EF46B3177A7A1646B467591F0A9C75C244B14047E15991596BD1E87C4FACB632A3160",
+    "name": "performSelector:withObject:withObject:",
+    "ok": true
+   },
+   {
+    "va": "0xbd706c",
+    "index": 228,
+    "hex": "1027BE5483",
+    "name": "port",
+    "ok": true
+   },
+   {
+    "va": "0xbd7077",
+    "index": 229,
+    "hex": "E55C9592185C0C23DD4D13EB60B50CA7FB4E6D2E67A42C9BC7EF567AB94E47D3AAC7ED014F8B0483D9BB2E",
+    "name": "presentViewController:animated:completion:",
+    "ok": true
+   },
+   {
+    "va": "0xbd70ce",
+    "index": 230,
+    "hex": "AFD6B63A934068434A47EF95",
+    "name": "processInfo",
+    "ok": true
+   },
+   {
+    "va": "0xbd70e7",
+    "index": 231,
+    "hex": "801DC4B63EB2CA8D2A",
+    "name": "protocol",
+    "ok": true
+   },
+   {
+    "va": "0xbd70fa",
+    "index": 232,
+    "hex": "60F54E53873B5720A541E6DC87C852",
+    "name": "rangeOfString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7119",
+    "index": 233,
+    "hex": "D9612F5EF13BBE0DAC9FC0564A3D97D7CCD23B4423466C",
+    "name": "rangeOfString:options:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7148",
+    "index": 234,
+    "hex": "EAA630BF3B27E6E2AE30E569F7CA3BE3AB34E473CFD0BEA344C95539",
+    "name": "removeAllGestureRecognizers",
+    "ok": true
+   },
+   {
+    "va": "0xbd7181",
+    "index": 235,
+    "hex": "441F96FF5D594488A50F7F3876A967CB7A9C4EA5",
+    "name": "removeObjectForKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd71aa",
+    "index": 236,
+    "hex": "CFF34648B252AC856A969A730D",
+    "name": "resourcePath",
+    "ok": true
+   },
+   {
+    "va": "0xbd71c5",
+    "index": 237,
+    "hex": "1F9A321FE9953ECC4715225631D6688AA5C043B1",
+    "name": "respondsToSelector:",
+    "ok": true
+   },
+   {
+    "va": "0xbd71ee",
+    "index": 238,
+    "hex": "930A9EB4B41478",
+    "name": "resume",
+    "ok": true
+   },
+   {
+    "va": "0xbd71fd",
+    "index": 239,
+    "hex": "DF84B295B520DED1D82024",
+    "name": "resume_dxp",
+    "ok": true
+   },
+   {
+    "va": "0xbd7214",
+    "index": 240,
+    "hex": "DFD2A677B84926",
+    "name": "retain",
+    "ok": true
+   },
+   {
+    "va": "0xbd7223",
+    "index": 241,
+    "hex": "6158185FF61BFEE8C248B97D",
+    "name": "retainCount",
+    "ok": true
+   },
+   {
+    "va": "0xbd723c",
+    "index": 242,
+    "hex": "C314B181B4",
+    "name": "role",
+    "ok": true
+   },
+   {
+    "va": "0xbd7247",
+    "index": 243,
+    "hex": "6B224093FBCE0BB4F0395169BEBC612D2776C8",
+    "name": "rootViewController",
+    "ok": true
+   },
+   {
+    "va": "0xbd726e",
+    "index": 244,
+    "hex": "34519D9412DDDEB053DB54AF066E343ECD3A93B624E18572761B71C7D620D403EE",
+    "name": "saveDataToKeychainWithKey:value:",
+    "ok": true
+   },
+   {
+    "va": "0xbd72b1",
+    "index": 245,
+    "hex": "21B7FD890F29CC574F073BC22652798E5569970305458ABDF342AEAC74",
+    "name": "saveToKeychainWithKey:value:",
+    "ok": true
+   },
+   {
+    "va": "0xbd72ec",
+    "index": 246,
+    "hex": "09E8EDFF25D6EBC2B529DDF00C0422D1BA6C54CD9EFD9232D3D1100C",
+    "name": "scene:continueUserActivity:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7325",
+    "index": 247,
+    "hex": "A49B6372A905A9CDA843FA36A7E4A9263EC00C6D7142243DF4FFF9580C7824EB4FB772DD9605891F5F7129B0CEDCDE8BFAAE29",
+    "name": "scene:didFailToContinueUserActivityWithType:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd738c",
+    "index": 248,
+    "hex": "A54405ADD0113CC443017EBD2DAF9A2484E0ED13018303A490C404E157",
+    "name": "scene:didUpdateUserActivity:",
+    "ok": true
+   },
+   {
+    "va": "0xbd73c7",
+    "index": 249,
+    "hex": "BA7B1970414352C2ACD4E0A2B38D8D7C488F82F0890C69",
+    "name": "scene:openURLContexts:",
+    "ok": true
+   },
+   {
+    "va": "0xbd73f6",
+    "index": 250,
+    "hex": "8D914E5497EA1639F703F95C89635E4D592C30D9D993E7C5154ACB9FC5F976D016F289DFA06650BEF50FC3A9976885",
+    "name": "scene:restoreInteractionStateWithUserActivity:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7455",
+    "index": 251,
+    "hex": "4621A9016F97054CBAEBB6C2AC3E111F41FB94D239AB864B67504EBC405699A97EA5623C",
+    "name": "scene:willConnectToSession:options:",
+    "ok": true
+   },
+   {
+    "va": "0xbd749e",
+    "index": 252,
+    "hex": "924CDEA48714E9395FD7046D4CCAFE729809FDAEBA349305FD8F813A0944079B34FFF70DD8748263",
+    "name": "scene:willContinueUserActivityWithType:",
+    "ok": true
+   },
+   {
+    "va": "0xbd74ef",
+    "index": 253,
+    "hex": "6D3B3EA3CF0F8D30BA46A1D20A8CB5D2F9AD14E69663",
+    "name": "sceneDidBecomeActive:",
+    "ok": true
+   },
+   {
+    "va": "0xbd751c",
+    "index": 254,
+    "hex": "27D12C8AFEEBF5D4A03058F0A5C5A4EF6D5AF68E",
+    "name": "sceneDidDisconnect:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7545",
+    "index": 255,
+    "hex": "C91B6913F5CFF83CC91686E7B88A5592BF9E3FEF3FB41A0E3F",
+    "name": "sceneDidEnterBackground:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7578",
+    "index": 256,
+    "hex": "295FD95F01069EC9183A5B6974E4E4D3E69632E30637F31FA97F",
+    "name": "sceneWillEnterForeground:",
+    "ok": true
+   },
+   {
+    "va": "0xbd75ad",
+    "index": 257,
+    "hex": "D00EFEC1885278DBBB68DA7FB72F19EF56163CF9E6762B",
+    "name": "sceneWillResignActive:",
+    "ok": true
+   },
+   {
+    "va": "0xbd75dc",
+    "index": 258,
+    "hex": "D1C43D9BDFB302",
+    "name": "scheme",
+    "ok": true
+   },
+   {
+    "va": "0xbd75eb",
+    "index": 259,
+    "hex": "BAB8FA6210",
+    "name": "self",
+    "ok": true
+   },
+   {
+    "va": "0xbd75f6",
+    "index": 260,
+    "hex": "D9FF7B204463DA9E6027F4772ABB7B180AEBF7A522CE83262FE353B29A70D1A262DBBB382BCC804B1F009D75391EB1FC81",
+    "name": "sendAsynchronousRequest:queue:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7659",
+    "index": 261,
+    "hex": "A8DF13AEA95DD4D4710073C69C8221CDC0A641DFB960E0AC016811A9FE5BC710A128492895572E53B03BAFA8D17A0AAF",
+    "name": "sendSynchronousRequest:returningResponse:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd76ba",
+    "index": 262,
+    "hex": "9E1FAF61BBCFFA4CDF5BC046EDB2A1DC56D8627C71756DF735F7BCF264F9",
+    "name": "setAdjustsFontSizeToFitWidth:",
+    "ok": true
+   },
+   {
+    "va": "0xbd76f7",
+    "index": 263,
+    "hex": "58204C811F07E1E7AE86B5793C290650E3CD0EFE",
+    "name": "setBackgroundColor:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7720",
+    "index": 264,
+    "hex": "138A8CE7476549A5A47C70A5",
+    "name": "setBaseDir:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7739",
+    "index": 265,
+    "hex": "AEAF91B8D99C681128B1E1DEDAA87C01E0",
+    "name": "setCornerRadius:",
+    "ok": true
+   },
+   {
+    "va": "0xbd775c",
+    "index": 266,
+    "hex": "B1EB46F0588985CBB766BCE8363BA8A1079FEE6C3B85",
+    "name": "setDataDetectorTypes:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7789",
+    "index": 267,
+    "hex": "34E7C97D1F8834484A0F71136485685A67E4",
+    "name": "setDelegateClass:",
+    "ok": true
+   },
+   {
+    "va": "0xbd77ae",
+    "index": 268,
+    "hex": "449E4A0FD576E3CE72B925766B",
+    "name": "setEditable:",
+    "ok": true
+   },
+   {
+    "va": "0xbd77c9",
+    "index": 269,
+    "hex": "F608B3F5D0DB912574",
+    "name": "setFont:",
+    "ok": true
+   },
+   {
+    "va": "0xbd77dc",
+    "index": 270,
+    "hex": "3183566FC7C46244FD62",
+    "name": "setFrame:",
+    "ok": true
+   },
+   {
+    "va": "0xbd77f1",
+    "index": 271,
+    "hex": "B0E125D251C44E4E0AAA",
+    "name": "setImage:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7806",
+    "index": 272,
+    "hex": "8AF0E5C6E9A62FA02B21D79F520BFB09035456",
+    "name": "setImage:forState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd782d",
+    "index": 273,
+    "hex": "1D8F86EF2C190F7858DB3E11421488EF11CF",
+    "name": "setNumberOfLines:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7852",
+    "index": 274,
+    "hex": "CDCFA2E2DC493CB0B1A820E49B37971ABFD2",
+    "name": "setObject:forKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7877",
+    "index": 275,
+    "hex": "79DE63C137E35803EEB2F1CAB8C5F158C8A5DB48E59ADBBE39EB8076E9",
+    "name": "setObject:forKeyedSubscript:",
+    "ok": true
+   },
+   {
+    "va": "0xbd78b2",
+    "index": 276,
+    "hex": "4E501D33BA9BF26257226735AAA0E2CE2C24431DF67889",
+    "name": "setRootViewController:",
+    "ok": true
+   },
+   {
+    "va": "0xbd78e1",
+    "index": 277,
+    "hex": "EFB91275E4EB36253DDCD2578AEF3E",
+    "name": "setStoryboard:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7900",
+    "index": 278,
+    "hex": "99FD31C43F1F998BCC",
+    "name": "setText:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7913",
+    "index": 279,
+    "hex": "0B9F1A9E1DBF28B158DD32740AEAD1164E7C",
+    "name": "setTextAlignment:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7938",
+    "index": 280,
+    "hex": "61A8314C299A077A623C80C26659",
+    "name": "setTextColor:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7955",
+    "index": 281,
+    "hex": "91B70A0403ACE2527BE97395B9EB5E50E0D4C7",
+    "name": "setTitle:forState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd797c",
+    "index": 282,
+    "hex": "1B886B3169EBF2FCA3D24238D1C2E2264868DE65381F6B68",
+    "name": "setTitleColor:forState:",
+    "ok": true
+   },
+   {
+    "va": "0xbd79ad",
+    "index": 283,
+    "hex": "DCD3EA8FB470C58AD1971907E15EED6D30",
+    "name": "setValue:forKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd79d0",
+    "index": 284,
+    "hex": "ABA60BC400A48B885E",
+    "name": "setView:",
+    "ok": true
+   },
+   {
+    "va": "0xbd79e3",
+    "index": 285,
+    "hex": "33733170E83F49A6E57D76",
+    "name": "setWindow:",
+    "ok": true
+   },
+   {
+    "va": "0xbd79fa",
+    "index": 286,
+    "hex": "4087902DB6D26BA80E9B12BC6956719C13C2",
+    "name": "sharedApplication",
+    "ok": true
+   },
+   {
+    "va": "0xbd7a1f",
+    "index": 287,
+    "hex": "05393CA9644BAB50BE263DE1AD7FC46C49D78282",
+    "name": "showRootedQuestion:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7a48",
+    "index": 288,
+    "hex": "CF38B3F7CD",
+    "name": "size",
+    "ok": true
+   },
+   {
+    "va": "0xbd7a53",
+    "index": 289,
+    "hex": "368B5213A3A7B4795C884AE21E9941E0F6632EBA",
+    "name": "sourceURLForBridge:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7a7c",
+    "index": 290,
+    "hex": "79BB7905DD6FD7BE8B99BC32F5CDE1240E300DCD0E",
+    "name": "standardUserDefaults",
+    "ok": true
+   },
+   {
+    "va": "0xbd7aa7",
+    "index": 291,
+    "hex": "1582833FF9A2",
+    "name": "start",
+    "ok": true
+   },
+   {
+    "va": "0xbd7ab4",
+    "index": 292,
+    "hex": "8E42E7307DA8BE09594639E4578D220B2A11060EA99E96AF5F3F8E66C4E0C9022755",
+    "name": "stateRestorationActivityForScene:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7af9",
+    "index": 293,
+    "hex": "5EF460297558D6",
+    "name": "string",
+    "ok": true
+   },
+   {
+    "va": "0xbd7b08",
+    "index": 294,
+    "hex": "ED741431C9D475BE07379CEEB9354B309FE23FC7B84BDFCD5F940796214CCDE1C64B4AB79FB7CCE4E11A4BC667B996610BD70EA1",
+    "name": "stringByAddingPercentEncodingWithAllowedCharacters:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7b71",
+    "index": 295,
+    "hex": "3EF66E100CD5DEB4285CD8A2F60A21D022B2AB65EAFB334823",
+    "name": "stringByAppendingFormat:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7ba4",
+    "index": 296,
+    "hex": "EEF1C55CFDF2F1A548304A115B3FB574687FAD4F5C8399D4F8",
+    "name": "stringByAppendingString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7bd7",
+    "index": 297,
+    "hex": "D261972991A82AE6B22040FE974E80BE2F0934401455B319A6F333FC43FC004A1868",
+    "name": "stringByDeletingLastPathComponent",
+    "ok": true
+   },
+   {
+    "va": "0xbd7c1c",
+    "index": 298,
+    "hex": "32A45091AE35155CEDE18CD6EA333DA8ACA291EB8F5DF11F735707B5016F738F1825FDFF6AFD0A688B52099F4064AEA3AA",
+    "name": "stringByReplacingOccurrencesOfString:withString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7c7f",
+    "index": 299,
+    "hex": "65F6BD4D2F4466A9A07A82A03DAB259D2EC3A28630BFF6C3AAF9",
+    "name": "stringByStandardizingPath",
+    "ok": true
+   },
+   {
+    "va": "0xbd7cb4",
+    "index": 300,
+    "hex": "B201B8C5DD89BA3F4B0EE227",
+    "name": "stringValue",
+    "ok": true
+   },
+   {
+    "va": "0xbd7ccd",
+    "index": 301,
+    "hex": "B9F387478170F4494996C96541AAC85CF86973",
+    "name": "stringWithCString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7cf4",
+    "index": 302,
+    "hex": "3A56911720BA84E1A4B308529D1E27DB25BEE2E01F7B52C428EA5CCD",
+    "name": "stringWithCString:encoding:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7d2d",
+    "index": 303,
+    "hex": "154FF6D3DD381C60A1B9415C9D96AC4F50B7AF9D",
+    "name": "stringWithCapacity:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7d56",
+    "index": 304,
+    "hex": "53305195660ADA98912F1FDD926D6981769E",
+    "name": "stringWithFormat:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7d7b",
+    "index": 305,
+    "hex": "654A9544A3CCBCD292023BC30622956BBA65",
+    "name": "stringWithString:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7da0",
+    "index": 306,
+    "hex": "60B5386F14F66BED1A682C358F252648032BCAA68534",
+    "name": "stringWithUTF8String:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7dcd",
+    "index": 307,
+    "hex": "A52F6D526709311BEB6DB5E50106F6AF12D7A670",
+    "name": "substringFromIndex:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7df6",
+    "index": 308,
+    "hex": "9C560044405DF3B7C54C19",
+    "name": "superclass",
+    "ok": true
+   },
+   {
+    "va": "0xbd7e0d",
+    "index": 309,
+    "hex": "DFF935BE61021B857A2FE9BF067C10559DB686B03B26CF355C36309AC6CEAD49410A8A9CE012FB2FD651CAFD9C02EC50AE",
+    "name": "swizzleMethod:originalSelector:swizzledSelector:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7e70",
+    "index": 310,
+    "hex": "58A357BC3CF7ECE5DA99A151AAB946415C8A1A71E6DF3C182DD7363C213F7FCE23F072CCF1C0DB0F53D91CB978C5",
+    "name": "swizzled_copyItemAtPath:toPath:options:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7ecd",
+    "index": 311,
+    "hex": "02B13047479C3E88D8F296A4AFE73C66206838D614DCC1E43016F061CC93C77F4C",
+    "name": "swizzled_initWithContentsOfFile:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7f10",
+    "index": 312,
+    "hex": "C73D4CF5F10C2A4B3DA5150D239311365CDB22024C2C3EE4AB820ADE9E242B094BCE8B1227726FD703DAF54EEB765B",
+    "name": "swizzled_initWithContentsOfFile:options:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7f6f",
+    "index": 313,
+    "hex": "18D0426977F2F5370B17D9CF75C3316FABDCACB1D815663BE9CCBAEA233B5151C35BC512D397B93191AC0ECAED6D",
+    "name": "swizzled_initWithContentsOfURL:options:error:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7fcc",
+    "index": 314,
+    "hex": "E2DE0FEE0A05B86D59E2A9465ABACF37B7E00E41BDD5F4",
+    "name": "swizzled_objectForKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd7ffb",
+    "index": 315,
+    "hex": "37B03FA3BE1E78A0469009348288A626CA99186B93CE29AC995ED9",
+    "name": "swizzled_setObject:forKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd8032",
+    "index": 316,
+    "hex": "8175F420FDA0F50BFBD0C55D",
+    "name": "synchronize",
+    "ok": true
+   },
+   {
+    "va": "0xbd804b",
+    "index": 317,
+    "hex": "1B923ABC4104678DB44A4EDBC4FFE4C2D270",
+    "name": "systemFontOfSize:",
+    "ok": true
+   },
+   {
+    "va": "0xbd8070",
+    "index": 318,
+    "hex": "2B9EBAA9CF7C03AC5E14B53DE0F7973D12D19D",
+    "name": "temporaryDirectory",
+    "ok": true
+   },
+   {
+    "va": "0xbd8097",
+    "index": 319,
+    "hex": "1FCF4C91C38F277765C9DD3CC413C744AC7BE7FAE70AB2DECF",
+    "name": "unarchiveObjectWithData:",
+    "ok": true
+   },
+   {
+    "va": "0xbd80ca",
+    "index": 320,
+    "hex": "EEE3239133D8377E3ADB5E0604",
+    "name": "valueForKey:",
+    "ok": true
+   },
+   {
+    "va": "0xbd80e5",
+    "index": 321,
+    "hex": "5F77F71737D42545664B951662BA8A2FE3",
+    "name": "valueForKeyPath:",
+    "ok": true
+   },
+   {
+    "va": "0xbd8108",
+    "index": 322,
+    "hex": "9AECE765AA",
+    "name": "view",
+    "ok": true
+   },
+   {
+    "va": "0xbd8113",
+    "index": 323,
+    "hex": "DE470F15CC50380912E19D020275DFF1388BDB90D7F12180CA3E75987A08553F1D3D24A928BB372CCAEFEC3D42F7C9025FE340D68EFA2891CEEA5D2825",
+    "name": "webView:didReceiveAuthenticationChallenge:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd818e",
+    "index": 324,
+    "hex": "DACB2D06EF187E4C7F3CDE4D564EEA99ED51C35BE5B9540F2F2E35592513F23722A02207A4C9D4987990ED2EE8DB4F65827BF468A075311FE92FC77F70CDE20CC60F0DF0FAF90897E6631CAFB835A384C128B28E753BA990C434164BFFD2",
+    "name": "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd824b",
+    "index": 325,
+    "hex": "6F0D0D215320A1ED3F6021",
+    "name": "whiteColor",
+    "ok": true
+   },
+   {
+    "va": "0xbd8262",
+    "index": 326,
+    "hex": "4B306E5A0692A2",
+    "name": "window",
+    "ok": true
+   },
+   {
+    "va": "0xbd8271",
+    "index": 327,
+    "hex": "1DB1FA6BF50D008D3E1C27A00806D4A4B9DB258E87A7A5D32DAEE56B1332419986D6BE6D7E6F66D0576D366D835686DAB52417EDC40C6F47508BDE6345204CD11CE17443E3D532F34189AB",
+    "name": "windowScene:didUpdateCoordinateSpace:interfaceOrientation:traitCollection:",
+    "ok": true
+   },
+   {
+    "va": "0xbd8308",
+    "index": 328,
+    "hex": "DDC0E2768939260020305193C54AE4572FF19AAB9F5A428C6690ED8FF8CDF48E0E0D3943C0688D0F4EB34D915271E61317AACD632AEA3F5E9509F36A",
+    "name": "windowScene:performActionForShortcutItem:completionHandler:",
+    "ok": true
+   },
+   {
+    "va": "0xbd8381",
+    "index": 329,
+    "hex": "16FF8EE010667EC07EA48084C685FAF13D77FE3C6B5DEE15884B42D269146CA02BB9B0EE007EB9CD43C03442AECA6425EE34EE91",
+    "name": "windowScene:userDidAcceptCloudKitShareWithMetadata:",
+    "ok": true
+   },
+   {
+    "va": "0xbd83ea",
+    "index": 330,
+    "hex": "481C8D62B7BC05AF248C3F9CB6365D6BF0F0108C59B02EB0",
+    "name": "writeToFile:atomically:",
+    "ok": true
+   },
+   {
+    "va": "0xbd841b",
+    "index": 331,
+    "hex": "2004E2C07B",
+    "name": "zone",
+    "ok": true
+   }
+  ],
+  "__content8": [
+   {
+    "va": "0xbdc000",
+    "index": 0,
+    "hex": "A99D5FF5C9E39C769985BB65F0B462D3201BF79BCEA9A28E513A",
+    "name": "AMyQUEGNeM_Z7fMmozmAGClBr",
+    "ok": true
+   },
+   {
+    "va": "0xbdc035",
+    "index": 1,
+    "hex": "5E8385B3001C91CD7FC376E38C0260DBFF022B09B87A",
+    "name": "mbF6cGTkP1WYZWf8iJiaR",
+    "ok": true
+   },
+   {
+    "va": "0xbdc062",
+    "index": 2,
+    "hex": "07FEB3485684DAA1C439C74453C6C86501628F5492533983C3C0E93F41",
+    "name": "Exj256nywBfO4yNAIZuKGxxRiayb",
+    "ok": true
+   },
+   {
+    "va": "0xbdc09d",
+    "index": 3,
+    "hex": "D4A7E5837100D7C0C8A9EDC49D54FD818015C8FDE384",
+    "name": "UIWindowSceneDelegate",
+    "ok": true
+   },
+   {
+    "va": "0xbdc0ca",
+    "index": 4,
+    "hex": "F5F9DBE8DA5016EDD5C14886060E90CE",
+    "name": "UISceneDelegate",
+    "ok": true
+   },
+   {
+    "va": "0xbdc0eb",
+    "index": 5,
+    "hex": "F98713F7A9E8F39A62",
+    "name": "NSObject",
+    "ok": true
+   },
+   {
+    "va": "0xbdc0fe",
+    "index": 6,
+    "hex": "A077E3C7952C6400BF491B8BE6890782F217B188DC18",
+    "name": "UIApplicationDelegate",
+    "ok": true
+   },
+   {
+    "va": "0xbdc12b",
+    "index": 7,
+    "hex": "7DDAEF6B40336BED44369E2955EF578C1FD6840ED5E5551E9804FF",
+    "name": "sq3Z5_gsqFbeOo3YkgkI3s1IaE",
+    "ok": true
+   },
+   {
+    "va": "0xbdc162",
+    "index": 8,
+    "hex": "5F3CDC1706CDAF84771398D7E58BBBF6B14846",
+    "name": "ckHZ7l5jOEM6SL3ZAN",
+    "ok": true
+   },
+   {
+    "va": "0xbdc189",
+    "index": 9,
+    "hex": "18A47E721E8F2D02C4005490C621621E2D6B2B2562DF3E5C",
+    "name": "m2ldvCdrE5YiA1RV9aH2LXr",
+    "ok": true
+   },
+   {
+    "va": "0xbdc1ba",
+    "index": 10,
+    "hex": "0AFF99F05B989076A6ABF38BEA91A84E7C997610AB6B2E93C475F940EB3E5E",
+    "name": "lR4RIvpUMpy5TaVsbOoglz10xfUpJE",
+    "ok": true
+   },
+   {
+    "va": "0xbdc1f9",
+    "index": 11,
+    "hex": "D29361807EC818BCF1BB8F2866",
+    "name": "DXPSwizzling",
+    "ok": true
+   },
+   {
+    "va": "0xbdc214",
+    "index": 12,
+    "hex": "27BB79F763F932E7D18BE090F096BDF2937068848855E78D",
+    "name": "XniFQNY3RsQmpLYA8Xvc9mZ",
+    "ok": true
+   },
+   {
+    "va": "0xbdc245",
+    "index": 13,
+    "hex": "18D810502A7FD95EFF141538026B4AA788B316F993F17CEF",
+    "name": "QxpcBhXfPpzYMC4Wz_R1a43",
+    "ok": true
+   },
+   {
+    "va": "0xbdc276",
+    "index": 14,
+    "hex": "C56368CFA3EEABAA9A834AEA7F66716B6FB4982E61DBEEF018DF3B",
+    "name": "ex1BXKx4sBWr1BDGCis2fjwJI5",
+    "ok": true
+   },
+   {
+    "va": "0xbdc2ad",
+    "index": 15,
+    "hex": "69D1B33297BC27AD46B98184192E8F1753809A426C26F0CBC23470F5E21C",
+    "name": "_WlZCbYlEJmu_UUwXH5AOCTHbY2h0",
+    "ok": true
+   }
+  ]
+ },
+ "map": {
+  "E80CE39C7FD9A1DB": "BaseDir",
+  "752480370BEA374A3C225AA42CBA8F10C9D9C6B2DCB50978E663AA57FBE6ECF22E269974DDB1797B30D0": "DEXPROTECTOR_REPLACE_2573_loadRequestDXP:",
+  "C6EE2FB5E05F84AA37A07047E50E19FE": "DXP_openTwitter",
+  "F2BF1A21365B214AC69C800FB5D7": "DXP_okPressed",
+  "4828FD69B33C142B": "_window",
+  "57BCD29D8A514A9F6ED9F5C68A86D4E427BF": "DXP_openInstagram",
+  "6DFE23868CF2B6ED841220022886AF6CBAE065495472ED2A6E06169AE66728EB": "applicationWillEnterForeground:",
+  "975CEE0F93AED8CAFA1B358BBD14C4E61E15798F841D3452320C6D": "DXP_showDesignedCrashInfo:",
+  "D0E604F345517FD53E5DEE46B8BA2954": "bundleWithPath:",
+  "E25A8DCD924CCDB4EB14E51FBE68B69B54F43C95DFD040B0F8A7C57AA7F51DB81A4A": "DXP_sourceURLForBridgeForReplace:",
+  "5A9B1D07E349710BEB076CCB8CF822C5": "connectedScenes",
+  "4EE6AA4309D915EA7726185CBD938FAF": "containsString:",
+  "A7A65202BE7E7C772041F2DED830F235": "filterWithName:",
+  "84D383836A4B2B13": "isProxy",
+  "55E44B1A0AAE306EBC523C777D3A2B2D": "numberWithBool:",
+  "A34F55508535FD7421474EDD2E43CA0FFBDFCD84D3AD3A": "URLByStandardizingPath",
+  "43F19F8DC98ACDA0F75DA3F383715D33": "protectionSpace",
+  "7237F5B0B89C583271F47FB159DB4FA8AA9C1E8A3A623A83400BF26E23FA65": "URLFragmentAllowedCharacterSet",
+  "74B8C6DB0E09CB43C0041C7643BC502F": "setBorderColor:",
+  "778103D16FC0E33B6F5972": "UTF8String",
+  "6B6055556B90312659AC13C3780A931A": "setContentMode:",
+  "97A4A41312891B143A27A798A886ED": "absoluteString",
+  "337C817FFC18D6DAD671BEF64B5083154DADE5666DC1823C8357F1F8BBC2B191": "stringByAppendingPathComponent:",
+  "BBD75E8E778F9F551C2B78": "addAction:",
+  "E1A330B559CF2F6A7741556520E3136A3FEBD4343DA98D34131707BA3E514651": "stringByRemovingPercentEncoding",
+  "FDD727001FFF36D20C1DC948EB22868C189D3E00C9": "addObjectsFromArray:",
+  "A510471452C9D66D": "windows",
+  "DF13E766D0374BBBDA918B866F2B": ".cxx_destruct",
+  "DFBEF2F205582601": "CGColor",
+  "E5720EE3404F2C88B0F88D6065": "DXP_getCode:",
+  "5E0AAE22F5330D1981A8373C369C939E12": "DXP_openFacebook",
+  "4026C7B1A0E6998F": "allKeys",
+  "6E7369E62610683426EBCA9DA8D57227F8AB9A618E": "DXP_reducedHashCode:",
+  "ABF740720CC4394B48A6132A21A43130": "bundleForClass:",
+  "FDE440EFA818452BDEDC5090F3B79E9E871C82F3AC1C29499A9FE457403F": "DXP_showOurDesignedCrashInfo:",
+  "63B63F59F6CBBEEA0B8EB1847316031D": "buttonWithType:",
+  "C93754E3166E6FDA188F684A0F9E38522207FEA42CC1C8F660054ED9973FDFEA6D9C": "JSONObjectWithData:options:error:",
+  "5C7C6A8FEBBC6E12BEFD829D362812A8": "containsObject:",
+  "6FCE4F1EAB8896891AD94B8C712437BC": "dataWithLength:",
+  "1D3A2A4A13C6B3DBDB5860FEA9EFDDB9": "initWithLength:",
+  "0E4C86B814B6DA76B53F944B18AB2BD2DED2C3186081C08FB0779E499D": "URLByResolvingSymlinksInPath",
+  "143CE6A18D790531803074F6CA8CA74B": "originalRequest",
+  "3D5D5DF80E343D41A7F8D72DDAB160C450BE4B04E560A6608C685F75CEE8": "URLForResource:withExtension:",
+  "F0984743DA6F6E51": "release",
+  "7157ED23C87C979351A9A86AA686E4": "URLWithString:",
+  "F8F5D9C943404F4D85EF5BC4FD49E7C1": "setBorderWidth:",
+  "CA711A31EFCE0922C8": "_BaseDir",
+  "E0A71C70CD0DD7CFDD15FC7061E2D0E6": "showAlertLogic:",
+  "47D0164803B2DE5AD50995CF4BFBC9B7EA8C20C858137E8FDD617F13609958": "actionWithTitle:style:handler:",
+  "1D0CDFF48EFBFFCF0B92F08D5962F3D1011696B2EEA373E6751609F8C4CED9F8": "stringByAppendingPathExtension:",
+  "33F0D40DD424093E88941F": "addObject:",
+  "FC446BA3ADEC69479B72D464F7D878F6E62A6D4A382F136EE9711F5972C80716": "swizzled_initWithContentsOfURL:",
+  "63DD07EF5ECA4FE4E1F5D5BF607C6BA408DB53052D0EA48B154B98CEEE16E88BE27BEC1E0A7989E5D94B4DF1": "addObserverForName:object:queue:usingBlock:",
+  "A8730FC78B14A873074880D7": "addSubview:",
+  "555F4DFA1C60FDAE942BEC4A6D220F2B1768BFFD918E9E1B3F05F1397E2F3B7CF48E19": "addTarget:action:forControlEvents:",
+  "E23518C541BA016788744A87EB2DD57CD122AF23436212BD5E273AB3CCF3E99BEFC31F6D4F49EBB7AAA1B3736B45B05B98": "alertControllerWithTitle:message:preferredStyle:",
+  "FD9C5099973929F926336A6A9723EE4813641590": "appendBytes:length:",
+  "E8B9BD6AE50638549864453E9324": "appendFormat:",
+  "CCA1159E56C8E49AAA7E27E59DE1": "appendString:",
+  "65F06481CE68B485F4172891ED01DE84AB69FC6457637E606A2478CFEC21D4E62D7911D6091D80EA275E14B8F7BEF43A1355F73D3FE305E599D01D00": "application:configurationForConnectingSceneSession:options:",
+  "7744AB198EB68EBCE90A75AE2346B51EC843A1974F31B75F6B244E46387FA854609A7FB6DA408EE9DAC7EDC2CC5E62F699871F4828": "application:continueUserActivity:restorationHandler:",
+  "D4F5F34152B7DCDD86FD282778D5F4295EB842B3276187D3965E1D4B0A283231F66AFF2230": "application:didChangeStatusBarFrame:",
+  "FC1660C8F45511039CD32DBCB5194330896B692821BD0011011651C0FA84C34ACFB7BF60AC147AD55E567F": "application:didChangeStatusBarOrientation:",
+  "61E04EE50C2A6658812EA47DAAB7DF1D94723284F0B4433DC9B62DA8A21DF22FF3F07BABCCEFED0494F61E2FD89C28": "application:didDecodeRestorableStateWithCoder:",
+  "12DD9D31BC0211677CE8701B0BD85B53382F0B10694D5A1DCB35FA5BBA2EBB474A5FC3F7F4": "application:didDiscardSceneSessions:",
+  "D8F390980A825863A9DC0EB72C563D4802074F94871675260FFDE82B69D83DBC2783E55F731B5AE062CE4FB102A2708241A746E8960DE2592F": "application:didFailToContinueUserActivityWithType:error:",
+  "C373D8E8B9555DBB6F5B2D218593B08C02133CA805DC4355D395ED5431CD9C49CEF2E8243E7E93BB7C139CCC3A7754EB4C463105440E4C90B4C8B1661DC5": "application:didFailToRegisterForRemoteNotificationsWithError:",
+  "4204E86189CEE7E4DC0A2DA898536B541CE631F9B5B043972DEBF4239B90107947513E46534C2C933DAC18": "application:didFinishLaunchingWithOptions:",
+  "159DFD806AFDA17C4CDF4EE4109E778C5D6BE25753B1EB5956909E43C7A885DE959996A7F7981A4869": "application:didReceiveLocalNotification:",
+  "593C3947A2B78ADE7DD31C2F7E0C4E5ED59FB3BB3C170A15EB95B44ED54065A34A854996745F5281212A": "application:didReceiveRemoteNotification:",
+  "A976B9A5076B07191123CB3E2B2BB7A997904CD8D9CA93B722681C48ADC91710D6C6ED5849E5DC9CFBC088E7EC55EA8DB1AF75C0D47DFF4AD760F01C200722685F": "application:didReceiveRemoteNotification:fetchCompletionHandler:",
+  "26D90117AAD3D54D815E3204A4FF0A5C53F0534E96E566C8A667923F99CDD0A0AF3C2DD54C57A07B63846F26FB766A6532A1E8328B5FC206A9ED11777A44": "application:didRegisterForRemoteNotificationsWithDeviceToken:",
+  "4E89FE8252FFBE01B419B16C27D9506E66790A269F2B0ECA74CEDFAFE06B8C0542645A0C1EA5C6D814C7090B494E5012EB": "application:didRegisterUserNotificationSettings:",
+  "00382BE749ACD5784DE58D79F80746DAA3F3A1094A001F89DFD477CBE0349F0B75C7E4": "application:didUpdateUserActivity:",
+  "95BE476A00A2BD0042FFCFA290AE61C2A5DCCB21C5A27B76CCC40921C0F3CB864B7BF0484ADD5255F9295EA3EE133B0C43DB3843E18A3980": "application:dxp_original_didFinishLaunchingWithOptions:",
+  "15A9176E6FD142C64A3B94ABB93C71CF04CE730C60B29A4AD3E545D4E4A5B77EAE38AC93CB6D973BB795594C4AB6F6301365599CEBA5066CB54A4241B276BB5C70B2275C388F0B76E89FE5C0BB3BDC": "application:handleActionWithIdentifier:forLocalNotification:completionHandler:",
+  "FA49572EB806476BB1D112639780234197B7DCB54BC93920DAAA11BC454988FA422E07782C8416CB7E55A010ACCD93B8BB18E7717534817097EAF435D223E1CDF75CC2E834EA6594E1F8D6226619150C0D8F8E7ABC91156AC8CB798A4042DAC2": "application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:",
+  "9EE6E04E21BF46AF561CFCBE7819AA2B1B0F44CF651FD61036CD241AA54777EFEBC5F828A5A5DDD64F8AB68841F57CBFD5B8082167347C51CEC835D57FFD921F05F0397289C373584026A25381354E2A": "application:handleActionWithIdentifier:forRemoteNotification:completionHandler:",
+  "FC458D87CD3F121500F9B5C414D17B6B2E10F6DBD8038079DE7001FE24AFBBD6F91920FCFFFE786CEFB7E6826A0000102805D4E23A7040E13EF90F53227F904E511BFB5B23BB99B24B6404D1EC911C7AA281C79EC63EFD88F00D5B02DB9C218809": "application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:",
+  "41B3885498C4489AD24A08209D8E72C139962B4DF19CDD34C4AEAC107B30962B5BB3E6F1D97FC46F85D3C765116290D51CA9F2314EFD940A8AC32BD681D98CBCC4BD54": "application:handleEventsForBackgroundURLSession:completionHandler:",
+  "8DC05FF94A3193AE3E4588A259A7649A43CBB68A8542F012981B626BF6BAC584D532F69BDE3185E74E825379": "application:handleIntent:completionHandler:",
+  "1CF758A1758A8F1E40BFD5CF982C525C142721EAD3032F83A67427": "application:handleOpenURL:",
+  "176FCD3390B282B5C111DA60ECE7274B8FCDD7299B2A67B01ADFA72DBDBB65EA5AE3DCD72141E11BFD775D44C80098786339": "application:handleWatchKitExtensionRequest:reply:",
+  "AAE42B73A36F2DD91C88974D8086A94E6F4B4AE86DD0BA4815544270315D": "application:handlerForIntent:",
+  "652F02B37EC7DE34D5330BAC1153935ECF943F26E5C15CA3F6668D046A": "application:openURL:options:",
+  "B67D32B547F066438B49678A3B102E63586A3ACF968DBC8F28EA4BB6AF5BCB0CF6BCAABF1AF4951E3E4484F037C6F80DD05E": "application:openURL:sourceApplication:annotation:",
+  "A56BB9988B2822EF077A599EDE0E547C8377428AD5E4B845ABBC03A45F3244AE530D0E057F1D17BD2323F5B6738E2A70B3FB8C2DF5A7F4C345DEE2BB": "application:performActionForShortcutItem:completionHandler:",
+  "5D981E920CDC588B5E05B786F8977EAD6736E64E383A072EA9EB4532ACBAD8BBBA1FB2F9FD721A260630804D3EF843": "application:performFetchWithCompletionHandler:",
+  "FA42A45786D47C49CC09AAE6EC140BA100E6F90259A16973F59BEA46D93220AA3DFA6894044C6F03EF578C3E3682790BA3": "application:shouldAllowExtensionPointIdentifier:",
+  "AEAB55841EE578D648A1092F29820F325EE1931669FDE851F7884CB94255F6C91E03AF37020242D6165DC3": "application:shouldRestoreApplicationState:",
+  "E2379E564A875F9BE17B248FC6E1165B7E5426C8ABC009737D16B3C7F30763369549D14133A852E7CB6326B59468461346": "application:shouldRestoreSecureApplicationState:",
+  "6AB7034C78E1F0683D33912877FD7ED321457058045593CE6DC9EEE07CCFA070FD4BA0523F1685CF": "application:shouldSaveApplicationState:",
+  "64E64111CF370659F809620898703F01B637B6015BE70C59A52EE01865A4D69E562D3702C794356412F1B2C5B133": "application:shouldSaveSecureApplicationState:",
+  "EF45281816A572D8F845CA4C9B6C69CCF3DECA1F516F572270962960B439DB1B494CF31D616401EB03830441B8BB119E4F7284C717": "application:supportedInterfaceOrientationsForWindow:",
+  "2D74128F3194E8BB1B4E9EDE9EB254D65B074B31280EA14288F2D8C9E7A88C6DBD945B9B4BF844B173F720D4E2106770C77696F8": "application:userDidAcceptCloudKitShareWithMetadata:",
+  "87C1F08D6FA579ACCC13499052893AEAAAAB3C87F03CC8C5F2162D29EFC744D7241ADDE2ED7EDF3805C690B963A1E3D8B83351C6EACC601ACB18B4A81B2B20": "application:viewControllerWithRestorationIdentifierPath:coder:",
+  "713C992318520AD15233A005DB3CD8EBB4C7C08D920165059149D81E1AA0F078E7C5872B1FC4": "application:willChangeStatusBarFrame:",
+  "65A8B16BB7A188A67CB5101002D1F96F858F9486223E3FB5228AC642963B15F94268E5DCE06D4E681C5641DF6DD50682C6BDE95E16": "application:willChangeStatusBarOrientation:duration:",
+  "425ED2283765CC447706A5DA1CECF75E8F5F3AAFD5BBA43B2FD84E65B0BA982201B6B728AE0E90DAEFC884C47729": "application:willContinueUserActivityWithType:",
+  "FFE41B73906A5AA6C8A94643F0F912086FC95C223686E0E75784B35CD529F12E50AA77CF9E831270C970CDC3CCC29451": "application:willEncodeRestorableStateWithCoder:",
+  "FD3B6B5F42B00A194A41D9A285D65AB72D601F5BCB79771AD1EB0C51945FD34269BFA4D8F537DEC568A705E0": "application:willFinishLaunchingWithOptions:",
+  "8FBC920132EB765A66B735C796FC9D381EDA9CB675CEF0AD9AC53A6E": "applicationDidBecomeActive:",
+  "94A8BA41E93D4BE23AE6DBE4F05FE21E40585A6BC957B33359FC913C63814A": "applicationDidEnterBackground:",
+  "EA2533848971E04AE93B52885299915CE692E9E6978E875A6633233B74E3B9": "applicationDidFinishLaunching:",
+  "E0C369DF92D10AA6F300E628770C9AA1CA1100D1D8C812B0A0A64491141F9D2C0B3B8203": "applicationDidReceiveMemoryWarning:",
+  "04F90D330B68498CB2E3E49648B074FBC42833F0E27C9D36034E210866C3F721DB7415D08AC26AA7028E327D": "applicationProtectedDataDidBecomeAvailable:",
+  "A2D5612BFF7450BBD3E9C303F1E188697A063F71ABDEE05C708BB7B3A2B9D54939CC54E64732E0A145F41A94A75942": "applicationProtectedDataWillBecomeUnavailable:",
+  "CB3C51686DD37AF2EED5467902777E0FDA624BAA8F1DD7BF8D8AEFF49745A8149747DBFF3810CD16A253E064FC4DDD70089B85": "applicationShouldAutomaticallyLocalizeKeyCommands:",
+  "5F63F5EF617B28FBB821553F1D47B6BD977B35CA224A87D6A1A6FACDC6D77BAE2305438F9DC870F5BB490AB3AB": "applicationShouldRequestHealthAuthorization:",
+  "788AC93866C76BBE9B1F05BF44825DDFAFD6B2734D5FDDCF780595725DD404013206": "applicationSignificantTimeChange:",
+  "2389BE024DE47575C9F0CF8A7BFB83A867E0C6CF4217E5A11B23F4B948": "applicationWillResignActive:",
+  "73CDF3D4BF96618E0876A3DC50E787C1229B927632E9783E552A": "applicationWillTerminate:",
+  "15E16A79DA7E1DA551455C657E0FB4CD01169AAEF9AF837E54A77CD9": "archivedDataWithRootObject:",
+  "616C9DD566CBDDA4DE60": "arguments",
+  "1FAF177BB90585C58FCCDEEA": "autorelease",
+  "1FCBD596A478941D395271": "blackColor",
+  "63DDFC8729D109EBBD3EF674": "boolForKey:",
+  "E9AB5D66E9CCD27AB503": "boolValue",
+  "D2BA142AC78B36": "bounds",
+  "70B15F92A9A6264D643E2B": "bundlePath",
+  "A1AFB084A257": "bytes",
+  "6D88305818BC3ECE780DDC84975E5959C6D65EE128CA": "cStringUsingEncoding:",
+  "D6C43A8112B11D": "cancel",
+  "4252BF5B1DC6BF357E92B3DD5C1F7BEE98A1": "characterAtIndex:",
+  "64E3C3B1B190": "class",
+  "0E2116F8728266C084EA929F1C328BBC1632D8407CDB189CFC80": "componentsJoinedByString:",
+  "FB47911A81010515CB1783CD701D01EB2F9E0C1959DF728217424C674A": "componentsSeparatedByString:",
+  "846560927296DB0D1B4BF3860040FF4FAF3F5CC7B5C9CF1A9EDCD5BCEEFC8A407741791B8310D854CBEB4D": "componentsWithURL:resolvingAgainstBaseURL:",
+  "DE0727807C2CA769E36306BE468CB0EE386B3598": "conformsToProtocol:",
+  "55D10ED07825E22CEF7C491374F225129891D7D40B71C0441C55270C99": "copyItemAtPath:toPath:error:",
+  "B1C0D0208318": "count",
+  "61DCE76D7EE006F2DA6F793EDA64C593E499109997ABF9729B3B613C0AAB9B6A9F126E18721CE6C1D2B1C2": "countByEnumeratingWithState:objects:count:",
+  "4314123DEDB41253A254B841C3AA4B08E577D36C13F1FBB571B585342321C8504CDB7194F68BD6890B82EA5B5ADE93F2B1199887A1DCC38DD7D8D47D1224E9FD7AB5F0E1": "createDirectoryAtPath:withIntermediateDirectories:attributes:error:",
+  "08445CE7D12F5AC20813FFFCCF29E4041F0E92CB47B06729B50B9B2474AAD508E7822E0FF8D3": "createFileAtPath:contents:attributes:",
+  "A126478502": "data",
+  "79F6EB7139A67731665C0A04A9797E2070F3AF": "dataUsingEncoding:",
+  "F58D0FE1F5746A77AF66BF1DCEB11778B13D6AEE8D43": "dataWithBytes:length:",
+  "E7B71A9D9CCF5C61B61B17F632A8EE3CA8B822935ACB0D6A": "dataWithContentsOfFile:",
+  "9AD5F7234D76EA7CECD450EB90FFC50DE8D6BDCAF8392B4E7BE3DADA20A4AC22FFD32D0314": "dataWithContentsOfURL:options:error:",
+  "144E8E6973E0A55CE52BFE74C28612BB11": "debugDescription",
+  "EF43675F21889660050DB01FCCAD684194DA675A94EDDD": "defaultCStringEncoding",
+  "D41CA35572FCB581CBCAD0DFC881": "defaultCenter",
+  "429103472444A2A52AD8F95FE175FB": "defaultManager",
+  "312F57AC50B6DE5F56": "delegate",
+  "1F80619A523179FD378F3F9EC6EB9F6B21D7D1EDEB10BD9327D3A8": "deleteFromKeychainWithKey:",
+  "1BC0D34D669877C7AE867204": "description",
+  "128D51B0137A2FBBB79D08": "dictionary",
+  "DEFEB99BEA6C9E46BC9E03E16CE6CE4646F884445587EF9F9FF3CFB6E354EC68BC52FE76C3": "dictionaryWithObjects:forKeys:count:",
+  "6DE87BE5DB4011ECFA402098FF13815DDB0B5E02CEDEE8": "dxpSourceURLForBridge:",
+  "0C899D32FA4CA41C3517FE9EE58AAA49596DBC07A6AA3388428B108BE924C16ACAC0108E78991AFA76266F81CAFF1954C35F3E5B2A": "dxp_sendAsynchronousRequest:queue:completionHandler:",
+  "2BF8EA48DCEC9DC1347DC6CDA0AF1FE2CFCE1938318596EF17EBD7634E7D222E47FE2E31F4385344CE3EE64382B71A147A448761": "dxp_sendSynchronousRequest:returningResponse:error:",
+  "A12199D1159303496B42": "dxp_start",
+  "E04D4ECCA417489528634EFD4BA0BEBE256394843A7D795F7D593504241150EC45A70BE23C31ED6024475ECFCEAC563E2F77A0557FD69C5D2C524C34E59D8347CB0EDEA93270C2CF61A18FDD2AB33A0516991E": "dxp_swizzled_application:dxpRestrictKeyboards_shouldAllowExtensionPointIdentifier:",
+  "E9BDDAA1B962EB146D5089C00A2744EDAB8A2DCE7ECE2241A77025E789BF5C9D6B858AC742FAF2CA4AD3F49F1E4E13C06E687F26902068C49FDEB6": "dxp_swizzled_application:dxpdidFinishLaunchingWithOptions:",
+  "926CE3F48E5F261859C84794019E6B6C3E32A7CB74687224AD79A7AE9A3C99F9D28FA2": "enumerateKeysAndObjectsUsingBlock:",
+  "E09ABB5EA71B9C3BD555A9F7DE6A100DCB2AA0C7FC6D9E46577A1289B5D025EBBD8BDCE5F5486BB9B48846B2C05437": "enumerateKeysAndObjectsWithOptions:usingBlock:",
+  "1E9D60A193D75ADED3E65E032CCD384FEAB144DCF0210581A9F1825B": "enumerateObjectsUsingBlock:",
+  "A402AA87314932F0DA2CC9841DEBD126A023": "enumeratorAtPath:",
+  "3D7066E0D58C3325165DDA315EB455393A8709A7C50EBAC939FF6FEFBCE394": "errorWithDomain:code:userInfo:",
+  "9E31193A3BBDC660D31A8A8B979A00": "executablePath",
+  "5EB27DB0315C7F": "extent",
+  "9768D94F1803BE749DE6C35CF01996745625": "fileExistsAtPath:",
+  "4BDE7549465307AFF4A708029A658726FBA7ABE60727EC75C11B455D3D10": "fileExistsAtPath:isDirectory:",
+  "DACC484DE58E8ECA0A5E8BBA8C3722CBB0F6854E0329505B61": "fileSystemRepresentation",
+  "5D7C9C344311B4AEB023F611DE82DA65C7": "fileURLWithPath:",
+  "66633ADF39A6027AE024CE45": "firstObject",
+  "5BC34BF22AD4F8C72DA4686F40758E84DE7E151D6280EB5C": "fontNamesForFamilyName:",
+  "EA126CDCDE436F9CBC6D6A5387A1FBC2D71B4D": "fontWithName:size:",
+  "1B44E3EAAF4705FD28D77D832CE7": "fontWithSize:",
+  "70CDFA5A0DC4": "frame",
+  "F95DA692021D743C6044DBB82B718E4CDF489BCC261B55A381F5": "generateQRCodeFromString:",
+  "0260A3E732D2BE850517C81E23DFB099FAEE12908AC1239597F0DDA5": "getDataFromKeychainWithKey:",
+  "2DC34EAE3F46B708CC3685CCE5B0700C021F25167BE5F19D": "getFromKeychainWithKey:",
+  "FB7908EE5A898E09BEEB": "grayColor",
+  "74DF2B9E8DE132A8F6A168": "hasPrefix:",
+  "8924C4289F": "hash",
+  "4016814129": "host",
+  "94F05BAE0C8558C510836E34035687C1FD99E55224B99D7DADBE": "imageByApplyingTransform:",
+  "34A930ED7812FE644EFF07D3": "imageNamed:",
+  "7FE39AC700B1639ABC1B": "imageView",
+  "D9226E4BC203925959363FE5A675A2CE6F0A": "imageWithCIImage:",
+  "D72410E3BA": "init",
+  "6C7FAF0055A3A864024293A6959C6BE91F2825BC329A3A9A200BD130348098B5EEC5397DED": "initWithBase64EncodedString:options:",
+  "8A50EB24BC5F9ADCF22E19FF81FD8EA8DBB15CCC250ED2D1B741": "initWithCString:encoding:",
+  "F3641267FFAFD0AA98101A3F9E3954": "initWithFrame:",
+  "59733CE26F199951C9B91B6E18DDE6": "initWithImage:",
+  "B688F2FAAD6C7B216E363C49C94EE60E05EA24A64A0C2FE48806": "initWithName:sessionRole:",
+  "EDF78C3AAEFE80535CE501C931D0162F727176A9FB": "initWithWindowScene:",
+  "728FCC8D3B52910C1CE9D627A9": "integerValue",
+  "B30DE33BA8EC790CE4": "isEqual:",
+  "6FA0C1A2B9B641057F93ED81B487D0A845": "isEqualToNumber:",
+  "4CF30280623565088BCADE0A345AC6AA66": "isEqualToString:",
+  "A232100BC5F5FD306588": "isFileURL",
+  "DB94FB6ECB9BF934560EBFD4D2678F": "isKindOfClass:",
+  "033D4879D00E62B4417FB70BE54EB1191F": "isMemberOfClass:",
+  "302009074DC1A2F56337": "keyWindow",
+  "31DDCC8653793F10CFF9FE": "lastObject",
+  "97BB568932DD": "layer",
+  "DE17EF8CD7CF81": "length",
+  "16AE3D19C7F7F809536EB7E1219390": "lightGrayColor",
+  "C272E25C05": "load",
+  "69D9C894716E949E6FAADF8AD4": "loadRequest:",
+  "DD7ABBDB494BEC49E6E5F0": "mainBundle",
+  "78F5827053237C282C5F": "mainQueue",
+  "E5AF8E52647DCE6C1B55FD": "mainScreen",
+  "62AC21782FE32EE93FCF11CE5B3E40EF86C0": "makeKeyAndVisible",
+  "E697B885669FA9A15D8E8212C7F9059E2A4752": "methodForSelector:",
+  "09781AF6DB6D478FB1C0F086BDA30AE39EDDD0BFB2B8CC8F6CE8E5A5C38C3149D0E1": "moveToSecureStorageWithKey:value:",
+  "C84964D0133D52CD5558EC9C48": "mutableBytes",
+  "EDD91665C71E16B55BDE794C": "mutableCopy",
+  "5A993AE4D979DACFD09653": "nextObject",
+  "D06F4DDEB1FA6DAE1C92B1BDA5A149": "numberWithInt:",
+  "5FB16DF53C88256D89184A1A3B844BBAC7BB82": "numberWithInteger:",
+  "9F1E14B15D7F05E5363EA96B73D0628BE9D6ACB3860D6E": "numberWithUnsignedInt:",
+  "190584FDC16BF967ED9286A17D4253": "objectAtIndex:",
+  "0281DA42F96F33ADF72E030D996044C86284BD5DB4D4B5FA57C8": "objectAtIndexedSubscript:",
+  "0AB80668E200C048880CD7128AE5BFEC3F11A2132C88A0229FD1AA01": "objectForInfoDictionaryKey:",
+  "2CA20696DA612993518E9E397D2F": "objectForKey:",
+  "1F5CA81C314B150D54512BCC2B9F09B3FD7915C62D95560801": "objectForKeyedSubscript:",
+  "889EA58C2B7A1C581E1B9CE793": "openSessions",
+  "A4E997009BDB0E0B06FCC228": "orangeColor",
+  "357244E4A4BE3CE92A4DCCE3": "outputImage",
+  "FCC02A181E": "path",
+  "30968132ADD0125F3B2469162EFE13DAB025E6EF5FBD60F9": "pathForResource:ofType:",
+  "C4A2938E84E1270A9F7D48ACD6806215C2C218A60AAC9B33EA16FA0B73938162233C4E23F7": "pathsForResourcesOfType:inDirectory:",
+  "764D42F8C7C75FAF05ED2EB38468AED281": "performSelector:",
+  "F4773C84D9A2D0A0430BC0487B39EC994E64E510198288C9FAC21D62": "performSelector:withObject:",
+  "6730D7F31EF46B3177A7A1646B467591F0A9C75C244B14047E15991596BD1E87C4FACB632A3160": "performSelector:withObject:withObject:",
+  "1027BE5483": "port",
+  "E55C9592185C0C23DD4D13EB60B50CA7FB4E6D2E67A42C9BC7EF567AB94E47D3AAC7ED014F8B0483D9BB2E": "presentViewController:animated:completion:",
+  "AFD6B63A934068434A47EF95": "processInfo",
+  "801DC4B63EB2CA8D2A": "protocol",
+  "60F54E53873B5720A541E6DC87C852": "rangeOfString:",
+  "D9612F5EF13BBE0DAC9FC0564A3D97D7CCD23B4423466C": "rangeOfString:options:",
+  "EAA630BF3B27E6E2AE30E569F7CA3BE3AB34E473CFD0BEA344C95539": "removeAllGestureRecognizers",
+  "441F96FF5D594488A50F7F3876A967CB7A9C4EA5": "removeObjectForKey:",
+  "CFF34648B252AC856A969A730D": "resourcePath",
+  "1F9A321FE9953ECC4715225631D6688AA5C043B1": "respondsToSelector:",
+  "930A9EB4B41478": "resume",
+  "DF84B295B520DED1D82024": "resume_dxp",
+  "DFD2A677B84926": "retain",
+  "6158185FF61BFEE8C248B97D": "retainCount",
+  "C314B181B4": "role",
+  "6B224093FBCE0BB4F0395169BEBC612D2776C8": "rootViewController",
+  "34519D9412DDDEB053DB54AF066E343ECD3A93B624E18572761B71C7D620D403EE": "saveDataToKeychainWithKey:value:",
+  "21B7FD890F29CC574F073BC22652798E5569970305458ABDF342AEAC74": "saveToKeychainWithKey:value:",
+  "09E8EDFF25D6EBC2B529DDF00C0422D1BA6C54CD9EFD9232D3D1100C": "scene:continueUserActivity:",
+  "A49B6372A905A9CDA843FA36A7E4A9263EC00C6D7142243DF4FFF9580C7824EB4FB772DD9605891F5F7129B0CEDCDE8BFAAE29": "scene:didFailToContinueUserActivityWithType:error:",
+  "A54405ADD0113CC443017EBD2DAF9A2484E0ED13018303A490C404E157": "scene:didUpdateUserActivity:",
+  "BA7B1970414352C2ACD4E0A2B38D8D7C488F82F0890C69": "scene:openURLContexts:",
+  "8D914E5497EA1639F703F95C89635E4D592C30D9D993E7C5154ACB9FC5F976D016F289DFA06650BEF50FC3A9976885": "scene:restoreInteractionStateWithUserActivity:",
+  "4621A9016F97054CBAEBB6C2AC3E111F41FB94D239AB864B67504EBC405699A97EA5623C": "scene:willConnectToSession:options:",
+  "924CDEA48714E9395FD7046D4CCAFE729809FDAEBA349305FD8F813A0944079B34FFF70DD8748263": "scene:willContinueUserActivityWithType:",
+  "6D3B3EA3CF0F8D30BA46A1D20A8CB5D2F9AD14E69663": "sceneDidBecomeActive:",
+  "27D12C8AFEEBF5D4A03058F0A5C5A4EF6D5AF68E": "sceneDidDisconnect:",
+  "C91B6913F5CFF83CC91686E7B88A5592BF9E3FEF3FB41A0E3F": "sceneDidEnterBackground:",
+  "295FD95F01069EC9183A5B6974E4E4D3E69632E30637F31FA97F": "sceneWillEnterForeground:",
+  "D00EFEC1885278DBBB68DA7FB72F19EF56163CF9E6762B": "sceneWillResignActive:",
+  "D1C43D9BDFB302": "scheme",
+  "BAB8FA6210": "self",
+  "D9FF7B204463DA9E6027F4772ABB7B180AEBF7A522CE83262FE353B29A70D1A262DBBB382BCC804B1F009D75391EB1FC81": "sendAsynchronousRequest:queue:completionHandler:",
+  "A8DF13AEA95DD4D4710073C69C8221CDC0A641DFB960E0AC016811A9FE5BC710A128492895572E53B03BAFA8D17A0AAF": "sendSynchronousRequest:returningResponse:error:",
+  "9E1FAF61BBCFFA4CDF5BC046EDB2A1DC56D8627C71756DF735F7BCF264F9": "setAdjustsFontSizeToFitWidth:",
+  "58204C811F07E1E7AE86B5793C290650E3CD0EFE": "setBackgroundColor:",
+  "138A8CE7476549A5A47C70A5": "setBaseDir:",
+  "AEAF91B8D99C681128B1E1DEDAA87C01E0": "setCornerRadius:",
+  "B1EB46F0588985CBB766BCE8363BA8A1079FEE6C3B85": "setDataDetectorTypes:",
+  "34E7C97D1F8834484A0F71136485685A67E4": "setDelegateClass:",
+  "449E4A0FD576E3CE72B925766B": "setEditable:",
+  "F608B3F5D0DB912574": "setFont:",
+  "3183566FC7C46244FD62": "setFrame:",
+  "B0E125D251C44E4E0AAA": "setImage:",
+  "8AF0E5C6E9A62FA02B21D79F520BFB09035456": "setImage:forState:",
+  "1D8F86EF2C190F7858DB3E11421488EF11CF": "setNumberOfLines:",
+  "CDCFA2E2DC493CB0B1A820E49B37971ABFD2": "setObject:forKey:",
+  "79DE63C137E35803EEB2F1CAB8C5F158C8A5DB48E59ADBBE39EB8076E9": "setObject:forKeyedSubscript:",
+  "4E501D33BA9BF26257226735AAA0E2CE2C24431DF67889": "setRootViewController:",
+  "EFB91275E4EB36253DDCD2578AEF3E": "setStoryboard:",
+  "99FD31C43F1F998BCC": "setText:",
+  "0B9F1A9E1DBF28B158DD32740AEAD1164E7C": "setTextAlignment:",
+  "61A8314C299A077A623C80C26659": "setTextColor:",
+  "91B70A0403ACE2527BE97395B9EB5E50E0D4C7": "setTitle:forState:",
+  "1B886B3169EBF2FCA3D24238D1C2E2264868DE65381F6B68": "setTitleColor:forState:",
+  "DCD3EA8FB470C58AD1971907E15EED6D30": "setValue:forKey:",
+  "ABA60BC400A48B885E": "setView:",
+  "33733170E83F49A6E57D76": "setWindow:",
+  "4087902DB6D26BA80E9B12BC6956719C13C2": "sharedApplication",
+  "05393CA9644BAB50BE263DE1AD7FC46C49D78282": "showRootedQuestion:",
+  "CF38B3F7CD": "size",
+  "368B5213A3A7B4795C884AE21E9941E0F6632EBA": "sourceURLForBridge:",
+  "79BB7905DD6FD7BE8B99BC32F5CDE1240E300DCD0E": "standardUserDefaults",
+  "1582833FF9A2": "start",
+  "8E42E7307DA8BE09594639E4578D220B2A11060EA99E96AF5F3F8E66C4E0C9022755": "stateRestorationActivityForScene:",
+  "5EF460297558D6": "string",
+  "ED741431C9D475BE07379CEEB9354B309FE23FC7B84BDFCD5F940796214CCDE1C64B4AB79FB7CCE4E11A4BC667B996610BD70EA1": "stringByAddingPercentEncodingWithAllowedCharacters:",
+  "3EF66E100CD5DEB4285CD8A2F60A21D022B2AB65EAFB334823": "stringByAppendingFormat:",
+  "EEF1C55CFDF2F1A548304A115B3FB574687FAD4F5C8399D4F8": "stringByAppendingString:",
+  "D261972991A82AE6B22040FE974E80BE2F0934401455B319A6F333FC43FC004A1868": "stringByDeletingLastPathComponent",
+  "32A45091AE35155CEDE18CD6EA333DA8ACA291EB8F5DF11F735707B5016F738F1825FDFF6AFD0A688B52099F4064AEA3AA": "stringByReplacingOccurrencesOfString:withString:",
+  "65F6BD4D2F4466A9A07A82A03DAB259D2EC3A28630BFF6C3AAF9": "stringByStandardizingPath",
+  "B201B8C5DD89BA3F4B0EE227": "stringValue",
+  "B9F387478170F4494996C96541AAC85CF86973": "stringWithCString:",
+  "3A56911720BA84E1A4B308529D1E27DB25BEE2E01F7B52C428EA5CCD": "stringWithCString:encoding:",
+  "154FF6D3DD381C60A1B9415C9D96AC4F50B7AF9D": "stringWithCapacity:",
+  "53305195660ADA98912F1FDD926D6981769E": "stringWithFormat:",
+  "654A9544A3CCBCD292023BC30622956BBA65": "stringWithString:",
+  "60B5386F14F66BED1A682C358F252648032BCAA68534": "stringWithUTF8String:",
+  "A52F6D526709311BEB6DB5E50106F6AF12D7A670": "substringFromIndex:",
+  "9C560044405DF3B7C54C19": "superclass",
+  "DFF935BE61021B857A2FE9BF067C10559DB686B03B26CF355C36309AC6CEAD49410A8A9CE012FB2FD651CAFD9C02EC50AE": "swizzleMethod:originalSelector:swizzledSelector:",
+  "58A357BC3CF7ECE5DA99A151AAB946415C8A1A71E6DF3C182DD7363C213F7FCE23F072CCF1C0DB0F53D91CB978C5": "swizzled_copyItemAtPath:toPath:options:error:",
+  "02B13047479C3E88D8F296A4AFE73C66206838D614DCC1E43016F061CC93C77F4C": "swizzled_initWithContentsOfFile:",
+  "C73D4CF5F10C2A4B3DA5150D239311365CDB22024C2C3EE4AB820ADE9E242B094BCE8B1227726FD703DAF54EEB765B": "swizzled_initWithContentsOfFile:options:error:",
+  "18D0426977F2F5370B17D9CF75C3316FABDCACB1D815663BE9CCBAEA233B5151C35BC512D397B93191AC0ECAED6D": "swizzled_initWithContentsOfURL:options:error:",
+  "E2DE0FEE0A05B86D59E2A9465ABACF37B7E00E41BDD5F4": "swizzled_objectForKey:",
+  "37B03FA3BE1E78A0469009348288A626CA99186B93CE29AC995ED9": "swizzled_setObject:forKey:",
+  "8175F420FDA0F50BFBD0C55D": "synchronize",
+  "1B923ABC4104678DB44A4EDBC4FFE4C2D270": "systemFontOfSize:",
+  "2B9EBAA9CF7C03AC5E14B53DE0F7973D12D19D": "temporaryDirectory",
+  "1FCF4C91C38F277765C9DD3CC413C744AC7BE7FAE70AB2DECF": "unarchiveObjectWithData:",
+  "EEE3239133D8377E3ADB5E0604": "valueForKey:",
+  "5F77F71737D42545664B951662BA8A2FE3": "valueForKeyPath:",
+  "9AECE765AA": "view",
+  "DE470F15CC50380912E19D020275DFF1388BDB90D7F12180CA3E75987A08553F1D3D24A928BB372CCAEFEC3D42F7C9025FE340D68EFA2891CEEA5D2825": "webView:didReceiveAuthenticationChallenge:completionHandler:",
+  "DACB2D06EF187E4C7F3CDE4D564EEA99ED51C35BE5B9540F2F2E35592513F23722A02207A4C9D4987990ED2EE8DB4F65827BF468A075311FE92FC77F70CDE20CC60F0DF0FAF90897E6631CAFB835A384C128B28E753BA990C434164BFFD2": "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:",
+  "6F0D0D215320A1ED3F6021": "whiteColor",
+  "4B306E5A0692A2": "window",
+  "1DB1FA6BF50D008D3E1C27A00806D4A4B9DB258E87A7A5D32DAEE56B1332419986D6BE6D7E6F66D0576D366D835686DAB52417EDC40C6F47508BDE6345204CD11CE17443E3D532F34189AB": "windowScene:didUpdateCoordinateSpace:interfaceOrientation:traitCollection:",
+  "DDC0E2768939260020305193C54AE4572FF19AAB9F5A428C6690ED8FF8CDF48E0E0D3943C0688D0F4EB34D915271E61317AACD632AEA3F5E9509F36A": "windowScene:performActionForShortcutItem:completionHandler:",
+  "16FF8EE010667EC07EA48084C685FAF13D77FE3C6B5DEE15884B42D269146CA02BB9B0EE007EB9CD43C03442AECA6425EE34EE91": "windowScene:userDidAcceptCloudKitShareWithMetadata:",
+  "481C8D62B7BC05AF248C3F9CB6365D6BF0F0108C59B02EB0": "writeToFile:atomically:",
+  "2004E2C07B": "zone",
+  "A99D5FF5C9E39C769985BB65F0B462D3201BF79BCEA9A28E513A": "AMyQUEGNeM_Z7fMmozmAGClBr",
+  "5E8385B3001C91CD7FC376E38C0260DBFF022B09B87A": "mbF6cGTkP1WYZWf8iJiaR",
+  "07FEB3485684DAA1C439C74453C6C86501628F5492533983C3C0E93F41": "Exj256nywBfO4yNAIZuKGxxRiayb",
+  "D4A7E5837100D7C0C8A9EDC49D54FD818015C8FDE384": "UIWindowSceneDelegate",
+  "F5F9DBE8DA5016EDD5C14886060E90CE": "UISceneDelegate",
+  "F98713F7A9E8F39A62": "NSObject",
+  "A077E3C7952C6400BF491B8BE6890782F217B188DC18": "UIApplicationDelegate",
+  "7DDAEF6B40336BED44369E2955EF578C1FD6840ED5E5551E9804FF": "sq3Z5_gsqFbeOo3YkgkI3s1IaE",
+  "5F3CDC1706CDAF84771398D7E58BBBF6B14846": "ckHZ7l5jOEM6SL3ZAN",
+  "18A47E721E8F2D02C4005490C621621E2D6B2B2562DF3E5C": "m2ldvCdrE5YiA1RV9aH2LXr",
+  "0AFF99F05B989076A6ABF38BEA91A84E7C997610AB6B2E93C475F940EB3E5E": "lR4RIvpUMpy5TaVsbOoglz10xfUpJE",
+  "D29361807EC818BCF1BB8F2866": "DXPSwizzling",
+  "27BB79F763F932E7D18BE090F096BDF2937068848855E78D": "XniFQNY3RsQmpLYA8Xvc9mZ",
+  "18D810502A7FD95EFF141538026B4AA788B316F993F17CEF": "QxpcBhXfPpzYMC4Wz_R1a43",
+  "C56368CFA3EEABAA9A834AEA7F66716B6FB4982E61DBEEF018DF3B": "ex1BXKx4sBWr1BDGCis2fjwJI5",
+  "69D1B33297BC27AD46B98184192E8F1753809A426C26F0CBC23470F5E21C": "_WlZCbYlEJmu_UUwXH5AOCTHbY2h0"
+ }
+}

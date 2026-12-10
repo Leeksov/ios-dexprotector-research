@@ -1,0 +1,272 @@
+[
+[
+"0x1023B4",
+"rasp_check_jb_rootfs_md0",
+"JB-04 getfsstat ROOTFS mntfrom==/dev/md0 evt34 0x800/797"
+],
+[
+"0x102C04",
+"rasp_check_jb_rootfs_not_apfs",
+"JB-05 ROOTFS fstype!=apfs evt35"
+],
+[
+"0x10355C",
+"rasp_check_jb_rootfs_not_sealed_snapshot",
+"JB-06 ROOTFS mntfrom not com.apple.os.update* evt36"
+],
+[
+"0x103D6C",
+"rasp_check_jb_multiple_root_mounts",
+"JB-07 >1 non-ROOTFS mount on / evt37"
+],
+[
+"0x104780",
+"rasp_check_jb_var_jb",
+"JB-08 access(/var/jb) evt38"
+],
+[
+"0x104A24",
+"rasp_check_jb_dopamine_jbserver_xpc",
+"JB-10 launchd xpc {jb-domain:1,action:1} -> root-path evt40"
+],
+[
+"0x106CCC",
+"rasp_check_jb_preboot_layout_raw",
+"JB-11 raw getfsstat64 /private/preboot layout evt41"
+],
+[
+"0x1059D4",
+"rasp_check_amfi_sysctl_oid_consistency",
+"JB-12 AMFI sysctl name2oid consistency evt53"
+],
+[
+"0x9C4F8",
+"rasp_svc_osversion_is_pre_ios14",
+"raw __sysctl KERN_OSVERSION build[0]<'2'"
+],
+[
+"0x1067C8",
+"rasp_svc_sysctl_name2oid",
+"raw __sysctl {0,3}"
+],
+[
+"0x101AC8",
+"rasp_check_bundle_owner_root",
+"JB-13 bundle dir uid/gid==0 evt113"
+],
+[
+"0x108AF8",
+"rasp_check_jb_tweak_service_timing",
+"JB-15 bootstrap_look_up lh:/cy: timing >2.2x 0x31D evt114"
+],
+[
+"0x10931C",
+"rasp_resolve_bootstrap_look_up",
+"dlsym libSystem bootstrap_look_up"
+],
+[
+"0xFF168",
+"rasp_check_vm_preboot_layout_raw",
+"EMU-01 raw getfsstat64(347) preboot evt3"
+],
+[
+"0x100E00",
+"rasp_check_vphone_hw_sysctl_raw",
+"EMU-06 hw.model VPHONE600AP / hw.platform vresearch1 evt120"
+],
+[
+"0x101714",
+"rasp_check_apticket_factorydata",
+"EMU-07 raw access FactoryData apticket.der evt121"
+],
+[
+"0x11418",
+"rasp_check_vm_iokit_registry",
+"EMU-08 IOKit VirtIO/ParavirtGPU/VPhone scan evt130"
+],
+[
+"0x14F0C",
+"rasp_iokit_walk_children",
+"recursive IORegistry walk"
+],
+[
+"0x172CC",
+"rasp_iokit_cfprop_to_cstr",
+"CF prop -> C string"
+],
+[
+"0x1C57C",
+"rasp_env_collect_iokit_regids",
+"ENV collect registry IDs"
+],
+[
+"0x1E2E0",
+"rasp_env_iokit_walk",
+"ENV recursive walk"
+],
+[
+"0x1FD50",
+"rasp_env_classify_entry",
+"ENV wlan/bcmwlan id record"
+],
+[
+"0x21084",
+"rasp_env_is_driverkit_class",
+"ENV DriverKit class filter"
+],
+[
+"0x20C28",
+"rasp_env_idset_insert",
+"ENV id set insert"
+],
+[
+"0x109CAC",
+"rasp_check_bundle_image_text_hash",
+"INT-05 SHA-256 __TEXT,__text of bundle images 0x80/750 evt1"
+],
+[
+"0x92AC4",
+"rasp_get_main_exe_header",
+"executablePath -> MH_EXECUTE image"
+],
+[
+"0x135C44",
+"rasp_sort_u64",
+"sort for medians"
+],
+[
+"0x13E16C",
+"rasp_str_concat_alloc",
+"strcat alloc"
+],
+[
+"0x23F9C",
+"rasp_timestamp",
+"timing source"
+],
+[
+"0x93230",
+"dp_parse_config_tlv",
+"__content11 TLV parser -> 0xBBF928"
+],
+[
+"0x996E0",
+"dp_load_runtime_config",
+"decrypt config + parse"
+],
+[
+"0x366F4",
+"rasp_swizzled_capturePhoto",
+""
+],
+[
+"0x3D5C4",
+"rasp_create_photo_delegate_proxy_class",
+""
+],
+[
+"0x3DFB0",
+"rasp_photo_proxy_forwardInvocation",
+""
+],
+[
+"0x3ED84",
+"rasp_check_captured_photo_jpeg_icc",
+""
+],
+[
+"0x21C44",
+"rasp_jpeg_icc_profile_verify",
+""
+],
+[
+"0x7725C",
+"rasp_install_keyboard_block_and_capture_mask",
+""
+],
+[
+"0x779D4",
+"rasp_window_set_disableUpdateMask",
+""
+],
+[
+"0x53B98",
+"rasp_net_policyA_check_host",
+""
+],
+[
+"0x5CAE0",
+"rasp_net_policyB_check_host",
+""
+],
+[
+"0x5DB9C",
+"rasp_hook_write",
+""
+],
+[
+"0x5A718",
+"rasp_hook_send",
+""
+],
+[
+"0x5E594",
+"rasp_hook_nw_endpoint_create_host",
+""
+],
+[
+"0x51A1C",
+"rasp_net_tls_probe_worker",
+""
+],
+[
+"0x679AC",
+"rasp_mbedtls_client",
+""
+],
+[
+"0x7CF6C",
+"rasp_net_report_event",
+""
+],
+[
+"0x84C0",
+"rasp_api_getJWT",
+""
+],
+[
+"0x8A94",
+"rasp_jwe_build",
+""
+],
+[
+"0xC474",
+"rasp_jwe_header",
+""
+],
+[
+"0x108D4",
+"rasp_get_dxpid",
+""
+],
+[
+"0x191074",
+"rasp_telemetry_init",
+""
+],
+[
+"0x194544",
+"rasp_report_envelope",
+""
+],
+[
+"0x1655D0",
+"rasp_ct_loglist_queue_init",
+""
+],
+[
+"0x93230",
+"rasp_cfg_parse_tlv",
+""
+]
+]

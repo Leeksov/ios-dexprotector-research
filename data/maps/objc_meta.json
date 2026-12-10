@@ -1,0 +1,822 @@
+{
+ "classes": [
+  {
+   "addr": "0x1bc5b0",
+   "name": "A99D5FF5C9E39C769985BB65F0B462D3201BF79BCEA9A28E513A",
+   "super": "_OBJC_CLASS_$_NSObject",
+   "imeth": [
+    [
+     "58A357BC3CF7ECE5DA99A151AAB946415C8A1A71E6DF3C182DD7363C213F7FCE23F072CCF1C0DB0F53D91CB978C5",
+     "B48@0:8@16@24Q32^@40",
+     178072
+    ],
+    [
+     "02B13047479C3E88D8F296A4AFE73C66206838D614DCC1E43016F061CC93C77F4C",
+     "@24@0:8@16",
+     179876
+    ],
+    [
+     "C73D4CF5F10C2A4B3DA5150D239311365CDB22024C2C3EE4AB820ADE9E242B094BCE8B1227726FD703DAF54EEB765B",
+     "@40@0:8@16Q24^@32",
+     184400
+    ],
+    [
+     "FC446BA3ADEC69479B72D464F7D878F6E62A6D4A382F136EE9711F5972C80716",
+     "@24@0:8@16",
+     184924
+    ],
+    [
+     "18D0426977F2F5370B17D9CF75C3316FABDCACB1D815663BE9CCBAEA233B5151C35BC512D397B93191AC0ECAED6D",
+     "@40@0:8@16Q24^@32",
+     185572
+    ]
+   ],
+   "cmeth": [],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc600",
+   "name": "5E8385B3001C91CD7FC376E38C0260DBFF022B09B87A",
+   "super": "_OBJC_CLASS_$_NSObject",
+   "imeth": [],
+   "cmeth": [
+    [
+     "E0A71C70CD0DD7CFDD15FC7061E2D0E6",
+     "v24@0:8@16",
+     190328
+    ],
+    [
+     "6E7369E62610683426EBCA9DA8D57227F8AB9A618E",
+     "q24@0:8@16",
+     190868
+    ],
+    [
+     "E5720EE3404F2C88B0F88D6065",
+     "@24@0:8@16",
+     192132
+    ],
+    [
+     "5E0AAE22F5330D1981A8373C369C939E12",
+     "v16@0:8",
+     193608
+    ],
+    [
+     "C6EE2FB5E05F84AA37A07047E50E19FE",
+     "v16@0:8",
+     193620
+    ],
+    [
+     "57BCD29D8A514A9F6ED9F5C68A86D4E427BF",
+     "v16@0:8",
+     193632
+    ],
+    [
+     "975CEE0F93AED8CAFA1B358BBD14C4E61E15798F841D3452320C6D",
+     "v24@0:8@16",
+     193644
+    ],
+    [
+     "F95DA692021D743C6044DBB82B718E4CDF489BCC261B55A381F5",
+     "@24@0:8@16",
+     202540
+    ],
+    [
+     "FDE440EFA818452BDEDC5090F3B79E9E871C82F3AC1C29499A9FE457403F",
+     "v24@0:8@16",
+     203164
+    ],
+    [
+     "F2BF1A21365B214AC69C800FB5D7",
+     "v16@0:8",
+     208780
+    ],
+    [
+     "05393CA9644BAB50BE263DE1AD7FC46C49D78282",
+     "v24@0:8@16",
+     209468
+    ]
+   ],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc678",
+   "name": "07FEB3485684DAA1C439C74453C6C86501628F5492533983C3C0E93F41",
+   "super": "_OBJC_CLASS_$_UIResponder",
+   "imeth": [
+    [
+     "4621A9016F97054CBAEBB6C2AC3E111F41FB94D239AB864B67504EBC405699A97EA5623C",
+     "v40@0:8@16@24@32",
+     210972
+    ],
+    [
+     "4B306E5A0692A2",
+     "@16@0:8",
+     211388
+    ],
+    [
+     "33733170E83F49A6E57D76",
+     "v24@0:8@16",
+     211520
+    ],
+    [
+     "DF13E766D0374BBBDA918B866F2B",
+     "v16@0:8",
+     211704
+    ]
+   ],
+   "cmeth": [],
+   "ivars": 1813296,
+   "props": 1813336,
+   "protos": 1813096
+  },
+  {
+   "addr": "0x1bc5d8",
+   "name": "7DDAEF6B40336BED44369E2955EF578C1FD6840ED5E5551E9804FF",
+   "super": "_OBJC_CLASS_$_UIResponder",
+   "imeth": [
+    [
+     "E9BDDAA1B962EB146D5089C00A2744EDAB8A2DCE7ECE2241A77025E789BF5C9D6B858AC742FAF2CA4AD3F49F1E4E13C06E687F26902068C49FDEB6",
+     "B32@0:8@16@24",
+     215508
+    ],
+    [
+     "65F06481CE68B485F4172891ED01DE84AB69FC6457637E606A2478CFEC21D4E62D7911D6091D80EA275E14B8F7BEF43A1355F73D3FE305E599D01D00",
+     "@40@0:8@16@24@32",
+     218240
+    ],
+    [
+     "4204E86189CEE7E4DC0A2DA898536B541CE631F9B5B043972DEBF4239B90107947513E46534C2C933DAC18",
+     "B32@0:8@16@24",
+     218556
+    ],
+    [
+     "4B306E5A0692A2",
+     "@16@0:8",
+     221508
+    ],
+    [
+     "33733170E83F49A6E57D76",
+     "v24@0:8@16",
+     221640
+    ],
+    [
+     "DF13E766D0374BBBDA918B866F2B",
+     "v16@0:8",
+     221824
+    ]
+   ],
+   "cmeth": [
+    [
+     "C272E25C05",
+     "v16@0:8",
+     211840
+    ]
+   ],
+   "ivars": 1815592,
+   "props": 1815632,
+   "protos": 1815344
+  },
+  {
+   "addr": "0x1bc6c8",
+   "name": "5F3CDC1706CDAF84771398D7E58BBBF6B14846",
+   "super": "_OBJC_CLASS_$_NSURLSessionTask",
+   "imeth": [
+    [
+     "DF84B295B520DED1D82024",
+     "v16@0:8",
+     393080
+    ]
+   ],
+   "cmeth": [
+    [
+     "C272E25C05",
+     "v16@0:8",
+     397308
+    ]
+   ],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc718",
+   "name": "18A47E721E8F2D02C4005490C621621E2D6B2B2562DF3E5C",
+   "super": "_OBJC_CLASS_$_WKWebView",
+   "imeth": [
+    [
+     "752480370BEA374A3C225AA42CBA8F10C9D9C6B2DCB50978E663AA57FBE6ECF22E269974DDB1797B30D0",
+     "@24@0:8@16",
+     399308
+    ],
+    [
+     "DE470F15CC50380912E19D020275DFF1388BDB90D7F12180CA3E75987A08553F1D3D24A928BB372CCAEFEC3D42F7C9025FE340D68EFA2891CEEA5D2825",
+     "v40@0:8@16@24@?32",
+     402000
+    ]
+   ],
+   "cmeth": [
+    [
+     "C272E25C05",
+     "v16@0:8",
+     405356
+    ]
+   ],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc768",
+   "name": "0AFF99F05B989076A6ABF38BEA91A84E7C997610AB6B2E93C475F940EB3E5E",
+   "super": "_OBJC_CLASS_$_NSURLConnection",
+   "imeth": [
+    [
+     "A12199D1159303496B42",
+     "v16@0:8",
+     412772
+    ]
+   ],
+   "cmeth": [
+    [
+     "0C899D32FA4CA41C3517FE9EE58AAA49596DBC07A6AA3388428B108BE924C16ACAC0108E78991AFA76266F81CAFF1954C35F3E5B2A",
+     "@40@0:8@16@24@?32",
+     406256
+    ],
+    [
+     "2BF8EA48DCEC9DC1347DC6CDA0AF1FE2CFCE1938318596EF17EBD7634E7D222E47FE2E31F4385344CE3EE64382B71A147A448761",
+     "@40@0:8@16^@24^@32",
+     409224
+    ],
+    [
+     "C272E25C05",
+     "v16@0:8",
+     416084
+    ]
+   ],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc7e0",
+   "name": "27BB79F763F932E7D18BE090F096BDF2937068848855E78D",
+   "super": "_OBJC_CLASS_$_NSObject",
+   "imeth": [
+    [
+     "E80CE39C7FD9A1DB",
+     "@16@0:8",
+     476128
+    ],
+    [
+     "138A8CE7476549A5A47C70A5",
+     "v24@0:8@16",
+     478120
+    ],
+    [
+     "DF13E766D0374BBBDA918B866F2B",
+     "v16@0:8",
+     478288
+    ]
+   ],
+   "cmeth": [],
+   "ivars": 1816960,
+   "props": 1817000,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc830",
+   "name": "18D810502A7FD95EFF141538026B4AA788B316F993F17CEF",
+   "super": "_OBJC_CLASS_$_NSObject",
+   "imeth": [
+    [
+     "E25A8DCD924CCDB4EB14E51FBE68B69B54F43C95DFD040B0F8A7C57AA7F51DB81A4A",
+     "@24@0:8@16",
+     478412
+    ]
+   ],
+   "cmeth": [],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc880",
+   "name": "C56368CFA3EEABAA9A834AEA7F66716B6FB4982E61DBEEF018DF3B",
+   "super": "_OBJC_CLASS_$_UITextField",
+   "imeth": [
+    [
+     "EAA630BF3B27E6E2AE30E569F7CA3BE3AB34E473CFD0BEA344C95539",
+     "v16@0:8",
+     487176
+    ]
+   ],
+   "cmeth": [],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  },
+  {
+   "addr": "0x1bc8d0",
+   "name": "69D1B33297BC27AD46B98184192E8F1753809A426C26F0CBC23470F5E21C",
+   "super": "_OBJC_CLASS_$_NSObject",
+   "imeth": [
+    [
+     "E04D4ECCA417489528634EFD4BA0BEBE256394843A7D795F7D593504241150EC45A70BE23C31ED6024475ECFCEAC563E2F77A0557FD69C5D2C524C34E59D8347CB0EDEA93270C2CF61A18FDD2AB33A0516991E",
+     "B32@0:8@16@24",
+     487864
+    ]
+   ],
+   "cmeth": [
+    [
+     "C272E25C05",
+     "v16@0:8",
+     487188
+    ]
+   ],
+   "ivars": 0,
+   "props": 0,
+   "protos": 0
+  }
+ ],
+ "cats": [
+  {
+   "addr": "0x1bb8a8",
+   "name": "D29361807EC818BCF1BB8F2866",
+   "cls": "_OBJC_CLASS_$_NSUserDefaults",
+   "imeth": [
+    [
+     "37B03FA3BE1E78A0469009348288A626CA99186B93CE29AC995ED9",
+     "v32@0:8@16@24",
+     418984
+    ],
+    [
+     "E2DE0FEE0A05B86D59E2A9465ABACF37B7E00E41BDD5F4",
+     "@24@0:8@16",
+     419976
+    ],
+    [
+     "09781AF6DB6D478FB1C0F086BDA30AE39EDDD0BFB2B8CC8F6CE8E5A5C38C3149D0E1",
+     "B32@0:8@16@24",
+     421360
+    ],
+    [
+     "1F80619A523179FD378F3F9EC6EB9F6B21D7D1EDEB10BD9327D3A8",
+     "B24@0:8@16",
+     422128
+    ],
+    [
+     "34519D9412DDDEB053DB54AF066E343ECD3A93B624E18572761B71C7D620D403EE",
+     "B32@0:8@16@24",
+     422656
+    ],
+    [
+     "21B7FD890F29CC574F073BC22652798E5569970305458ABDF342AEAC74",
+     "B32@0:8@16@24",
+     423328
+    ],
+    [
+     "2DC34EAE3F46B708CC3685CCE5B0700C021F25167BE5F19D",
+     "@24@0:8@16",
+     423452
+    ],
+    [
+     "0260A3E732D2BE850517C81E23DFB099FAEE12908AC1239597F0DDA5",
+     "@24@0:8@16",
+     423660
+    ]
+   ],
+   "cmeth": [
+    [
+     "C272E25C05",
+     "v16@0:8",
+     416812
+    ],
+    [
+     "DFF935BE61021B857A2FE9BF067C10559DB686B03B26CF355C36309AC6CEAD49410A8A9CE012FB2FD651CAFD9C02EC50AE",
+     "v40@0:8#16:24:32",
+     418496
+    ]
+   ]
+  }
+ ],
+ "binds": {
+  "0x1bc480": "_OBJC_CLASS_$_UIAlertAction",
+  "0x1bc478": "_OBJC_CLASS_$_UIAlertController",
+  "0x1bc490": "_OBJC_CLASS_$_UIApplication",
+  "0x1bc458": "_OBJC_CLASS_$_UIButton",
+  "0x1bc408": "_OBJC_CLASS_$_UIColor",
+  "0x1bc438": "_OBJC_CLASS_$_UIFont",
+  "0x1bc430": "_OBJC_CLASS_$_UIImage",
+  "0x1bc428": "_OBJC_CLASS_$_UIImageView",
+  "0x1bc400": "_OBJC_CLASS_$_UILabel",
+  "0x1bc5e0": "_OBJC_CLASS_$_UIResponder",
+  "0x1bc680": "_OBJC_CLASS_$_UIResponder",
+  "0x1bc498": "_OBJC_CLASS_$_UISceneConfiguration",
+  "0x1bc4a8": "_OBJC_CLASS_$_UIScreen",
+  "0x1bc888": "_OBJC_CLASS_$_UITextField",
+  "0x1bc450": "_OBJC_CLASS_$_UITextView",
+  "0x1bc448": "_OBJC_CLASS_$_UIView",
+  "0x1bc420": "_OBJC_CLASS_$_UIViewController",
+  "0x1bc488": "_OBJC_CLASS_$_UIWindow",
+  "0x1bc658": "_OBJC_METACLASS_$_UIResponder",
+  "0x1bc6a8": "_OBJC_METACLASS_$_UIResponder",
+  "0x1bc860": "_OBJC_METACLASS_$_UITextField",
+  "0x1b4000": "_UIApplicationKeyboardExtensionPointIdentifier",
+  "0x1b4008": "_UIApplicationMain",
+  "0x1b4010": "_UIApplicationUserDidTakeScreenshotNotification",
+  "0x1b4018": "_UIScreenCapturedDidChangeNotification",
+  "0x1b4020": "_UIWindowDidBecomeKeyNotification",
+  "0x1b4028": "_UIWindowDidBecomeVisibleNotification",
+  "0x1b4030": "_CFNetworkCopySystemProxySettings",
+  "0x1bc500": "_OBJC_CLASS_$_NSURLConnection",
+  "0x1bc770": "_OBJC_CLASS_$_NSURLConnection",
+  "0x1bc4c0": "_OBJC_CLASS_$_NSURLSessionTask",
+  "0x1bc6d0": "_OBJC_CLASS_$_NSURLSessionTask",
+  "0x1bc798": "_OBJC_METACLASS_$_NSURLConnection",
+  "0x1bc6f8": "_OBJC_METACLASS_$_NSURLSessionTask",
+  "0x1b4038": "_kCFNetworkProxiesHTTPEnable",
+  "0x1b4040": "_kCFNetworkProxiesHTTPPort",
+  "0x1b4048": "_kCFNetworkProxiesHTTPProxy",
+  "0x1b4050": "_CGAffineTransformMakeScale",
+  "0x1b4058": "_CGDataProviderCreateWithCFData",
+  "0x1b4060": "_CGFontCreateWithDataProvider",
+  "0x1bc460": "_OBJC_CLASS_$_CIFilter",
+  "0x1b4068": "_CTFontManagerRegisterGraphicsFont",
+  "0x1b4070": "_SecCertificateCreateWithData",
+  "0x1b4078": "_SecItemAdd",
+  "0x1b4080": "_SecItemCopyMatching",
+  "0x1b4088": "_SecItemDelete",
+  "0x1b4090": "_SecPolicyCreateSSL",
+  "0x1b4098": "_SecRandomCopyBytes",
+  "0x1b40a0": "_SecTrustCreateWithCertificates",
+  "0x1b40a8": "_SecTrustEvaluateWithError",
+  "0x1b40b0": "_kSecAttrAccount",
+  "0x1b40b8": "_kSecClass",
+  "0x1b40c0": "_kSecClassGenericPassword",
+  "0x1b40c8": "_kSecMatchLimit",
+  "0x1b40d0": "_kSecMatchLimitOne",
+  "0x1b40d8": "_kSecRandomDefault",
+  "0x1b40e0": "_kSecReturnData",
+  "0x1b40e8": "_kSecValueData",
+  "0x1b40f0": "_MTLCreateSystemDefaultDevice",
+  "0x1bc4d0": "_OBJC_CLASS_$_WKWebView",
+  "0x1bc720": "_OBJC_CLASS_$_WKWebView",
+  "0x1bc748": "_OBJC_METACLASS_$_WKWebView",
+  "0x1b40f8": "_NSClassFromString",
+  "0x1b4100": "_NSLog",
+  "0x1b4108": "_NSSearchPathForDirectoriesInDomains",
+  "0x1b4110": "_NSSelectorFromString",
+  "0x1b4118": "_NSStringFromClass",
+  "0x1bc468": "_OBJC_CLASS_$_NSBundle",
+  "0x1bc540": "_OBJC_CLASS_$_NSCharacterSet",
+  "0x1bc4f8": "_OBJC_CLASS_$_NSError",
+  "0x1bc3f0": "_OBJC_CLASS_$_NSFileManager",
+  "0x1bc538": "_OBJC_CLASS_$_NSJSONSerialization",
+  "0x1bc518": "_OBJC_CLASS_$_NSKeyedArchiver",
+  "0x1bc520": "_OBJC_CLASS_$_NSKeyedUnarchiver",
+  "0x1bc418": "_OBJC_CLASS_$_NSMutableString",
+  "0x1bc560": "_OBJC_CLASS_$_NSNotificationCenter",
+  "0x1bc4d8": "_OBJC_CLASS_$_NSNumber",
+  "0x1bc558": "_OBJC_CLASS_$_NSOperationQueue",
+  "0x1bc568": "_OBJC_CLASS_$_NSProcessInfo",
+  "0x1bc440": "_OBJC_CLASS_$_NSString",
+  "0x1bc4b8": "_OBJC_CLASS_$_NSURLComponents",
+  "0x1bc5b8": "_OBJC_CLASS_$_NSObject",
+  "0x1bc608": "_OBJC_CLASS_$_NSObject",
+  "0x1bc7e8": "_OBJC_CLASS_$_NSObject",
+  "0x1bc838": "_OBJC_CLASS_$_NSObject",
+  "0x1bc8d8": "_OBJC_CLASS_$_NSObject",
+  "0x1bc588": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc590": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc628": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc630": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc650": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc6a0": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc6f0": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc740": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc790": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc7b8": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc7c0": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc808": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc810": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc858": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc8a8": "_OBJC_METACLASS_$_NSObject",
+  "0x1bc8b0": "_OBJC_METACLASS_$_NSObject",
+  "0x1b4120": "___objc_personality_v0",
+  "0x1bc598": "__objc_empty_cache",
+  "0x1bc5c0": "__objc_empty_cache",
+  "0x1bc5e8": "__objc_empty_cache",
+  "0x1bc610": "__objc_empty_cache",
+  "0x1bc638": "__objc_empty_cache",
+  "0x1bc660": "__objc_empty_cache",
+  "0x1bc688": "__objc_empty_cache",
+  "0x1bc6b0": "__objc_empty_cache",
+  "0x1bc6d8": "__objc_empty_cache",
+  "0x1bc700": "__objc_empty_cache",
+  "0x1bc728": "__objc_empty_cache",
+  "0x1bc750": "__objc_empty_cache",
+  "0x1bc778": "__objc_empty_cache",
+  "0x1bc7a0": "__objc_empty_cache",
+  "0x1bc7c8": "__objc_empty_cache",
+  "0x1bc7f0": "__objc_empty_cache",
+  "0x1bc818": "__objc_empty_cache",
+  "0x1bc840": "__objc_empty_cache",
+  "0x1bc868": "__objc_empty_cache",
+  "0x1bc890": "__objc_empty_cache",
+  "0x1bc8b8": "__objc_empty_cache",
+  "0x1bc8e0": "__objc_empty_cache",
+  "0x1b4128": "_class_addIvar",
+  "0x1b4130": "_class_addMethod",
+  "0x1b4138": "_class_conformsToProtocol",
+  "0x1b4140": "_class_copyMethodList",
+  "0x1b4148": "_class_getClassMethod",
+  "0x1b4150": "_class_getInstanceMethod",
+  "0x1b4158": "_class_getInstanceVariable",
+  "0x1b4160": "_class_getMethodImplementation",
+  "0x1b4168": "_class_getName",
+  "0x1b4170": "_class_replaceMethod",
+  "0x1b4178": "_method_exchangeImplementations",
+  "0x1b4180": "_method_getImplementation",
+  "0x1b4188": "_method_getName",
+  "0x1b4190": "_method_getTypeEncoding",
+  "0x1b4198": "_objc_alloc",
+  "0x1b41a0": "_objc_allocateClassPair",
+  "0x1b41a8": "_objc_autorelease",
+  "0x1b41b0": "_objc_autoreleaseReturnValue",
+  "0x1b41b8": "_objc_begin_catch",
+  "0x1b41c0": "_objc_copyClassNamesForImage",
+  "0x1b41c8": "_objc_end_catch",
+  "0x1b41d0": "_objc_enumerationMutation",
+  "0x1b41d8": "_objc_exception_rethrow",
+  "0x1b41e0": "_objc_getClass",
+  "0x1b41e8": "_objc_getClassList",
+  "0x1b41f0": "_objc_msgSend",
+  "0x1b41f8": "_objc_registerClassPair",
+  "0x1b4200": "_objc_release",
+  "0x1b4208": "_objc_retain",
+  "0x1b4210": "_objc_retainAutorelease",
+  "0x1b4218": "_objc_retainAutoreleaseReturnValue",
+  "0x1b4220": "_objc_retainAutoreleasedReturnValue",
+  "0x1b4228": "_objc_storeStrong",
+  "0x1b4230": "_objc_terminate",
+  "0x1b4238": "_objc_unsafeClaimAutoreleasedReturnValue",
+  "0x1b4240": "_object_getClass",
+  "0x1b4248": "_object_getIvar",
+  "0x1b4250": "_object_setIvarWithStrongDefault",
+  "0x1b4258": "_sel_getName",
+  "0x1b4260": "_sel_registerName",
+  "0x1b4268": "__Block_object_assign",
+  "0x1b4270": "__NSConcreteGlobalBlock",
+  "0x1b4858": "__NSConcreteGlobalBlock",
+  "0x1b4878": "__NSConcreteGlobalBlock",
+  "0x1b48b8": "__NSConcreteGlobalBlock",
+  "0x1b48f8": "__NSConcreteGlobalBlock",
+  "0x1b49a8": "__NSConcreteGlobalBlock",
+  "0x1b49e8": "__NSConcreteGlobalBlock",
+  "0x1b4a08": "__NSConcreteGlobalBlock",
+  "0x1b4a28": "__NSConcreteGlobalBlock",
+  "0x1b4a48": "__NSConcreteGlobalBlock",
+  "0x1b4a88": "__NSConcreteGlobalBlock",
+  "0x1b4278": "__NSConcreteStackBlock",
+  "0x1b4280": "__NSGetExecutablePath",
+  "0x1b4288": "__Unwind_Resume",
+  "0x1b4290": "___cxa_atexit",
+  "0x1b4298": "___error",
+  "0x1b42a0": "___stack_chk_fail",
+  "0x1b42a8": "___stack_chk_guard",
+  "0x1b42b0": "___stderrp",
+  "0x1b42b8": "___tolower",
+  "0x1b42c0": "___udivti3",
+  "0x1b42c8": "__availability_version_check",
+  "0x1b42d0": "__dispatch_main_q",
+  "0x1b42d8": "__dyld_get_image_header",
+  "0x1b42e0": "__dyld_get_image_name",
+  "0x1b42e8": "__dyld_get_image_vmaddr_slide",
+  "0x1b42f0": "__dyld_image_count",
+  "0x1b42f8": "__dyld_register_func_for_add_image",
+  "0x1b4300": "__os_alloc_once",
+  "0x1b4308": "__os_alloc_once_table",
+  "0x1b4310": "__os_log_default",
+  "0x1b4318": "__os_log_error_impl",
+  "0x1b4320": "__os_log_impl",
+  "0x1b4328": "_abort",
+  "0x1b4330": "_access",
+  "0x1b4338": "_arc4random_buf",
+  "0x1b4340": "_asprintf",
+  "0x1b4348": "_atoi",
+  "0x1b4350": "_bind",
+  "0x1b4358": "_bootstrap_port",
+  "0x1b4360": "_bzero",
+  "0x1b4368": "_calloc",
+  "0x1bcc08": "_calloc",
+  "0x1b4370": "_chmod",
+  "0x1b4378": "_close",
+  "0x1b4380": "_closedir",
+  "0x1b4388": "_connect",
+  "0x1b4390": "_dirname",
+  "0x1b4398": "_dispatch_after",
+  "0x1b43a0": "_dispatch_async",
+  "0x1b43a8": "_dispatch_get_global_queue",
+  "0x1b43b0": "_dispatch_once",
+  "0x1b43b8": "_dispatch_once_f",
+  "0x1b43c0": "_dispatch_time",
+  "0x1b43c8": "_dladdr",
+  "0x1b43d0": "_dlclose",
+  "0x1b43e8": "_exit",
+  "0x1b43f0": "_fclose",
+  "0x1b43f8": "_fcntl",
+  "0x1b4400": "_fileno",
+  "0x1b4408": "_fopen",
+  "0x1b4410": "_fread",
+  "0x1b4418": "_free",
+  "0x1bcc10": "_free",
+  "0x1b4420": "_freeaddrinfo",
+  "0x1b4428": "_fseek",
+  "0x1b4430": "_fstat",
+  "0x1b4438": "_fsync",
+  "0x1b4440": "_ftell",
+  "0x1b4448": "_fts_close",
+  "0x1b4450": "_fts_open",
+  "0x1b4458": "_fts_read",
+  "0x1b4460": "_fwrite",
+  "0x1b4468": "_getaddrinfo",
+  "0x1b4470": "_getfsstat",
+  "0x1b4478": "_getpagesize",
+  "0x1b4480": "_getpeername",
+  "0x1b4488": "_getpid",
+  "0x1b4490": "_gettimeofday",
+  "0x1b4498": "_gmtime_r",
+  "0x1b44a0": "_inet_ntop",
+  "0x1b44a8": "_inet_pton",
+  "0x1b44b0": "_lseek",
+  "0x1b44b8": "_lstat",
+  "0x1b44c0": "_mach_port_deallocate",
+  "0x1b44c8": "_mach_ports_lookup",
+  "0x1b44d0": "_mach_task_self_",
+  "0x1b44d8": "_mach_thread_self",
+  "0x1b44e8": "_memcpy",
+  "0x1b44f0": "_memmove",
+  "0x1b44f8": "_memset",
+  "0x1b4500": "_mkdir",
+  "0x1b4510": "_mprotect",
+  "0x1b4518": "_open",
+  "0x1b4520": "_opendir",
+  "0x1b4528": "_os_log_type_enabled",
+  "0x1b4538": "_printf",
+  "0x1b4540": "_pthread_cond_broadcast",
+  "0x1b4548": "_pthread_cond_wait",
+  "0x1b4550": "_pthread_create",
+  "0x1b4558": "_pthread_exit",
+  "0x1b4560": "_pthread_from_mach_thread_np",
+  "0x1b4568": "_pthread_join",
+  "0x1b4570": "_pthread_mach_thread_np",
+  "0x1b4578": "_pthread_mutex_destroy",
+  "0x1b4580": "_pthread_mutex_init",
+  "0x1b4588": "_pthread_mutex_lock",
+  "0x1b4590": "_pthread_mutex_trylock",
+  "0x1b4598": "_pthread_mutex_unlock",
+  "0x1b45a0": "_pthread_once",
+  "0x1b45a8": "_pthread_rwlock_destroy",
+  "0x1b45b0": "_pthread_rwlock_init",
+  "0x1b45b8": "_pthread_rwlock_rdlock",
+  "0x1b45c0": "_pthread_rwlock_unlock",
+  "0x1b45c8": "_pthread_rwlock_wrlock",
+  "0x1b45d8": "_readdir",
+  "0x1b45e0": "_realloc",
+  "0x1b45e8": "_realpath$DARWIN_EXTSN",
+  "0x1b45f0": "_remove",
+  "0x1b45f8": "_rename",
+  "0x1b4600": "_rewind",
+  "0x1b4608": "_rmdir",
+  "0x1b4610": "_send",
+  "0x1b4618": "_setbuf",
+  "0x1b4620": "_setenv",
+  "0x1b4628": "_setsockopt",
+  "0x1b4630": "_shutdown",
+  "0x1b4638": "_signal",
+  "0x1b4640": "_sleep",
+  "0x1b4648": "_snprintf",
+  "0x1b4650": "_socket",
+  "0x1b4658": "_sprintf",
+  "0x1b4660": "_sscanf",
+  "0x1b4668": "_stat",
+  "0x1b4670": "_strcasestr",
+  "0x1b4678": "_strlcpy",
+  "0x1b4680": "_strncasecmp",
+  "0x1b4688": "_strncpy",
+  "0x1b4690": "_strndup",
+  "0x1b4698": "_strnlen",
+  "0x1b46a0": "_strtol",
+  "0x1b46a8": "_strtoll",
+  "0x1b46b0": "_sysctl",
+  "0x1b46b8": "_sysctlbyname",
+  "0x1b46c0": "_task_info",
+  "0x1b46c8": "_task_threads",
+  "0x1b46d0": "_thread_get_state",
+  "0x1b46d8": "_time",
+  "0x1b46e0": "_truncate",
+  "0x1b46e8": "_uname",
+  "0x1b46f0": "_unlink",
+  "0x1b46f8": "_usleep",
+  "0x1b4700": "_utimensat",
+  "0x1b4708": "_utimes",
+  "0x1b4710": "_vm_deallocate",
+  "0x1b4718": "_vm_protect",
+  "0x1b4720": "_vm_read_overwrite",
+  "0x1b4728": "_vm_region_64",
+  "0x1b4730": "_vsnprintf",
+  "0x1b4738": "_write",
+  "0x1b4740": "_CFBundleGetIdentifier",
+  "0x1b4748": "_CFBundleGetMainBundle",
+  "0x1b4750": "_CFCopyHomeDirectoryURL",
+  "0x1b4758": "_CFDataGetBytePtr",
+  "0x1b4760": "_CFDataGetLength",
+  "0x1b4768": "_CFDataGetTypeID",
+  "0x1b4770": "_CFErrorCopyDescription",
+  "0x1b4778": "_CFGetTypeID",
+  "0x1b4780": "_CFPreferencesAppSynchronize",
+  "0x1b4788": "_CFPreferencesCopyAppValue",
+  "0x1b4790": "_CFPreferencesSetAppValue",
+  "0x1b4798": "_CFRelease",
+  "0x1b47a0": "_CFStringCreateWithCString",
+  "0x1b47a8": "_CFStringGetCString",
+  "0x1b47b0": "_CFStringGetTypeID",
+  "0x1b47b8": "_CFURLCopyFileSystemPath",
+  "0x1b47c0": "_CFUUIDCreate",
+  "0x1b47c8": "_CFUUIDCreateString",
+  "0x1bc3e0": "_OBJC_CLASS_$_NSData",
+  "0x1bc510": "_OBJC_CLASS_$_NSDictionary",
+  "0x1bc4b0": "_OBJC_CLASS_$_NSMutableArray",
+  "0x1bc470": "_OBJC_CLASS_$_NSMutableData",
+  "0x1bc570": "_OBJC_CLASS_$_NSMutableDictionary",
+  "0x1bc4e8": "_OBJC_CLASS_$_NSMutableSet",
+  "0x1bc528": "_OBJC_CLASS_$_NSSet",
+  "0x1bc530": "_OBJC_CLASS_$_NSURL",
+  "0x1bb8b0": "_OBJC_CLASS_$_NSUserDefaults",
+  "0x1bc508": "_OBJC_CLASS_$_NSUserDefaults",
+  "0x1b47d0": "_OBJC_EHTYPE_$_NSException",
+  "0x1b9a70": "___CFConstantStringClassReference",
+  "0x1b9a90": "___CFConstantStringClassReference",
+  "0x1b9ab0": "___CFConstantStringClassReference",
+  "0x1b9ad0": "___CFConstantStringClassReference",
+  "0x1b9af0": "___CFConstantStringClassReference",
+  "0x1b9b10": "___CFConstantStringClassReference",
+  "0x1b9b30": "___CFConstantStringClassReference",
+  "0x1b9b50": "___CFConstantStringClassReference",
+  "0x1b9b70": "___CFConstantStringClassReference",
+  "0x1b9b90": "___CFConstantStringClassReference",
+  "0x1b9bb0": "___CFConstantStringClassReference",
+  "0x1b9bd0": "___CFConstantStringClassReference",
+  "0x1b9bf0": "___CFConstantStringClassReference",
+  "0x1b9c10": "___CFConstantStringClassReference",
+  "0x1b9c30": "___CFConstantStringClassReference",
+  "0x1b9c50": "___CFConstantStringClassReference",
+  "0x1b9c70": "___CFConstantStringClassReference",
+  "0x1b9c90": "___CFConstantStringClassReference",
+  "0x1b9cb0": "___CFConstantStringClassReference",
+  "0x1b9cd0": "___CFConstantStringClassReference",
+  "0x1b9cf0": "___CFConstantStringClassReference",
+  "0x1b9d10": "___CFConstantStringClassReference",
+  "0x1b9d30": "___CFConstantStringClassReference",
+  "0x1b9d50": "___CFConstantStringClassReference",
+  "0x1b9d70": "___CFConstantStringClassReference",
+  "0x1b9d90": "___CFConstantStringClassReference",
+  "0x1b9db0": "___CFConstantStringClassReference",
+  "0x1b9dd0": "___CFConstantStringClassReference",
+  "0x1b9df0": "___CFConstantStringClassReference",
+  "0x1b9e10": "___CFConstantStringClassReference",
+  "0x1b9e30": "___CFConstantStringClassReference",
+  "0x1b9e50": "___CFConstantStringClassReference",
+  "0x1b9e70": "___CFConstantStringClassReference",
+  "0x1b9e90": "___CFConstantStringClassReference",
+  "0x1b9eb0": "___CFConstantStringClassReference",
+  "0x1b9ed0": "___CFConstantStringClassReference",
+  "0x1b9ef0": "___CFConstantStringClassReference",
+  "0x1b9f10": "___CFConstantStringClassReference",
+  "0x1b9f30": "___CFConstantStringClassReference",
+  "0x1b9f50": "___CFConstantStringClassReference",
+  "0x1b9f70": "___CFConstantStringClassReference",
+  "0x1b9f90": "___CFConstantStringClassReference",
+  "0x1b9fb0": "___CFConstantStringClassReference",
+  "0x1b9fd0": "___CFConstantStringClassReference",
+  "0x1b9ff0": "___CFConstantStringClassReference",
+  "0x1ba010": "___CFConstantStringClassReference",
+  "0x1ba030": "___CFConstantStringClassReference",
+  "0x1ba050": "___CFConstantStringClassReference",
+  "0x1ba070": "___CFConstantStringClassReference",
+  "0x1ba090": "___CFConstantStringClassReference",
+  "0x1ba0b0": "___CFConstantStringClassReference",
+  "0x1ba0d0": "___CFConstantStringClassReference",
+  "0x1ba0f0": "___CFConstantStringClassReference",
+  "0x1ba110": "___CFConstantStringClassReference",
+  "0x1ba130": "___CFConstantStringClassReference",
+  "0x1ba150": "___CFConstantStringClassReference",
+  "0x1ba170": "___CFConstantStringClassReference",
+  "0x1b47d8": "_kCFAllocatorDefault",
+  "0x1b47e0": "_kCFPreferencesCurrentApplication"
+ }
+}

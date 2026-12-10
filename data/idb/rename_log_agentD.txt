@@ -1,0 +1,112 @@
+OK 3d04c sub_3D04C -> rasp_dyld_addimage_injected_thread_check
+OK 48c24 sub_48C24 -> rasp_schedule_fast_monitor
+OK 48910 sub_48910 -> rasp_schedule_slow_monitor
+OK 49060 sub_49060 -> rasp_fast_monitor_tick
+OK 4a424 sub_4A424 -> rasp_slow_monitor_tick
+OK 3ff20 sub_3FF20 -> rasp_main_check_dispatcher
+OK 3f430 sub_3F430 -> rasp_cfi_token_target
+OK 140640 sub_140640 -> rasp_react_wipe_app_container
+OK 2e0f0 sub_2E0F0 -> rasp_react_show_block_screen
+OK 2e700 sub_2E700 -> rasp_react_show_block_screen_thunk
+OK 7d5a0 sub_7D5A0 -> rasp_report_threat
+OK 7d2b4 sub_7D2B4 -> rasp_report_threat_code
+OK 7ccb0 sub_7CCB0 -> rasp_report_post_send_update
+OK 195200 sub_195200 -> rasp_report_sink_enforce
+OK 193e90 sub_193E90 -> rasp_report_sink_observe
+OK 146680 sub_146680 -> rasp_evt_put_tag
+OK 146a58 sub_146A58 -> rasp_evt_serialize
+OK 1475b0 sub_1475B0 -> rasp_evt_seal
+OK 1463a0 sub_1463A0 -> rasp_evt_build_simple
+OK 1432b8 sub_1432B8 -> rasp_api_set_debugger
+OK 143390 sub_143390 -> rasp_api_set_emulator
+OK 143460 sub_143460 -> rasp_api_set_unencrypted
+OK 143534 sub_143534 -> rasp_api_set_jailbreak
+OK 143608 sub_143608 -> rasp_api_set_devmode
+OK 1436dc sub_1436DC -> rasp_api_set_jailbreak_summary
+OK 1437b0 sub_1437B0 -> rasp_api_set_hooking
+OK 143880 sub_143880 -> rasp_api_set_env_anomaly
+OK 143ab8 sub_143AB8 -> rasp_register_public_api_class
+OK 144a64 sub_144A64 -> rasp_api_get_bit_debugger
+OK 144b98 sub_144B98 -> rasp_api_get_bit_emulator
+OK 144ccc sub_144CCC -> rasp_api_get_bit_unencrypted
+OK 144df8 sub_144DF8 -> rasp_api_get_bit_0x8
+OK 144f24 sub_144F24 -> rasp_api_get_bit_jailbreak
+OK 145050 sub_145050 -> rasp_api_get_bit_devmode
+OK 145184 sub_145184 -> rasp_api_get_bit_jailbreak2
+OK 1452b8 sub_1452B8 -> rasp_api_get_bit_hooking
+OK 1453ec sub_1453EC -> rasp_api_get_bit_env
+OK 143984 sub_143984 -> rasp_api_set_callback
+OK a5354 sub_A5354 -> rasp_check_debugger_p_traced
+OK a5c00 sub_A5C00 -> rasp_check_debugger_hw_breakpoints
+OK 84170 sub_84170 -> rasp_check_debugger_dyld_notifier_brk
+OK 12f198 sub_12F198 -> rasp_check_code_integrity
+OK 12ef50 sub_12EF50 -> rasp_check_macho_header_integrity
+OK 12eea4 sub_12EEA4 -> rasp_save_macho_header_copy
+OK 9cb50 sub_9CB50 -> rasp_check_devmode_sysctl
+OK 9d46c sub_9D46C -> rasp_check_devmode_raw_syscall
+OK 13e398 sub_13E398 -> rasp_svc_sysctl_kern_osversion
+OK 13e8ec sub_13E8EC -> rasp_get_ios_major_version
+OK 13ef0c sub_13EF0C -> rasp_is_ios14
+OK 8008 sub_8008 -> dp_isPlatformVersionAtLeast
+OK 9e200 sub_9E200 -> rasp_check_jb_paths_svc_access_a
+OK a17d4 sub_A17D4 -> rasp_check_jb_paths_svc_access_b
+OK a368c sub_A368C -> rasp_check_jb_symlinks_lstat
+OK 1023b4 sub_1023B4 -> rasp_check_jb_mounts_getfsstat_1
+OK 102c04 sub_102C04 -> rasp_check_jb_mounts_getfsstat_2
+OK 10355c sub_10355C -> rasp_check_jb_mounts_getfsstat_3
+OK 103d6c sub_103D6C -> rasp_check_jb_mounts_getfsstat_4
+OK 104780 sub_104780 -> rasp_check_jb_path_access
+OK 104964 sub_104964 -> rasp_check_stub_disabled
+OK 104a24 sub_104A24 -> rasp_check_jb_dynlib_api
+OK 106ccc sub_106CCC -> rasp_check_jb_raw_syscalls
+OK 1059d4 sub_1059D4 -> rasp_check_jb_misc
+OK 101ac8 sub_101AC8 -> rasp_check_bundle_location_stat
+OK 10959c sub_10959C -> rasp_check_localhost_port_bind
+OK fc4b0 sub_FC4B0 -> rasp_check_emulator
+OK ff168 sub_FF168 -> rasp_check_emulator_syscalls
+OK 9a384 sub_9A384 -> rasp_check_main_exe_cryptid
+OK 1949c sub_1949C -> rasp_check_hook_framework_symbols
+OK 108af8 sub_108AF8 -> rasp_check_hook_timing
+OK 10931c sub_10931C -> rasp_resolve_timing_target
+OK 13f2d4 sub_13F2D4 -> rasp_scan_memory_signatures
+OK 36b2c sub_36B2C -> rasp_snapshot_objc_imps
+OK 3696c sub_3696C -> rasp_get_method_imp
+OK 39b70 sub_39B70 -> rasp_check_objc_swizzle
+OK 3a8ec sub_3A8EC -> rasp_check_runtime_hooks_b
+OK 3ed84 sub_3ED84 -> rasp_check_ssl_pinning_trust
+OK 3d5c4 sub_3D5C4 -> rasp_create_url_delegate_proxy_class
+OK 3dfb0 sub_3DFB0 -> rasp_proxy_auth_challenge_imp
+OK 366f4 sub_366F4 -> rasp_swizzled_session_factory
+OK 49e04 sub_49E04 -> rasp_check_bundle_file_hash_block
+OK 10c518 sub_10C518 -> rasp_hash_bundle_resources
+OK 4b9d8 sub_4B9D8 -> rasp_check_vpn_proxy
+OK 7aaa0 sub_7AAA0 -> dp_rebind_symbols_all_images
+OK 797e8 sub_797E8 -> dp_rebind_add_entry
+OK 79aac sub_79AAC -> dp_rebind_image
+OK 7ae18 sub_7AE18 -> dp_rebind_addimage_cb
+OK 762a8 sub_762A8 -> dp_hook_rebound_symbol
+OK 8ee24 sub_8EE24 -> dp_patch_target_image
+OK 8f280 sub_8F280 -> dp_patch_image_code
+OK 92f5c sub_92F5C -> rasp_device_info_string
+OK 7f8a4 sub_7F8A4 -> rasp_first_run_image_section_check
+OK 1a094 sub_1A094 -> rasp_check_env_metrics
+OK 4e098 sub_4E098 -> rasp_net_ssl_pin_evaluate
+OK 12ba30 sub_12BA30 -> mbedtls_net_connect
+OK 84638 sub_84638 -> rasp_bootstrap_if_needed
+G OK 1bf8a0 dword_1BF8A0 -> g_rasp_threat_flags
+G OK 1bf8dc dword_1BF8DC -> g_rasp_last_error_code
+G OK 1bf1e0 qword_1BF1E0 -> g_rasp_api_state_bits
+G OK 1bf8b0 off_1BF8B0 -> g_rasp_cfi_fnptr
+G OK 1bcad8 byte_1BCAD8 -> g_rasp_monitor_enabled
+G OK 1bf8a4 byte_1BF8A4 -> g_rasp_fast_monitor_started
+G OK bbf94d byte_BBF94D -> g_cfg_observe_only
+G OK bbf933 byte_BBF933 -> g_cfg_jailbreak_checks
+G OK bbf935 byte_BBF935 -> g_cfg_block_screen
+G OK bbf931 byte_BBF931 -> g_cfg_devmode_enforce
+G OK bbf932 byte_BBF932 -> g_cfg_cryptid_enforce
+G OK bbf934 byte_BBF934 -> g_cfg_ios14_devmode_enforce
+G OK bbf930 byte_BBF930 -> g_cfg_emulator_enforce
+G OK bbf9d0 byte_BBF9D0 -> g_cfg_first_run_check
+G OK 1bf1cc dword_1BF1CC -> g_rasp_saved_macho_magic
+G OK 1bf8a8 qword_1BF8A8 -> g_rasp_bundle_hashes
+G OK 1bcef0 qword_1BCEF0 -> g_rasp_reported_set
