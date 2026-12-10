@@ -1,0 +1,54 @@
+{
+ "scenario": "devmode_ios17",
+ "records": [
+  {
+   "kind": "pb_encode",
+   "phase": "init_3f43c",
+   "message": "incident",
+   "size": 452,
+   "file": "001_incident.pb"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "init_3f43c",
+   "message": "incident",
+   "size": 452,
+   "file": "002_incident.pb"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "003_uploader_state.pb"
+  },
+  {
+   "kind": "http_request",
+   "phase": "upload0_200",
+   "status": 200,
+   "size": 452,
+   "file": "004_request_200.http"
+  },
+  {
+   "kind": "http_request",
+   "phase": "upload0_200",
+   "status": 200,
+   "size": 452,
+   "file": "005_request_200.http"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "006_uploader_state.pb"
+  },
+  {
+   "kind": "uploader",
+   "phase": "upload0_200",
+   "flush_ok": 1,
+   "backoff_base_s": 1,
+   "backoff_max_s": 1800
+  }
+ ]
+}

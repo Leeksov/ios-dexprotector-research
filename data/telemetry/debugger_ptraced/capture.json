@@ -1,0 +1,78 @@
+{
+ "scenario": "debugger_ptraced",
+ "records": [
+  {
+   "kind": "pb_encode",
+   "phase": "init_3f43c",
+   "message": "incident",
+   "size": 442,
+   "file": "001_incident.pb"
+  },
+  {
+   "kind": "seal",
+   "phase": "init_3f43c",
+   "inlen": 3,
+   "cap": 224,
+   "ret": "0x0",
+   "files": [
+    "002_seal_in.bin",
+    "003_seal_out.bin",
+    "004_seal_keys.json"
+   ]
+  },
+  {
+   "kind": "seal",
+   "phase": "slow_tick0",
+   "inlen": 3,
+   "cap": 224,
+   "ret": "0x0",
+   "files": [
+    "005_seal_in.bin",
+    "006_seal_out.bin",
+    "007_seal_keys.json"
+   ]
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "link_user",
+   "message": "incident",
+   "size": 440,
+   "file": "008_incident.pb"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "009_uploader_state.pb"
+  },
+  {
+   "kind": "http_request",
+   "phase": "upload0_200",
+   "status": 200,
+   "size": 442,
+   "file": "010_request_200.http"
+  },
+  {
+   "kind": "http_request",
+   "phase": "upload0_200",
+   "status": 200,
+   "size": 440,
+   "file": "011_request_200.http"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "012_uploader_state.pb"
+  },
+  {
+   "kind": "uploader",
+   "phase": "upload0_200",
+   "flush_ok": 1,
+   "backoff_base_s": 1,
+   "backoff_max_s": 1800
+  }
+ ]
+}

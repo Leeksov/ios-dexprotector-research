@@ -11,9 +11,9 @@ flowchart TB
     E --> R
     R -->|"enforce"| SE["sink 0x195200"]
     R -->|"observe (tag 0x15)"| SO["sink 0x193E90"]
-    SE --> SEAL["rasp_evt_seal 0x1475B0<br/>(WB-AES keys)"]
+    SE --> Q[("persistent queue<br/>Library/.dexp-queue, pb-*.pb")]
     SO --> Q
-    SEAL --> Q[("persistent queue<br/>Library/.dexp-queue, pb-*.pb")]
+    R -->|"reaction"| SEAL["rasp_evt_seal 0x1475B0<br/>(X25519 ECIES, crash blob)"]
     Q --> NET["worker pthreads → HTTPS POST<br/>aws-gate.licelus.com:9443/api/send"]
     SEAL --> CH{"tag 0x0a<br/>block screen?"}
     CH -->|yes| BS["rasp_react_show_block_screen 0x2E0F0<br/>UIApplicationMain with own delegate<br/>'Security Alert' + QR(code)"]
@@ -60,13 +60,16 @@ sequenceDiagram
     Det->>Rep: event(id, data), enforce?
     Rep->>Rep: dedup · flags→code
     Rep->>Env: bundle id · fingerprint · uname · "Version %s (Build %s)" · ISO time
-    Env->>Q: protobuf incident pb-*.pb (sealed)
+    Env->>Q: protobuf incident pb-*.pb (plain, MD5 trailer)
     loop retry with dpat.* counters
         W->>Q: batch
-        W->>S: POST /api/send (API token, SDK 10.159, build 33817, app UUID)
+        W->>S: POST /api/send (HMAC-SHA256 with the API token, app UUID)
         S-->>W: HTTP status → dpat.previous_http_status
     end
 ```
+
+Wire format, queue files, HTTP request, retry logic and the sealed crash blob
+are documented in [15-telemetry-format.md](15-telemetry-format.md).
 
 Storage under `$HOME/Library`: `.dexp-queue`, `.dexp-queue.s`, `.dexp-ll`,
 `pb-*.pb`, `.incidents.q/.r`, `version`, `.iuid0xdd/0xde`; counters

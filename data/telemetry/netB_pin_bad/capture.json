@@ -1,0 +1,40 @@
+{
+ "scenario": "netB_pin_bad",
+ "records": [
+  {
+   "kind": "pb_encode",
+   "phase": "egress:nw:api.revolut.com",
+   "message": "incident",
+   "size": 1488,
+   "file": "001_incident.pb"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "002_uploader_state.pb"
+  },
+  {
+   "kind": "http_request",
+   "phase": "upload0_200",
+   "status": 200,
+   "size": 1488,
+   "file": "003_request_200.http"
+  },
+  {
+   "kind": "pb_encode",
+   "phase": "upload0_200",
+   "message": "uploader_state",
+   "size": 9,
+   "file": "004_uploader_state.pb"
+  },
+  {
+   "kind": "uploader",
+   "phase": "upload0_200",
+   "flush_ok": 1,
+   "backoff_base_s": 1,
+   "backoff_max_s": 1800
+  }
+ ]
+}

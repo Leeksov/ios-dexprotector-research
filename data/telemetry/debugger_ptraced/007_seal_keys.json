@@ -1,0 +1,8 @@
+{
+ "plaintext": "005_seal_in.bin",
+ "sealed": "006_seal_out.bin",
+ "capacity": 224,
+ "eph_private_le": "d8bd225bb80d180810ca2f0ce4a3f2da580442e1d22086c025773b8898443066",
+ "shared": "3514bbec11b71d357012dc411a2701e3e7411c3e2d3a28595184426202320615",
+ "okm": "cde62ca60c9672d847034ffcb25fac1abb96f9d4cee835ac1d4eb75959da350a"
+}

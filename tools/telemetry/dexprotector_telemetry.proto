@@ -1,0 +1,239 @@
+// Telemetry messages of the DexProtector iOS runtime (ios_runtime, Revolut 10.159 build 33817).
+//
+// Recovered from the nanopb descriptors in __const (pb_msgdesc_t, nanopb 0.4 field_info words).
+// Field numbers, wire types, integer widths and repeated/oneof structure are exact. Names are
+// derived from the code that fills each field; "fN" names mark fields whose meaning is unknown
+// or that this build never sets. Descriptor addresses are given for every message.
+//
+// All string/bytes fields are nanopb callbacks; integer fields are proto3 singular (written only
+// when non-zero).
+
+syntax = "proto3";
+
+package dexprotector.telemetry;
+
+// 0x1B9950. HTTP body of POST /api/send and payload of a queue record.
+message Incident {
+  int32 schema_version = 1;      // always 2
+  string status = 2;             // always "blocked"
+  string session_id = 3;         // time-ordered UUID created at telemetry init (per process)
+  string install_id = 4;         // UUID from Library/.iuid0xdd
+  string incident_id = 5;        // fresh time-ordered UUID; also the "Id" header and pb-<id>.pb
+  string app_id = 6;             // "c885ca7b-73f6-43eb-9710-62ca89d38cb2"; also "Authorization"
+  string f7 = 7;                 // context string +368; empty in every capture, also after linkUser:
+  string bundle_id = 8;          // configured bundle id
+  string f9 = 9;                 // never set
+  string device = 10;            // uname: "<version> <machine>"
+  DeviceInfo f11 = 11;           // never set in this build
+  uint64 timestamp_ms = 12;      // Unix time, milliseconds
+  string platform = 13;          // "iOS"
+  string os_version = 14;        // "Version 14.2.1 (Build 18B121)"
+  uint64 f15 = 15;               // always 0
+  string sdk_build = 16;         // "20261106-202612031347"
+  oneof payload {                // which_payload is also sent as the "A-Gate-Route" header
+    Payload17 f17 = 17;          // never produced
+    ObserveReport observe = 18;  // rasp_report_sink_observe (0x193E90)
+    NetworkReport pin = 19;      // rasp_report_net_pin_event (0x197814), pinning failure
+    NetworkReport ct = 20;       // rasp_report_net_ct_event (0x196008), CT probe failure
+    EnforceReport enforce = 21;  // rasp_report_sink_enforce (0x195200)
+    LinkUser link_user = 22;     // rasp_report_link_user (0x1959C0), not persisted
+    Payload24 f24 = 24;          // never produced
+  }
+  repeated Tag tags = 23;        // max 16; dpat.* upload diagnostics, appended at send time
+  string app_version = 25;       // "10.159"
+  string app_build = 26;         // "33817"
+  string sdk_commit = 27;        // "fd7623a5f5c96ec67406a0b57ecaf9948e0a7b86"
+  string bundle_id_runtime = 28; // CFBundleIdentifier, only when it differs from bundle_id
+}
+
+// 0x1B97B0
+message DeviceInfo {
+  string f1 = 1;
+  string f2 = 2;
+  string f3 = 3;
+  string f4 = 4;
+  string f5 = 5;
+  string f6 = 6;
+  string f7 = 7;
+  string f8 = 8;
+  string f9 = 9;
+  int32 f10 = 10;
+  string f11 = 11;
+}
+
+// 0x1B9630. Report-only RASP finding.
+message ObserveReport {
+  int32 code = 1;                // threat code (761, 796, 797, 4096, ...)
+  string event = 2;              // event TLV buffer, lowercase hex
+}
+
+// 0x1B9760. Enforced RASP finding.
+message EnforceReport {
+  oneof kind {
+    Report96B8 f1 = 1;           // never produced
+    ThreatReport threat = 2;     // the only variant written
+    Report9718 f3 = 3;           // never produced
+  }
+}
+
+// 0x1B96F0
+message ThreatReport {
+  int32 code = 1;
+  string event = 2;              // event TLV buffer, lowercase hex
+  repeated string f3 = 3;
+  repeated KeyValues f4 = 4;
+}
+
+// 0x1B96B8
+message Report96B8 {
+  string f1 = 1;
+  repeated string f2 = 2;
+  string f3 = 3;
+  repeated KeyValues f4 = 4;
+}
+
+// 0x1B9680
+message KeyValues {
+  string key = 1;
+  repeated string values = 2;
+}
+
+// 0x1B9718
+message Report9718 {
+  bytes f1 = 1;
+  uint32 f2 = 2;
+  uint64 f3 = 3;
+}
+
+// 0x1B9658. Network protection finding (module disabled in this build, see docs/08).
+message NetworkReport {
+  string time = 1;               // ISO 8601, "2026-12-10T13:19:32.298Z"
+  string host = 2;
+  int32 port = 3;                // 443 for https
+  bool f4 = 4;                   // 1 in every capture
+  repeated bytes chain = 5;      // served certificate chain, PEM, one entry per certificate
+  repeated bytes pins = 6;       // configured pins (pin report only)
+  int32 check = 7;               // 16 = pinning (policy B), 17 = certificate transparency (policy A)
+  string f8 = 8;                 // empty
+  int32 mode = 9;                // policy mode: 1 report, 2 enforce
+}
+
+// 0x1B9788
+message LinkUser {
+  string user_id = 1;
+  int64 f2 = 2;                  // always 0
+}
+
+// 0x1B97D8
+message Tag {
+  string key = 1;
+  string value = 2;              // decimal
+}
+
+// 0x1B9608
+message Payload17 {
+  oneof body {
+    Payload17List list = 1;
+    Payload17Text text = 2;
+  }
+  int32 f3 = 3;
+  int32 f4 = 4;
+}
+
+// 0x1B95A0
+message Payload17List {
+  repeated Payload17Item items = 1;
+}
+
+// 0x1B9568
+message Payload17Item {
+  string f1 = 1;
+  bytes f2 = 2;                  // fixed buffer, max 32 bytes
+  int32 f3 = 3;
+  int64 f4 = 4;
+  string f5 = 5;
+  repeated Payload17Flag f6 = 6;
+  repeated Payload17Entry f7 = 7;
+  int32 f8 = 8;
+}
+
+// 0x1B9528
+message Payload17Flag {
+  string f1 = 1;
+  bool f2 = 2;
+}
+
+// 0x1B9500
+message Payload17Entry {
+  string f1 = 1;
+  int32 f2 = 2;
+  int32 f3 = 3;
+  int32 f4 = 4;
+  bool f5 = 5;
+}
+
+// 0x1B95C8
+message Payload17Text {
+  int32 f1 = 1;
+  string f2 = 2;
+}
+
+// 0x1B98D8
+message Payload24 {
+  Payload24Slot f1 = 1;
+  Payload24Slot f2 = 2;
+  Payload24Slot f3 = 3;
+  Payload24Slot f4 = 4;
+  Payload24Slot f5 = 5;
+  Payload24Slot f6 = 6;
+  Payload24Slot f7 = 7;
+  Payload24Slot f8 = 8;
+}
+
+// 0x1B9868
+message Payload24Slot {
+  oneof v {
+    Payload24A a = 1;
+    Payload24B b = 2;
+  }
+}
+
+// 0x1B9800
+message Payload24A {
+  bytes f1 = 1;
+  uint32 f2 = 2;
+  uint32 f3 = 3;
+}
+
+// 0x1B9828
+message Payload24B {
+  bytes f1 = 1;
+}
+
+// 0x1B99A0. Library/<app_id>-<bundle>/.dexp-queue/.incidents.r.00/pb/pb-<id>.pb
+// (followed on disk by a 16-byte MD5 of the encoded message).
+message QueueRecord {
+  string id = 1;                 // incident_id
+  string route = 2;              // decimal which_payload ("18", "21", ...)
+  bytes incident = 3;            // encoded Incident
+}
+
+// 0x1B9978. Library/<app_id>-<bundle>/.dexp-queue.s (followed by a 16-byte MD5).
+message UploaderState {
+  uint64 first_time_ms = 1;      // first attempt of the current batch
+  int32 try_count = 2;
+  string f3 = 3;                 // never set
+  int32 previous_http_status = 4;
+  int32 previous_error = 5;      // transport error code of the last failed attempt
+}
+
+// 0x1B99C8. Signed CT log list container (support.txt / downloaded list), verified with the
+// secp256k1 key of the transport config. Not part of the incident path.
+message SignedLogList {
+  uint64 f1 = 1;
+  uint64 f2 = 2;
+  bytes f3 = 3;
+  uint64 f4 = 4;
+  bytes f5 = 5;
+  bytes f6 = 6;
+}
