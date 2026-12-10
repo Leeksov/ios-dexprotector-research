@@ -1,0 +1,136 @@
+# DexProtector iOS runtime: reverse engineering
+
+Reverse engineering of `ios_runtime.framework`, the iOS runtime component of
+DexProtector (Licel), build `20261106-202612031342`, as shipped in a production
+fintech app. The repository contains the deobfuscation tooling, static
+decryptors for every protected section, the extracted white-box AES key, a
+complete inventory of the RASP checks, and an emulation bench that runs the
+binary and triggers each check individually.
+
+## Results
+
+| Area | Result |
+|---|---|
+| Control-flow flattening | removed from all functions; no dispatcher left in the IDB |
+| Constant obfuscation | 5 965 stack-table loads folded to immediates, 5 389 decode loops removed |
+| Imports | 247 runtime-bound GOT slots recovered and typed with SDK prototypes |
+| Crypto | HKDF(`__text`) / AES-128-GCM / white-box AES-256 / AES-128-CTR, reproduced offline |
+| White-box AES | AES-256 key and input encoding matrix recovered by table-fault DFA |
+| Strings, ObjC names | 384 string call sites and 348 ObjC names decrypted |
+| Detections | 42 checks with addresses, indicators, event ids, gating and reactions |
+| Test bench | 94 scenarios on Chomper; clean runs on iOS 14.2.1, 16.4 and 17.4 report nothing |
+| Coverage | all 1 148 reachable functions classified; no check outside the inventory |
+
+## Overview
+
+```mermaid
+flowchart TB
+    M(["first malloc() in the process"]) -->|__interpose| B["dp_bootstrap_lazy_init<br/>anti-emulation, csops, own header"]
+    B --> K1["HKDF-SHA256(salt, __text)"]
+    K1 --> G["AES-128-GCM"]
+    G --> IMP["__content10<br/>import table, 247 GOT slots"]
+    G --> WBT["__content9<br/>white-box AES tables"]
+    WBT --> WB{{"white-box AES-256"}}
+    WB --> CTR["AES-128-CTR"]
+    CTR --> POOL["__content1: string pool<br/>(replaces decoy __content2)"]
+    CTR --> OBJC["__content7/8: ObjC names"]
+    CTR --> CFG["__content11: runtime config"]
+    B --> INIT["10 constructors"]
+    CFG --> INIT
+    INIT --> SCHED["startup, 0.1 s, 2 s"]
+    SCHED --> DET["42 checks"]
+    DET --> FL[("threat flags")]
+    FL --> RE["block screen or container wipe"]
+    FL --> TEL["telemetry to licelus.com"]
+    FL --> API["RtcStatus API, getJWT:"]
+```
+
+## Main findings
+
+- The bootstrap runs from a `malloc` interpose. dyld applies `__interpose`
+  process-wide, so the first `malloc` call anywhere starts the protector's
+  import binder before libobjc parses the image and before any constructor.
+  See [02](docs/02-bootstrap.md).
+- Level-1 keys are derived with HKDF-SHA256 from the image's own
+  `__TEXT,__text`. Modifying the code breaks decryption of the import table,
+  the white-box tables, the string pool, the ObjC names and the bundle HMAC key.
+  See [03](docs/03-crypto.md).
+- The string pool, `__objc_methname`, `__objc_classname` and `__cstring` on disk
+  contain random letters. The real data is decrypted into place at runtime;
+  running the string decryptor on the on-disk pool returns random bytes.
+  See [04](docs/04-obfuscation.md).
+- The bootstrap checks for real hardware with `LDAXR`, a plain `STR` to the same
+  address, then `STLXR`. On a real CPU the store clears the exclusive monitor
+  and `STLXR` fails; unicorn and QEMU report success and the bootstrap exits
+  without decrypting anything. See [02](docs/02-bootstrap.md).
+- The white-box is AES-256 in CBC mode with the IV taken from the tables and a
+  128x128 GF(2) matrix applied to the input. See [09](docs/09-whitebox-aes.md).
+- Reactions are a block screen with a QR-encoded error code or deletion of all
+  files in the app container. A function pointer assembled one byte per
+  dispatcher stage makes skipped stages crash. See [06](docs/06-reactions-and-telemetry.md).
+
+## Detections
+
+| Area | Checks | This build |
+|---|---|---|
+| Jailbreak | 14 paths and 8 directories via raw `access`; mounts (`/dev/md0`, non-APFS root, unsealed root, extra `/` mount); `/var/jb`; Dopamine jbserver XPC; `/private/preboot` layout; AMFI sysctl OID order; root-owned bundle; `bind(127.0.0.1:49152)`; `bootstrap_look_up` timing for `lh:` / `cy:` | on, code 797 (block screen) |
+| Emulator / VM | preboot layout, L2 cache size, `isiOSAppOnMac`, `/Users/` home, no Metal device, `VPHONE600AP` / `vresearch1`, `apticket.der`, IOKit VirtIO / ParavirtGPU / vphone | on, code 754 |
+| Developer mode | `developer_mode_status` via libc and raw syscall 274 | report only (blocks on iOS 16) |
+| Debugger | `P_TRACED`, hardware breakpoints and watchpoints, `BRK` on the dyld notifier, `CS_DEBUGGED`, `get-task-allow` | always on, code 752, wipe |
+| Hooks / injection | image loaded from a non-pthread thread, trampoline signatures in anonymous r-x memory, Dobby symbols, `exit()` prologue change, trampolines in `dladdr` / `exit` / `task_info` | on, codes 799 / 798 / 751 |
+| Integrity | `cryptid == 0`, HMAC-SHA256 of each bundle image `__text`, Adler-32 of bundle resources | on, codes 773 / 750 |
+| Camera | AVCapture method snapshot and inline-hook check, JPEG/ICC validation of captured photos | on (enforced on iOS 16) |
+| Environment | IORegistry entry-ID statistics | report / 797 |
+| Network | CT-verified TLS probe, SPKI pinning, proxy and VPN detection | off (not configured) |
+| UI | custom keyboard block, screenshot and recording masking | off (not configured) |
+
+Full inventory: [docs/05-detections.md](docs/05-detections.md).
+
+## Layout
+
+```
+docs/       write-up, 13 chapters
+tools/      ida/  emu/  decrypt/  whitebox/  netcfg/  bench/
+data/       decrypted sections, maps (GOT, strings, ObjC, syscalls, white-box keys),
+            IDB patch log, bench results
+legacy/     first iteration (Hex-Rays microcode deflattener, early helpers)
+```
+
+## Usage
+
+```bash
+python3 -m pip install -r requirements.txt
+export DP_BIN=/path/to/ios_runtime.framework/ios_runtime
+export DP_APP=/path/to/App.app
+export DP_ROOTFS=/path/to/chomper/rootfs/ios
+
+python3 tools/decrypt/static_decrypt.py "$DP_BIN" work/out      # sections and strings
+python3 tools/decrypt/objc_names.py     "$DP_BIN"               # ObjC names
+python3 tools/decrypt/verify_blob23.py  "$DP_BIN" "$DP_APP"     # bundle HMAC set
+python3 tools/whitebox/wb_extract.py    "$DP_BIN" data/decrypted/content9_l1.bin
+python3 tools/bench/bench.py --scenario jb_var_jb -v
+```
+
+The target binary and the IDA database are not included.
+
+## Documentation
+
+1. [Architecture](docs/01-architecture.md)
+2. [Bootstrap and anti-emulation](docs/02-bootstrap.md)
+3. [Crypto and virtual sections](docs/03-crypto.md)
+4. [Obfuscation](docs/04-obfuscation.md)
+5. [Detections](docs/05-detections.md)
+6. [Reactions and telemetry](docs/06-reactions-and-telemetry.md)
+7. [Runtime config](docs/07-config.md)
+8. [Network module](docs/08-network-module.md)
+9. [White-box AES](docs/09-whitebox-aes.md)
+10. [Bundle integrity blob](docs/10-integrity-blob.md)
+11. [Test bench](docs/11-test-bench.md)
+12. [Coverage audit](docs/12-coverage.md)
+13. [Tooling and workflow](docs/13-tooling-and-workflow.md)
+
+## Disclaimer
+
+Independent security research for educational and defensive purposes. Not
+affiliated with Licel or with the vendor of the analysed app. Code is under the
+MIT license.
