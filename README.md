@@ -20,6 +20,7 @@ binary and triggers each check individually.
 | Detections | 42 checks with addresses, indicators, event ids, gating and reactions |
 | Test bench | 94 scenarios on Chomper; clean runs on iOS 14.2.1, 16.4 and 17.4 report nothing |
 | Coverage | all 1 148 reachable functions classified; no check outside the inventory |
+| Portability | locator + pipeline validated on a second app and newer protector build (`20261202`) with no manual configuration |
 
 ## Overview
 

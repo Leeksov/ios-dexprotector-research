@@ -140,11 +140,15 @@ def main():
                 tag = hmac.new(key, t, hashlib.sha256).digest()
                 idx = table.index(tag) if tag in table else None
                 if idx is not None:
-                    found.add(idx)
+                    # the table may hold the same tag several times (e.g. images with an empty __text)
+                    found.update(i for i, e in enumerate(table) if e == tag)
                 note = " (FairPlay-encrypted on disk: in-memory text differs, cannot verify offline)" if cryptid else ""
                 print("%-4s %s  %s%s" % ("#%d" % idx if idx is not None else "--", tag.hex(), os.path.relpath(p, app), note))
     missing = [i for i in range(len(table)) if i not in found]
-    print("\n%d/%d blob entries reproduced%s" % (len(found), len(table), "" if not missing else "; unmatched: %s" % missing))
+    dups = len(table) - len(set(table))
+    print("\n%d/%d blob entries reproduced%s%s" % (len(found), len(table),
+          " (%d duplicate entries)" % dups if dups else "",
+          "" if not missing else "; unmatched: %s" % missing))
     sys.exit(0 if not missing else 1)
 
 

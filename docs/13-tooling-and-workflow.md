@@ -205,6 +205,44 @@ Limits:
   `emu/lite_emu.py` only apply to the analysed build.
 * A new build needs a decrypted (`cryptid 0`) binary like the analysed one.
 
+
+### Validation on a second build
+
+The pipeline was run without any manual configuration on a different app and a
+newer protector build:
+
+| | Reference build | Second build |
+|---|---|---|
+| App | Revolut 10.159 (33817) | Durak Online (`com.rstgames.durak`) 1.11.12 (79) |
+| Protector build | `20261106-202612031342` | `20261202-202612031548` |
+| `ios_runtime` SHA-256 | `f5609545…f7ee380` | `d2a799ee…7238f934` |
+| `ios_runtime` UUID | `4D443FA6-…-9B6A106357AB` | `FDC94EDA-6D6D-3CB6-BAAF-E78F2344182B` |
+| Functions | 2 111 | 1 437 found by the locator |
+| Runtime GOT slots | 247 | 258 (emulated binding agrees on all) |
+| String call sites | 384 | 400 |
+| ObjC names (`__content7`) | 332 | 332 |
+| Named functions carried over | reference | 245 / 277 |
+| Detector entry points located | reference | 36 |
+| White-box AES-256 key | `d7b5297d…f5f5aec0` | `2c1ceba2…fff3da36` (different) |
+| Bundle HMAC set (tag `0x23`) | 18 / 18 | 44 / 44 (8 duplicates: frameworks with an empty `__text`) |
+| Run time | 13 s (3 min with `--wb`) | 14 s (3 min 19 s with `--wb`) |
+
+Observations from the second build:
+
+* Every step (locate, bootstrap emulation, section and string decryption, ObjC
+  names, white-box key extraction, bundle HMAC) succeeded with values found by
+  the locator alone.
+* The white-box key differs per build, so the tables and key must be extracted
+  for each app; the table layout and the attack are unchanged.
+* The virtual-section layout, HKDF info bytes (`0x44`, `0x57`, `0x58`), the
+  exclusive-monitor probe and the config TLV format are unchanged.
+* The config differs: the jailbreak battery (tag `0x08`) and the iOS 16
+  developer-mode reaction (tag `0x09`) are off, tag `0x03` is on, and tag `0x25`
+  lists a single protected file.
+
+The located values for this build are in
+[`data/build/20261202-202612031548.json`](../data/build/20261202-202612031548.json).
+
 ## Notes
 
 * Questions about behaviour (config layouts, branch conditions) should be
