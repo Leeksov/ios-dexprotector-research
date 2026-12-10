@@ -55,7 +55,7 @@ Whole `__text` disassembled twice (original and with deobfuscation patches), wit
   all such calls are inside inventoried functions.
 * Constants assembled byte-by-byte from many loads (~7 000 sites) are invisible
   to the pattern scanner; the reachability audit covers them functionally.
-* What the host app does with `RtcStatus`, `agree.dxp`, telemetry is outside
-  this binary.
+* The host app does not reference `RtcStatus`, `getJWT:`, `agree.dxp` or the
+  telemetry files (see [14-host-integration.md](14-host-integration.md)).
 * Nothing was run on a physical device.
 

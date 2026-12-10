@@ -79,6 +79,7 @@ flowchart LR
 | Chomper test bench | [11-test-bench.md](11-test-bench.md) |
 | Coverage audit | [12-coverage.md](12-coverage.md) |
 | Tooling & workflow | [13-tooling-and-workflow.md](13-tooling-and-workflow.md) |
+| Host app integration | [14-host-integration.md](14-host-integration.md) |
 
 ## Constructors
 

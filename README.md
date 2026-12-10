@@ -128,6 +128,7 @@ The target binary and the IDA database are not included.
 11. [Test bench](docs/11-test-bench.md)
 12. [Coverage audit](docs/12-coverage.md)
 13. [Tooling and workflow](docs/13-tooling-and-workflow.md)
+14. [Host app integration](docs/14-host-integration.md)
 
 ## Disclaimer
 
