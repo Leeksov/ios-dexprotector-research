@@ -3,7 +3,10 @@
 
 Container (plaintext of __content11 after AES-CTR): sequence of records
     u8 tag | u32 LE length | value[length]
-parsed by dp_parse_config_tlv (0x93230) into the 200-byte cfg @0xBBF928. The parser returns 0 only if
+parsed by dp_parse_config_tlv into the 200-byte cfg g_runtime_config. Absolute addresses in this
+text are those of build 20261106-202612031342 (parser 0x93230, cfg 0xBBF928); for another build take
+symbols["dp_parse_config_tlv"] and data["g_runtime_config"] from its build file, the field offsets
+relative to the cfg base are the same. The parser returns 0 only if
 every record is consumed exactly (a short/long value -> -1 -> dp_load_runtime_config does not latch and
 the cfg stays zeroed after the next memset).
 
@@ -100,6 +103,7 @@ def build(base=None, a=None, b=None, overrides=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=dpenv.work("content11_net.bin"))
+    ap.add_argument("--base", help="decrypted __content11 of the target build (default: data/decrypted/content11.bin)")
     ap.add_argument("--json", help="JSON file {a:{...}, b:{...}} with policy parameters")
     a_ = ap.parse_args()
     if a_.json:
@@ -108,7 +112,7 @@ if __name__ == "__main__":
         p = {"a": {"mode": 2, "min_sct": 0, "hosts": [[1, "revolut.com"]]},
              "b": {"mode": 2, "entries": [{"flags": 1, "host": "revolut.com",
                                            "pins": ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="], "backup": [], "expiry": 4102444800}]}}
-    blob = build(a=p.get("a"), b=p.get("b"))
+    blob = build(base=open(a_.base, "rb").read() if a_.base else None, a=p.get("a"), b=p.get("b"))
     open(a_.out, "wb").write(blob)
     for t, v in parse(blob):
         if t in (0x18, 0x19): print("tag %#x len %d : %s" % (t, len(v), v.hex()))

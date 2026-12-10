@@ -1,6 +1,10 @@
 from Crypto.Cipher import AES
-K=bytes.fromhex('d7b5297d7c092f5fbc2483ee9ebcce9df3025524d5f484883e6ab501f5f5aec0')
-COLS=[int(l,16) for l in open(__file__.rsplit('/',1)[0]+'/M_cols.txt') if l.strip()] if '/' in __file__ else [int(l,16) for l in open('M_cols.txt') if l.strip()]
+import json as _json, os as _os
+# key and input matrix from wb_extract.py output (default: the committed keys of build 20261106-202612031342)
+_KEYS = _os.environ.get("DP_WB_KEYS", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "data", "maps", "wb_keys.json"))
+_W = _json.load(open(_KEYS))
+K = bytes.fromhex(_W["aes256_key"])
+COLS = [int(c, 16) for c in _W["input_encoding_M_columns"]]
 def matvec(cols,x):
     xi=int.from_bytes(x,'big'); o=0
     for i in range(128):

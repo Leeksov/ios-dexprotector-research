@@ -1,6 +1,14 @@
-import struct,sys
+"""Reference model of dp_string_decrypt (ARX keystream keyed by the 8-word table inside the real pool).
+
+The table is read from the decrypted pool (content1.bin, DP_DECRYPTED or data/decrypted) at
+data["string_keytab"] of the build file matched to DP_BIN."""
+import os,struct,sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import dpenv, dpbuild
 M=0xffffffff
-T=struct.unpack('<8I',bytes.fromhex("6844666a787343626849656261706e6b7a716e416a7979477a7a43757a434561"))
+_BI=dpbuild.for_binary(dpenv.BIN) if os.path.exists(dpenv.BIN) else dpbuild.load()
+_POOL=open(os.path.join(os.environ.get('DP_DECRYPTED', dpenv.data('decrypted')), 'content1.bin'),'rb').read()
+T=struct.unpack_from('<8I',_POOL,_BI.data('string_keytab')-_BI.vsection('__content2')[1])
 def block(x,y):  # x=v51 (a1[0]), y=v50 (a1[1])
     c=0
     while True:

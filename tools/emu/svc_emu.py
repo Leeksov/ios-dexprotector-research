@@ -15,7 +15,9 @@ def statfs(mnton,mntfrom=b'/dev/disk1s6',fstype=b'apfs'):
     return bytes(b)
 class SE(Emu):
     def __init__(s,policy=None):
-        super().__init__(patched=True); s.uc.mem_write(0xBCC000,open(dpenv.data('decrypted','content1.bin'),'rb').read()); s.log=[]; s.policy=policy or {}
+        super().__init__(patched=True)
+        pool = os.path.join(os.environ.get('DP_DECRYPTED', dpenv.data('decrypted')), 'content1.bin')   # real string pool
+        s.uc.mem_write(s.bi.vsection('__content2')[1], open(pool,'rb').read()); s.log=[]; s.policy=policy or {}
         s.uc.hook_add(UC_HOOK_INTR,s.intr)
         s.uc.hook_add(UC_HOOK_MEM_UNMAPPED,s.unm)
     def unm(s,uc,acc,addr,size,val,ud):

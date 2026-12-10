@@ -17,7 +17,7 @@ class CI(SE):
         return super().hk(uc,addr,size,ud)
 def go(**kw):
     e=CI(**kw)
-    try: r=e.call(0x12F198,[],30000000)
+    try: r=e.call(e.bi.sym('rasp_check_code_integrity'),[],30000000)
     except UcError as ex: r='ERR %s pc=%x'%(ex,e.uc.reg_read(UC_ARM64_REG_PC))
     return e,r
 if __name__=='__main__':

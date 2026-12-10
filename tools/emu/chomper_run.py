@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Run ios_runtime bootstrap + InitFuncs under Chomper; capture GOT, sub_1352A4 strings."""
+"""Run ios_runtime bootstrap + InitFuncs under Chomper; capture GOT and dp_string_decrypt strings.
+
+usage: chomper_run.py <ios_runtime> <out.json>   (addresses from the build file, see tools/locate)"""
 import sys, json, logging, struct, traceback
 from chomper import Chomper
 from chomper.const import ARCH_ARM64, OS_IOS
@@ -8,8 +10,9 @@ from unicorn.arm64_const import UC_ARM64_REG_X10, UC_ARM64_REG_X0, UC_ARM64_REG_
 BIN = sys.argv[1]
 OUT = sys.argv[2]
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__))))
-import dpenv
+import dpenv, dpbuild
 ROOT = dpenv.ROOTFS
+BI = dpbuild.for_binary(BIN)
 logging.basicConfig(level=logging.WARNING)
 log = logging.getLogger("run")
 
@@ -20,8 +23,9 @@ print("base %x" % B)
 res = {"base": B, "strdec": [], "runs": [], "got": {}}
 
 # anti-emulation: exclusive-monitor probe (LDAXR; STR same addr; STLXR) -> real HW: STLXR fails
-def excl(uc, addr, size, ud): uc.reg_write(UC_ARM64_REG_X10, 1)
-emu.add_hook(B + 0x8AF14, excl)
+STATUS = UC_ARM64_REG_X0 + BI.val("excl_status_reg")
+def excl(uc, addr, size, ud): uc.reg_write(STATUS, 1)
+emu.add_hook(B + BI.sym("excl_monitor_probe"), excl)
 
 # own dlopen/dlsym for this module (system dlopen in chomper can't load libSystem.B / UIKit)
 fake = {}; stubs = {}; stubname = {}
@@ -49,7 +53,7 @@ def my_dlsym(uc, addr, size, ud):
     else: a = mk_stub(n, data=n.startswith(("OBJC_", "_OBJC_", "k", "UI", "NS")) and not n[2:3].islower() and "(" not in n)
     stubname[a] = n
     emu.set_retval(a)
-for slot, fn in ((0x1B43D8, my_dlopen), (0x1B43E0, my_dlsym)):
+for slot, fn in ((BI.got_slot("dlopen"), my_dlopen), (BI.got_slot("dlsym"), my_dlsym)):
     t = emu.create_buffer(8); emu.write_u32(t, 0xD65F03C0)
     emu.add_hook(t, fn)
     emu.write_u64(B + slot, t)
@@ -88,7 +92,7 @@ def dec_ret(uc, addr, size, ud):
     except Exception as e: fn = repr(e)
     res["secdec"].append({"src": "%x" % (src - 4), "n": n, "caller": "%x" % (lr - B), "file": fn})
     print("  section decrypt from %x n=%x caller=%x" % (src - 4, n, lr - B))
-emu.add_hook(B + 0x81EB8, dec_enter, return_callback=dec_ret)
+emu.add_hook(B + BI.sym("dp_decrypt_section"), dec_enter, return_callback=dec_ret)
 
 pend = {}
 def sd_enter(uc, addr, size, ud):
@@ -100,7 +104,7 @@ def sd_ret(uc, addr, size, ud):
     try: out = emu.read_bytes(a1, min(a2, 512))
     except Exception: out = b""
     res["strdec"].append({"blob": "%x" % (a0 - B), "len": a2, "out": out.hex(), "caller": "%x" % (lr - B), "blob_rt": blob.hex()})
-emu.add_hook(B + 0x1352A4, sd_enter, return_callback=sd_ret)
+emu.add_hook(B + BI.sym("dp_string_decrypt"), sd_enter, return_callback=sd_ret)
 
 def run(name, addr, *args):
     try:
@@ -111,23 +115,25 @@ def run(name, addr, *args):
     print(name, res["runs"][-1][1], len(res["strdec"]))
 
 for i in range(3):
-    run("boot%d" % i, B + 0x848C4, 0x40)
-    if emu.read_u8(B + 0x1BCEF8): break
+    run("boot%d" % i, B + BI.sym("dp_bootstrap_lazy_init"), 0x40)
+    if emu.read_u8(B + BI.data("g_bootstrap_done")): break
 
-SECS = {"cstring": (0x19B810, 0x1A25C0), "objc_methname": (0x1A9610, 0x1AB7FB), "objc_classname": (0x1AB7FB, 0x1AB96B),
-        "objc_methtype": (0x1AB96B, 0x1AC508), "const_text": (0x1A25C0, 0x1A9610), "data_const": (0x1B4838, 0x1B9A70),
-        "objc_selrefs": (0x1BBC38, 0x1BC3D8), "cfstring": (0x1B9A70, 0x1BA190), "content": (0xBC0000, 0xD20000)}
-for n, (lo, hi) in SECS.items():
-    open(OUT + ".post_%s.bin" % n, "wb").write(emu.read_bytes(B + lo, hi - lo))
-GOT = B + 0x1B4000
-vals = [emu.read_u64(GOT + 8 * i) for i in range(0x7E8 // 8)]
+SECS = {"cstring": "__TEXT,__cstring", "objc_methname": "__TEXT,__objc_methname", "objc_classname": "__TEXT,__objc_classname",
+        "objc_methtype": "__TEXT,__objc_methtype", "const_text": "__TEXT,__const", "data_const": "__DATA,__const",
+        "objc_selrefs": "__DATA,__objc_selrefs", "cfstring": "__DATA,__cfstring", "content": "__DATA0,__content0"}
+for n, sect in SECS.items():
+    lo, size = BI.section(sect)
+    open(OUT + ".post_%s.bin" % n, "wb").write(emu.read_bytes(B + lo, size))
+GA, GN = BI.got
+vals = [emu.read_u64(B + GA + 8 * i) for i in range(GN // 8)]
 for i, v in enumerate(vals):
-    res["got"]["%x" % (0x1B4000 + 8 * i)] = stubname.get(v) or (emu.debug_symbol(v) if v else None)
+    res["got"]["%x" % (GA + 8 * i)] = stubname.get(v) or (emu.debug_symbol(v) if v else None)
 print("GOT filled:", sum(1 for v in vals if v), "/", len(vals))
 
-for f in [0x3cfac, 0x36308, 0x3f43c, 0x48758, 0x48884, 0x754ac, 0x75a74, 0x76cac, 0x15a6a0, 0x199e38]:
+for f in BI.init_funcs:
     run("init_%x" % f, B + f)
 
-res["pool_rt"] = emu.read_bytes(B + 0xBCC000, 0x8000).hex()
+_, pa, pn = BI.vsection("__content2")
+res["pool_rt"] = emu.read_bytes(B + pa, pn).hex()
 json.dump(res, open(OUT, "w"), indent=0)
 print("strdec captured:", len(res["strdec"]))

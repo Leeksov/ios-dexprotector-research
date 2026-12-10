@@ -1,58 +1,46 @@
 #!/usr/bin/env python3
 """Reproducible key extraction for the two white-box AES users in DexProtector ios_runtime.
 
-  WB-1  sub_A6DA4(iv_or_0, in, out, n)  : CBC-decrypt, block = AES-256-Dec_K(M*c), IV = tables[0:16] when arg0==0
-  WB-2  sub_C4848(in, n, &out, &outlen, tables) : RFC 5649 KWP unwrap with the same block function
+  WB-1  wb_aes_cbc_decrypt(iv_or_0, in, out, n)  : CBC-decrypt, block = AES-256-Dec_K(M*c), IV = tables[0:16] when arg0==0
+  WB-2  wb_aes_kwp_unwrap(in, n, &out, &outlen, tables) : RFC 5649 KWP unwrap with the same block function
 
-Both share one table blob (qword_1BCF10 = decrypted __content9 layer 1).
+Both share one table blob (data["wb_table_ptr"] = decrypted __content9 layer 1). Addresses come from
+the build file (tools/locate/locate.py); build 20261106-202612031342: WB-1 0xA6DA4, WB-2 0xC4848.
 Method: unicorn emulation + table-fault DFA (byte fault before the last two InvMixColumns),
 then input-encoding recovery (linear 128x128 GF(2) matrix M) by querying 128 basis vectors.
 
-usage: python3 wb_extract.py [binary] [tables]
+usage: python3 wb_extract.py [binary] [tables] [-o wb_keys.json] [--matrix M.txt]
 needs: unicorn, pycryptodome
 """
-import sys, os, struct, json, itertools, collections
-from unicorn import *
-from unicorn.arm64_const import *
+import sys, os, struct, json, itertools, collections, argparse
 from Crypto.Cipher import AES
 
-BIN = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DP_BIN", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "target", "ios_runtime"))
-TAB = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/decrypted/content9_l1.bin")
-D = open(BIN, 'rb').read(); T = open(TAB, 'rb').read()
-assert len(T) == 1257488
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "locate"))
+import dpbuild
+from macho import MachO
+from uemu import WhiteBox
+
+ap = argparse.ArgumentParser()
+ap.add_argument("binary", nargs="?", default=os.environ.get("DP_BIN", os.path.join(HERE, "..", "..", "target", "ios_runtime")))
+ap.add_argument("tables", nargs="?", default=os.path.join(HERE, "..", "..", "data", "decrypted", "content9_l1.bin"))
+ap.add_argument("-o", "--out", default=os.path.join(HERE, "wb_keys.json"))
+ap.add_argument("--matrix", help="also write the 128 input-matrix columns, one hex line each")
+ARGS = ap.parse_args()
+BI = dpbuild.for_binary(ARGS.binary)
+M_ = MachO(open(ARGS.binary, 'rb').read())
+T = open(ARGS.tables, 'rb').read()
+assert len(T) == BI.val("wb_tables_size"), "tables do not match this build"
 
 # ---------------------------------------------------------------- emulator
-HEAP, STACK, END, TB = 0x50000000, 0x70000000, 0x42000000, 0x60000000
-INP, OUT, PP = HEAP + 0x100000, HEAP + 0x200000, HEAP + 0x300000
-heapptr = [0]
 def make():
-    mu = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
-    mu.mem_map(0, 0x1c0000); mu.mem_write(0, D[:0x1c0000])                 # __TEXT + __DATA file part
-    mu.mem_map(0x1c0000, 0xa00000)                                         # rest of __DATA (zero fill)
-    mu.mem_map(0xbc0000, 0x160000); mu.mem_write(0xbc0000, D[0x1c0000:0x320000])  # __DATA0
-    for a, s in ((HEAP, 0x400000), (STACK, 0x100000), (END, 0x1000), (TB, (len(T) + 0xfff) & ~0xfff)): mu.mem_map(a, s)
-    mu.mem_write(TB, T); mu.mem_write(0x1BCF10, struct.pack('<Q', TB))    # what sub_A6D90 does
-    def libc(mu, addr, size, u):
-        R = lambda n: mu.reg_read(UC_ARM64_REG_X0 + n)
-        if addr == 0x19b318: p = heapptr[0]; heapptr[0] += (R(0) + 15) & ~15; mu.reg_write(UC_ARM64_REG_X0, p)  # malloc
-        elif addr == 0x19b324: mu.mem_write(R(0), bytes(mu.mem_read(R(1), R(2))))                              # memcpy
-        elif addr == 0x122678 and R(1): mu.mem_write(R(0), b'\0' * R(1))                                       # secure bzero
-        mu.reg_write(UC_ARM64_REG_PC, mu.reg_read(UC_ARM64_REG_LR))
-    for a in (0x19b318, 0x19b324, 0x19b1f8, 0x122678): mu.hook_add(UC_HOOK_CODE, libc, begin=a, end=a)
-    return mu
-def call(mu, fn, args):
-    mu.reg_write(UC_ARM64_REG_SP, STACK + 0xF0000); mu.reg_write(UC_ARM64_REG_LR, END)
-    for i, v in enumerate(args): mu.reg_write(UC_ARM64_REG_X0 + i, v)
-    mu.emu_start(fn, END, count=200_000_000)
-    return mu.reg_read(UC_ARM64_REG_X0) & 0xffffffff
+    return WhiteBox(M_, T, BI.sym("wb_aes_cbc_decrypt"), BI.data("wb_table_ptr"),
+                    wb2=BI.sym("wb_aes_kwp_unwrap"), imports=BI.imports)
 def wb1(mu, data, iv_ptr=0):
-    mu.mem_write(INP, data); call(mu, 0xA6DA4, (iv_ptr, INP, OUT, len(data))); return bytes(mu.mem_read(OUT, len(data)))
+    return mu.dec(data, iv_ptr)
 def wb2(mu, data):
-    heapptr[0] = HEAP + 0x340000
-    mu.mem_write(INP, data); mu.mem_write(PP, b'\0' * 16)
-    r = call(mu, 0xC4848, (INP, len(data), PP, PP + 8, TB))
-    p, n = struct.unpack('<QQ', bytes(mu.mem_read(PP, 16)))
-    return r, (bytes(mu.mem_read(p, n)) if r == 0 else None)
+    return mu.unwrap(data)
 
 # ---------------------------------------------------------------- AES helpers
 SB = [0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76]
@@ -104,8 +92,8 @@ def dfa_round(mu, IV, rnd, transform, nper=3):
         for _ in range(nper):
             x = os.urandom(16); d = os.urandom(1)[0] | 1
             ref = xor(wb1(mu, x), IV)
-            mu.mem_write(TB + addr, b''.join(orig[4*(i^d):4*(i^d)+4] for i in range(256)))
-            flt = xor(wb1(mu, x), IV); mu.mem_write(TB + addr, orig)
+            mu.poke_table(addr, b''.join(orig[4*(i^d):4*(i^d)+4] for i in range(256)))
+            flt = xor(wb1(mu, x), IV); mu.poke_table(addr, orig)
             pairs.append((transform(ref), transform(flt)))
     key = [None] * 16
     for c in range(4):
@@ -148,10 +136,11 @@ def main():
         for i in range(0, len(data), 16): out += xor(Dp(data[i:i+16]), prev); prev = data[i:i+16]
         return out
     # validation against the emulated white box
-    pairs = {0x1BCAF8: 16, 0x1BCB08: 16, 0x1BCB48: 32, 0x1BCAD9: 16}
+    blobs = BI.blobs()
+    pairs = dict(blobs[r] for r in ("objc_names", "string_pool", "config", "dart_snapshot") if r in blobs)
     res = {}
     for a, n in pairs.items():
-        c = D[a:a+n]; w = wb1(mu, c); assert w == cbc(c), hex(a); res[hex(a)] = w.hex()
+        c = M_.read(a, n); w = wb1(mu, c); assert w == cbc(c), hex(a); res[hex(a)] = w.hex()
     for n in (16, 48, 80):
         r = os.urandom(n); assert wb1(mu, r) == cbc(r)
     # WB-2: RFC5649 unwrap of a test vector wrapped with the model inverse
@@ -181,12 +170,15 @@ def main():
         return a + b''.join(R)
     for m in (5, 16, 32, 64):
         P = os.urandom(m); r, o = wb2(mu, kwp_wrap(P)); assert r == 0 and o == P
-    r, o = wb2(mu, D[0x1BC8F8:0x1BC8F8 + 0x50])           # what rasp_jwe_build passes (len 0x50)
+    ja, jn = blobs["jwe"]
+    r, o = wb2(mu, M_.read(ja, jn))                         # what rasp_jwe_build passes
     out = dict(aes256_key=key.hex(), round_keys_dec_order=[K0.hex(), K1.hex(), K2.hex()],
                cbc_iv=IV.hex(), input_encoding_M_columns=[c.hex() for c in cols],
                wb1_known_pairs=res, jwe_blob_unwrap_ret=r)
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wb_keys.json'), 'w'), indent=1)
+    json.dump(out, open(ARGS.out, 'w'), indent=1)
+    if ARGS.matrix:
+        open(ARGS.matrix, 'w').write('\n'.join(c.hex() for c in cols))
     print('AES-256 key :', key.hex()); print('CBC IV      :', IV.hex())
     print('M(x) columns written to wb_keys.json; all WB-1 pairs and WB-2 KWP round-trips verified')
-    print('rasp_jwe_build blob @0x1BC8F8 (80 B) unwrap ->', 'OK' if r == 0 else 'integrity failure (placeholder data)')
+    print('rasp_jwe_build blob @%#x (%d B) unwrap ->' % (ja, jn), 'OK' if r == 0 else 'integrity failure (placeholder data)')
 if __name__ == '__main__': main()

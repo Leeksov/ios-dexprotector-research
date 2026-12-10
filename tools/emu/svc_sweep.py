@@ -1,15 +1,24 @@
 # SVC sweep: run each SVC-containing function in unicorn (svc_emu) with either the current IDB
-# __text (deobfuscated) or the ORIGINAL file __text, log x16 + args at every SVC.
+# __text (deobfuscated, analysed build only) or the ORIGINAL file __text, log x16 + args at every SVC.
+# usage: svc_sweep.py orig|idb      (addresses from the build file matched to DP_BIN)
 import sys, os, json, struct
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.dirname(D))
-import dpenv
+import dpenv, dpbuild
 import svc_emu
 from unicorn.arm64_const import *
 BIN=dpenv.BIN
+BI=dpbuild.for_binary(BIN)
 mode=sys.argv[1]
-TEXT=(open(BIN,'rb').read()[0x8000:1682844] if mode=='orig' else bytes(__import__('lite_emu').Emu(patched=True).uc.mem_read(0x8000,1682844-0x8000)))
-FUNCS={0x848c4:'dp_bootstrap_lazy_init',0x9c4f8:'osversion_is_pre_ios14',0x9d46c:'devmode_raw',0x9e200:'jb_paths_a',0xa17d4:'jb_paths_b',
- 0xff168:'vm_preboot',0x100e00:'vphone_hw',0x101714:'apticket',0x101ac8:'bundle_owner',0x1067c8:'name2oid',0x106ccc:'jb_preboot',0x13e398:'sysctl_osver'}
+TA,TS=BI.text
+TEXT=(open(BIN,'rb').read()[TA:TA+TS] if mode=='orig' else bytes(__import__('lite_emu').Emu(patched=True).uc.mem_read(TA,TS)))
+LABELS={'dp_bootstrap_lazy_init':'dp_bootstrap_lazy_init','rasp_svc_osversion_is_pre_ios14':'osversion_is_pre_ios14',
+ 'rasp_check_devmode_raw_syscall':'devmode_raw','rasp_check_jb_paths_svc_access_a':'jb_paths_a','rasp_check_jb_paths_svc_access_b':'jb_paths_b',
+ 'rasp_check_vm_preboot_layout_raw':'vm_preboot','rasp_check_vphone_hw_sysctl_raw':'vphone_hw','rasp_check_apticket_factorydata':'apticket',
+ 'rasp_check_bundle_owner_root':'bundle_owner','rasp_svc_sysctl_name2oid':'name2oid','rasp_check_jb_preboot_layout_raw':'jb_preboot',
+ 'rasp_svc_sysctl_kern_osversion':'sysctl_osver'}
+FUNCS={BI.sym(n):l for n,l in LABELS.items() if BI.has_sym(n)}
+VER_AT_LEAST=BI.sym('dp_isPlatformVersionAtLeast'); PROBE=BI.sym('excl_monitor_probe')
+STATUS=UC_ARM64_REG_X0+BI.val('excl_status_reg')
 res={}
 for fn,nm in FUNCS.items():
     def p202(se,a,info):
@@ -20,16 +29,16 @@ for fn,nm in FUNCS.items():
     def p169(se,a,info):
         if a[2]: se.uc.mem_write(a[2],struct.pack('<I',0x00000301))   # CS_VALID|CS_HARD|CS_KILL|CS_ENFORCEMENT|... no CS_DEBUGGED
         return 0
-    e=svc_emu.SE({202:p202,169:p169}); e.uc.mem_write(0x8000,TEXT)
+    e=svc_emu.SE({202:p202,169:p169}); e.uc.mem_write(TA,TEXT)
     # forced stubs: dp_isPlatformVersionAtLeast -> 1 ; _NSGetExecutablePath fills a path
     from unicorn import UC_HOOK_CODE
     def force(uc,addr,size,ud):
-        if addr==0x8008:
+        if addr==VER_AT_LEAST:
             uc.reg_write(UC_ARM64_REG_X0,1); uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(UC_ARM64_REG_LR))
-    e.uc.hook_add(UC_HOOK_CODE,force,begin=0x8008,end=0x8008)
-    e.uc.mem_write(0x1bcef8,b'\0'*4)   # g_bootstrap_done = 0 (BSS; IDB dump shows 0xFF)
-    def stlxr(uc,addr,size,ud): uc.reg_write(UC_ARM64_REG_X10,1)   # real-HW exclusive-monitor result
-    e.uc.hook_add(UC_HOOK_CODE,stlxr,begin=0x8af14,end=0x8af14)
+    e.uc.hook_add(UC_HOOK_CODE,force,begin=VER_AT_LEAST,end=VER_AT_LEAST)
+    e.uc.mem_write(BI.data('g_bootstrap_done'),b'\0'*4)   # g_bootstrap_done = 0 (BSS; IDB dump shows 0xFF)
+    def stlxr(uc,addr,size,ud): uc.reg_write(STATUS,1)   # real-HW exclusive-monitor result
+    e.uc.hook_add(UC_HOOK_CODE,stlxr,begin=PROBE,end=PROBE)
     def nsg(uc,addr,size,ud):
         if e.names.get(addr)=='_NSGetExecutablePath':
             p=b'/private/var/containers/Bundle/Application/2305AA14-F491-40E0-BF02-88BDBABF51AE/Revolut.app/Revolut\0'

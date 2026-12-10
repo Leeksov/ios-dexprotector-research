@@ -2,17 +2,16 @@
 
 Loads the Mach-O segments straight from DP_BIN. With patched=True the IDB
 deobfuscation patch log (data/idb/patches.json, big-endian words) is applied,
-so code runs exactly as it reads in the deobfuscated IDB.
-GOT slots are pointed at named RET stubs (names from data/maps/got_map.json);
-a few libc functions are modelled, every other import call is logged.
+so code runs exactly as it reads in the deobfuscated IDB (analysed build only).
+GOT slots are pointed at named RET stubs (names from the build file's GOT map
+and dyld binds); a few libc functions are modelled, every other import call is
+logged.
 """
 import json, struct, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import dpenv
+import dpenv, dpbuild
 from unicorn import *
 from unicorn.arm64_const import *
-
-BOUND = {'0x1b43d8': 'dlopen', '0x1b43e0': 'dlsym', '0x1b44e0': 'malloc', '0x1b4508': 'mmap', '0x1b4530': 'pread', '0x1b45d0': 'read'}
 
 def load_segments(path):
     d = open(path, 'rb').read()
@@ -27,24 +26,30 @@ def load_segments(path):
 
 class Emu:
     def __init__(s, patched=False, binpath=None):
+        binpath = binpath or dpenv.BIN
+        s.bi = bi = dpbuild.for_binary(binpath)
         uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM); s.uc = uc
-        uc.mem_map(0, 0xd30000)
-        for vm, vs, b in load_segments(binpath or dpenv.BIN):
-            if vm < 0xd30000 and b: uc.mem_write(vm, b[:0xd30000 - vm])
+        end = (bi.image_end + 0xFFFF) & ~0xFFFF
+        uc.mem_map(0, end)
+        for vm, vs, b in load_segments(binpath):
+            if vm < end and b: uc.mem_write(vm, b[:end - vm])
         if patched:
+            if os.path.abspath(bi.path) != os.path.abspath(dpbuild.DEFAULT):
+                raise ValueError("patches.json belongs to build %s" % dpbuild.DEFAULT_ID)
             for e in json.load(open(dpenv.data('idb', 'patches.json'))):
                 uc.mem_write(int(e['ea'], 16), int(e['new'], 16).to_bytes(4, 'little'))
         uc.mem_map(0x70000000, 0x100000)    # stack
         uc.mem_map(0x60000000, 0x1000000)   # heap/data
         uc.mem_map(0x50000000, 0x10000)     # import stubs
         s.heap = 0x60800000; s.calls = []; s.names = {}
-        got = json.load(open(dpenv.data('maps', 'got_map.json'))); got.update(BOUND)
+        ga, gn = bi.got
+        got = dict(bi.got_map); got.update({k: v for k, v in bi.bound.items() if ga <= k < ga + gn})
         for k, v in got.items():
-            k = int(k, 16); stub = 0x50000000 + (k - 0x1b4000) * 2
+            stub = 0x50000000 + (k - ga) * 2
             uc.mem_write(stub, struct.pack('<I', 0xd65f03c0))
             uc.mem_write(k, struct.pack('<Q', stub)); s.names[stub] = v
         uc.hook_add(UC_HOOK_CODE, s.hk, begin=0x50000000, end=0x5000ffff)
-        uc.mem_write(0x1b42a8, struct.pack('<Q', 0x60000ff0))
+        uc.mem_write(bi.got_slot('__stack_chk_guard'), struct.pack('<Q', 0x60000ff0))
     def r(s, i): return s.uc.reg_read(UC_ARM64_REG_X0 + i)
     def cstr(s, a, n=4096): return bytes(s.uc.mem_read(a, n).split(b'\0')[0])
     def malloc(s, n):

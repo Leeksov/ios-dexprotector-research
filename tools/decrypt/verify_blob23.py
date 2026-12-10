@@ -4,12 +4,14 @@
 Usage: verify_blob23.py <ios_runtime> <App.app> [content11.bin]
 
 content11.bin = decrypted runtime config TLV (static_decrypt.py output). If omitted, the
-script uses data/decrypted/content11.bin from the repo, else runs static_decrypt.py to a temp dir.
+script uses data/decrypted/content11.bin when the binary is the analysed build, else runs
+static_decrypt.py to a temp dir. Salt address and info byte come from the build file
+(tools/locate/locate.py).
 
-Algorithm (rasp_check_bundle_image_text_hash 0x10BEB0):
+Algorithm (rasp_check_bundle_image_text_hash):
   ikm  = in-memory __TEXT,__text of the dyld image whose path contains
          "Frameworks/ios_runtime.framework/ios_runtime"   (bytes at sect.addr + slide, size sect.size)
-  key  = HKDF-SHA256(salt = 32 B @ VA 0x1BCB18 of ios_runtime, ikm, info = b"X" (0x58), L = 16)
+  key  = HKDF-SHA256(salt = 32 B at data["hkdf_salt"], ikm, info = values["info_bundle_hmac"] ("X"), L = 16)
   for every dyld image whose standardized path hasPrefix(standardized bundlePath)
       and is not excluded (tag 0x27 list, empty here) and passes sub_139D2C (no __content12 marker):
       for every section (__TEXT, __text):
@@ -19,8 +21,9 @@ Algorithm (rasp_check_bundle_image_text_hash 0x10BEB0):
 """
 import hashlib, hmac, os, struct, subprocess, sys, tempfile
 
-SALT_VA = 0x1BCB18
-INFO = b"X"
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import dpbuild
+
 SELF_PATH = "Frameworks/ios_runtime.framework/ios_runtime"
 
 
@@ -83,11 +86,11 @@ def hkdf_sha256(salt, ikm, info, L):
     return okm[:L]
 
 
-def load_blob(rt_path, cfg_path):
+def load_blob(rt_path, cfg_path, bi):
     if cfg_path is None:
         here = os.path.dirname(os.path.abspath(__file__))
         cand = os.path.join(here, "..", "..", "data", "decrypted", "content11.bin")
-        if os.path.exists(cand):
+        if os.path.exists(cand) and os.path.abspath(bi.path) == os.path.abspath(dpbuild.DEFAULT):
             cfg_path = cand
         else:
             tmp = tempfile.mkdtemp()
@@ -104,18 +107,20 @@ def load_blob(rt_path, cfg_path):
 
 def main():
     rt_path, app = sys.argv[1], sys.argv[2]
-    blob, excl = load_blob(rt_path, sys.argv[3] if len(sys.argv) > 3 else None)
+    bi = dpbuild.for_binary(rt_path)
+    salt_va, info = bi.data("hkdf_salt"), bytes([bi.val("info_bundle_hmac")])
+    blob, excl = load_blob(rt_path, sys.argv[3] if len(sys.argv) > 3 else None, bi)
     table = [blob[i:i + 32] for i in range(0, len(blob) & ~31, 32)]
     print("blob 0x23: %d bytes = %d HMAC-SHA256 tags; exclusion list (tag 0x27): %r" % (len(blob), len(table), excl))
 
     rt = thin(open(rt_path, "rb").read())
     segs, _, _ = macho(rt)
-    salt = rt[va2off(segs, SALT_VA):][:32]
+    salt = rt[va2off(segs, salt_va):][:32]
     (ikm,), _ = text_sections(rt)
-    key = hkdf_sha256(salt, ikm, INFO, 16)
-    print("salt @0x1BCB18 = %s" % salt.hex())
+    key = hkdf_sha256(salt, ikm, info, 16)
+    print("salt @%#x = %s" % (salt_va, salt.hex()))
     print("ikm  = ios_runtime __TEXT,__text, %d bytes, sha256 %s" % (len(ikm), hashlib.sha256(ikm).hexdigest()[:16]))
-    print("key  = HKDF-SHA256(salt, ikm, info='X', 16) = %s\n" % key.hex())
+    print("key  = HKDF-SHA256(salt, ikm, info=%r, 16) = %s\n" % (info.decode("latin1"), key.hex()))
 
     found = set()
     for root, _, files in os.walk(app):

@@ -2,9 +2,11 @@ import os, sys
 try: _TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 except NameError: _TOOLS = os.environ["DP_TOOLS"]   # when exec()'d inside IDA, set DP_TOOLS=<repo>/tools
 sys.path.insert(0, _TOOLS); sys.path.insert(0, os.path.join(_TOOLS, "ida"))
-import dpenv
+import dpenv, dpbuild
 import json, idc, idautils, ida_name, ida_bytes, ida_typeinf, ida_funcs, ida_nalt
-m = {int(k, 16): v for k, v in json.load(open(dpenv.data("maps", "got_map.json"))).items()}
+_h = ida_nalt.retrieve_input_file_sha256()
+BI = dpbuild.for_sha256(_h.hex() if isinstance(_h, bytes) else str(_h).lower(), required=False)
+m = dict(BI.got_map)          # runtime-bound GOT slots (decrypted __content10), from the build file
 til = ida_typeinf.get_idati()
 def named_tif(n):
     t = ida_typeinf.tinfo_t()
@@ -19,8 +21,9 @@ for a, n in m.items():
     ida_bytes.create_qword(a, 8, True)
     log["slots"] += 1
 # stubs: ADRP X16; LDR X16,[X16,#off]; BR X16
-ea = 0x19AD9C
-while ea < 0x19B810:
+ea, n_stubs = BI.section("__TEXT,__stubs")
+end = ea + n_stubs
+while ea < end:
     w0 = ida_bytes.get_dword(ea); w1 = ida_bytes.get_dword(ea + 4)
     if (w0 & 0x9F00001F) == 0x90000010:
         immlo = (w0 >> 29) & 3; immhi = (w0 >> 5) & 0x7FFFF; imm = (immhi << 2) | immlo

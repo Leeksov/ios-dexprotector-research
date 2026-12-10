@@ -1,0 +1,13685 @@
+{
+"build": {
+"protector_build": "20261106-202612031342",
+"sha256": "f5609545ee85e600407882e05e74a2bc03baa25036ff835af9f111c2af7ee380"
+},
+"functions": {
+"0x100e00": {
+"c": [
+"0x1352a4",
+"0x136d3c",
+"0x136c74"
+],
+"name": "rasp_check_vphone_hw_sysctl_raw",
+"t": [
+"i:__error",
+"i:memset",
+"k:dp_string_decrypt",
+"s:VPHONE600AP",
+"s:hw.model",
+"s:hw.platform",
+"s:vresearch1"
+]
+},
+"0x101714": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_check_apticket_factorydata",
+"t": [
+"i:__error",
+"k:dp_string_decrypt",
+"n:svc1",
+"s:/private/var/hardware/FactoryData/System/Library/Caches/apticket.der"
+]
+},
+"0x101ac8": {
+"c": [
+"0x136d70",
+"0x136c74"
+],
+"name": "rasp_check_bundle_owner_root",
+"t": [
+"i:_NSGetExecutablePath",
+"i:__error",
+"i:dirname",
+"i:realpath$DARWIN_EXTSN",
+"n:svc1"
+]
+},
+"0x1023b4": {
+"c": [
+"0x1352a4",
+"0x136c94"
+],
+"name": "rasp_check_jb_rootfs_md0",
+"t": [
+"i:getfsstat",
+"i:malloc",
+"k:dp_string_decrypt",
+"s:/dev/md0"
+]
+},
+"0x102c04": {
+"c": [
+"0x1352a4",
+"0x136c94"
+],
+"name": "rasp_check_jb_rootfs_not_apfs",
+"t": [
+"i:getfsstat",
+"i:malloc",
+"k:dp_string_decrypt",
+"s:/private/preboot",
+"s:apfs",
+"s:bindfs"
+]
+},
+"0x10355c": {
+"c": [
+"0x136c94",
+"0x1352a4"
+],
+"name": "rasp_check_jb_rootfs_not_sealed_snapshot",
+"t": [
+"i:getfsstat",
+"i:malloc",
+"k:dp_string_decrypt",
+"s:com.apple.os.update"
+]
+},
+"0x10370": {
+"c": [
+"0x12e73c",
+"0x12e648",
+"0x12e634",
+"0x12e70c"
+],
+"name": "dp_aes_key_wrap",
+"t": []
+},
+"0x103d6c": {
+"c": [],
+"name": "rasp_check_jb_multiple_root_mounts",
+"t": [
+"i:getfsstat",
+"i:malloc"
+]
+},
+"0x104780": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_check_jb_var_jb",
+"t": [
+"i:access",
+"k:dp_string_decrypt",
+"s:/var/jb"
+]
+},
+"0x104964": {
+"c": [],
+"name": "rasp_check_stub_disabled",
+"t": []
+},
+"0x104a24": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_check_jb_dopamine_jbserver_xpc",
+"t": [
+"i:_os_alloc_once",
+"i:_os_alloc_once_table",
+"i:dlopen",
+"i:dlsym",
+"i:mach_ports_lookup",
+"i:mach_task_self_",
+"k:dp_string_decrypt",
+"s:/usr/lib/system/libxpc.dylib",
+"s:action",
+"s:jb-domain",
+"s:root-path",
+"s:xpc_dictionary_create_empty",
+"s:xpc_dictionary_get_string",
+"s:xpc_dictionary_set_uint64",
+"s:xpc_pipe_create_from_port",
+"s:xpc_pipe_routine_with_flags"
+]
+},
+"0x1059d4": {
+"c": [
+"0x9c4f8",
+"0x1352a4",
+"0x1067c8"
+],
+"name": "rasp_check_amfi_sysctl_oid_consistency",
+"t": [
+"i:memset",
+"k:dp_string_decrypt",
+"s:security.mac.amfi.developer_mode_resolved",
+"s:security.mac.amfi.developer_mode_status",
+"s:security.mac.amfi.launch_constraints_enforced",
+"s:security.mac.amfi.launch_env_logging"
+]
+},
+"0x1067c8": {
+"c": [
+"0x136c74"
+],
+"name": "rasp_svc_sysctl_name2oid",
+"t": [
+"i:__error",
+"n:svc1"
+]
+},
+"0x106ccc": {
+"c": [
+"0x1352a4",
+"0x136c74",
+"0x136d70",
+"0x1366a0",
+"0x136c94"
+],
+"name": "rasp_check_jb_preboot_layout_raw",
+"t": [
+"i:__error",
+"i:strncpy",
+"k:dp_string_decrypt",
+"n:svc4",
+"s:/private/preboot/",
+"s:AppleInternal",
+"s:LocalPolicy.cryptex1.img4",
+"s:System",
+"s:private",
+"s:usr"
+]
+},
+"0x108af8": {
+"c": [
+"0x10927c",
+"0x135c44",
+"0x23f9c",
+"0x1352a4",
+"0x13e16c"
+],
+"name": "rasp_check_jb_tweak_service_timing",
+"t": [
+"i:bootstrap_port",
+"i:free",
+"k:dp_string_decrypt",
+"s:com.revolut.revolut",
+"s:cy:",
+"s:lh:"
+]
+},
+"0x108d4": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_get_dxpid",
+"t": [
+"i:CFGetTypeID",
+"i:CFPreferencesAppSynchronize",
+"i:CFPreferencesCopyAppValue",
+"i:CFPreferencesSetAppValue",
+"i:CFRelease",
+"i:CFStringCreateWithCString",
+"i:CFStringGetCString",
+"i:CFStringGetTypeID",
+"i:CFUUIDCreate",
+"i:CFUUIDCreateString",
+"i:kCFAllocatorDefault",
+"i:kCFPreferencesCurrentApplication",
+"k:dp_string_decrypt",
+"s:dxpid"
+]
+},
+"0x10927c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10931c": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_resolve_bootstrap_look_up",
+"t": [
+"i:dlopen",
+"i:dlsym",
+"k:dp_string_decrypt",
+"s:/usr/lib/libSystem.B.dylib",
+"s:bootstrap_look_up"
+]
+},
+"0x10959c": {
+"c": [
+"0x13ef0c"
+],
+"name": "rasp_check_localhost_port_bind",
+"t": [
+"i:bind",
+"i:close",
+"i:memset",
+"i:socket"
+]
+},
+"0x109cac": {
+"c": [
+"0x136c94",
+"0x136750",
+"0x139d2c",
+"0x1352a4",
+"0x12ca8c",
+"0x136d9c",
+"0x13d688",
+"0x1475b0",
+"0x140640",
+"0x13cfcc",
+"0x13db18",
+"0x12b274",
+"0x916f4",
+"0x136be8",
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x12d5b0"
+],
+"name": "rasp_check_bundle_image_text_hash",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_name",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count",
+"i:free",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"k:mbedtls_hkdf",
+"o:bundlePath",
+"o:hasPrefix:",
+"o:stringByStandardizingPath",
+"o:stringWithUTF8String:",
+"s:.dylib",
+"s:Frameworks/ios_runtime.framework/ios_runtime",
+"s:__TEXT",
+"s:__text"
+]
+},
+"0x10c518": {
+"c": [
+"0x916f4",
+"0x918a8"
+],
+"name": "rasp_hash_bundle_resources",
+"t": [
+"i:OBJC_CLASS_$_NSMutableDictionary",
+"i:OBJC_CLASS_$_NSNumber",
+"i:fclose",
+"i:fopen",
+"i:fread",
+"i:memset",
+"i:objc_autoreleaseReturnValue",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:bundlePath",
+"o:containsString:",
+"o:countByEnumeratingWithState:objects:count:",
+"o:dictionary",
+"o:fileSystemRepresentation",
+"o:numberWithUnsignedInt:",
+"o:pathsForResourcesOfType:inDirectory:",
+"o:setObject:forKeyedSubscript:",
+"o:stringByReplacingOccurrencesOfString:withString:"
+]
+},
+"0x10d0bc": {
+"c": [
+"0x11abec",
+"0x136730",
+"0x118bfc",
+"0x10e344",
+"0x11ac00",
+"0x13670c",
+"0x118cd8",
+"0x125a2c",
+"0x125abc",
+"0x12647c",
+"0x125f20",
+"0x10e3f8",
+"0x11dc9c",
+"0x10e48c",
+"0x10e540",
+"0x136be8",
+"0x126400"
+],
+"name": null,
+"t": []
+},
+"0x10d60c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10d624": {
+"c": [
+"0x136750",
+"0x1216e0",
+"0x1216f4",
+"0x1218e8",
+"0x10d0bc"
+],
+"name": null,
+"t": []
+},
+"0x10d82c": {
+"c": [
+"0x11d934",
+"0x10d624",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x10d888": {
+"c": [],
+"name": null,
+"t": [
+"i:snprintf"
+]
+},
+"0x10d970": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10d9b8": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x10da50": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x10dab0": {
+"c": [
+"0x136c74",
+"0x10ef04",
+"0x136be8",
+"0x1366a0",
+"0x110368",
+"0x10ee44",
+"0x12668c",
+"0x126620",
+"0x10f030",
+"0x12ca8c",
+"0x12d26c",
+"0x12d14c",
+"0x10ffc0",
+"0x1100b4",
+"0x10da50"
+],
+"name": null,
+"t": [
+"i:inet_pton",
+"i:time"
+]
+},
+"0x10e324": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10e330": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10e344": {
+"c": [
+"0x10fee0",
+"0x11ac00",
+"0x1193f0",
+"0x119114",
+"0x1226b4",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x10e3f8": {
+"c": [
+"0x118bfc",
+"0x126108"
+],
+"name": null,
+"t": []
+},
+"0x10e48c": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": []
+},
+"0x10e540": {
+"c": [
+"0x126584",
+"0x118bfc",
+"0x118c40",
+"0x12192c",
+"0x119148",
+"0x10eb20",
+"0x10ec84",
+"0x10e968",
+"0x126c04",
+"0x126c7c",
+"0x126b88",
+"0x10eaa4"
+],
+"name": null,
+"t": []
+},
+"0x10e968": {
+"c": [
+"0x118bfc",
+"0x118c40",
+"0x118cd8"
+],
+"name": null,
+"t": []
+},
+"0x10eaa4": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": []
+},
+"0x10eb20": {
+"c": [
+"0x118bfc",
+"0x1266f8"
+],
+"name": null,
+"t": []
+},
+"0x10ec84": {
+"c": [
+"0x118bfc",
+"0x11abec"
+],
+"name": null,
+"t": []
+},
+"0x10ee44": {
+"c": [
+"0x110368",
+"0x110340"
+],
+"name": null,
+"t": []
+},
+"0x10ef04": {
+"c": [
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x10f030": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x10f1e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f1f4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f210": {
+"c": [
+"0x136730",
+"0x10f210",
+"0x110560",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x10f588": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f5a8": {
+"c": [
+"0x11038c"
+],
+"name": null,
+"t": []
+},
+"0x10f680": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f708": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f790": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x10f918": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x10f9c0": {
+"c": [
+"0x116ea4"
+],
+"name": null,
+"t": []
+},
+"0x10f9e4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10f9fc": {
+"c": [
+"0x116ea4",
+"0x118ae8"
+],
+"name": null,
+"t": []
+},
+"0x10faa8": {
+"c": [
+"0x116ea4"
+],
+"name": null,
+"t": []
+},
+"0x10fb74": {
+"c": [
+"0x116ea4"
+],
+"name": null,
+"t": []
+},
+"0x10fc18": {
+"c": [
+"0x116ea4"
+],
+"name": null,
+"t": []
+},
+"0x10fcbc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fcd0": {
+"c": [
+"0x11abec",
+"0x116e70"
+],
+"name": null,
+"t": []
+},
+"0x10fd10": {
+"c": [
+"0x116f48"
+],
+"name": null,
+"t": []
+},
+"0x10fd3c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fd78": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fd8c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fda8": {
+"c": [
+"0x12e52c"
+],
+"name": null,
+"t": []
+},
+"0x10fde8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fdfc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fe10": {
+"c": [
+"0x11abec",
+"0x122b5c"
+],
+"name": null,
+"t": []
+},
+"0x10fe50": {
+"c": [
+"0x122c9c"
+],
+"name": null,
+"t": []
+},
+"0x10fe7c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fea4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10febc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fed0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10fee0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10ff2c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10ff58": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10ffc0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x10ffec": {
+"c": [
+"0x12ca8c",
+"0x12d26c"
+],
+"name": null,
+"t": []
+},
+"0x1100a8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1100b4": {
+"c": [
+"0x1186a8"
+],
+"name": null,
+"t": []
+},
+"0x110230": {
+"c": [
+"0x12ca8c",
+"0x12d26c"
+],
+"name": null,
+"t": []
+},
+"0x110310": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x110340": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x110368": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11038c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x110560": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x110750": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1107bc": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x1109b0": {
+"c": [
+"0x112320",
+"0x1123c8",
+"0x11ec84",
+"0x10ffc0",
+"0x110368",
+"0x112260",
+"0x111e14",
+"0x11ef94",
+"0x1226b4",
+"0x11abec",
+"0x13670c",
+"0x11fb24",
+"0x11f430",
+"0x113610",
+"0x114260",
+"0x115d58",
+"0x115fe4",
+"0x1160c4",
+"0x116578",
+"0x112b84",
+"0x111e68",
+"0x113a38",
+"0x113350",
+"0x110230",
+"0x111ce0",
+"0x111c8c",
+"0x111d28",
+"0x111db8",
+"0x11fbb8",
+"0x116514",
+"0x112538",
+"0x136be8",
+"0x11460c",
+"0x114510",
+"0x12ca8c",
+"0x12d26c",
+"0x1100b4",
+"0x111a0c",
+"0x111b14",
+"0x111b94",
+"0x111ac4",
+"0x10ffec"
+],
+"name": null,
+"t": [
+"i:time"
+]
+},
+"0x111a0c": {
+"c": [
+"0x10f680",
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x111ac4": {
+"c": [
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x111b14": {
+"c": [
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x111b94": {
+"c": [
+"0x136c74",
+"0x136be8",
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x111c8c": {
+"c": [
+"0x115d64",
+"0x115d4c"
+],
+"name": null,
+"t": []
+},
+"0x111ce0": {
+"c": [
+"0x1121dc",
+"0x111e14"
+],
+"name": null,
+"t": []
+},
+"0x111d28": {
+"c": [
+"0x1133a0",
+"0x1133c0"
+],
+"name": null,
+"t": []
+},
+"0x111db8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x111e14": {
+"c": [
+"0x11349c",
+"0x113440"
+],
+"name": null,
+"t": []
+},
+"0x111e68": {
+"c": [
+"0x11ef64",
+"0x10ffc0",
+"0x110310",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x111f9c": {
+"c": [
+"0x124624"
+],
+"name": null,
+"t": []
+},
+"0x112024": {
+"c": [
+"0x122ab8",
+"0x123378",
+"0x122d98",
+"0x11afa0",
+"0x122ba0"
+],
+"name": null,
+"t": []
+},
+"0x1120cc": {
+"c": [
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x112104": {
+"c": [
+"0x122aec",
+"0x11ae70",
+"0x122ab8",
+"0x1284ac"
+],
+"name": null,
+"t": []
+},
+"0x112178": {
+"c": [
+"0x122bdc",
+"0x11ae88",
+"0x122ba0"
+],
+"name": null,
+"t": []
+},
+"0x1121dc": {
+"c": [
+"0x1232cc",
+"0x112104",
+"0x123218"
+],
+"name": null,
+"t": []
+},
+"0x112260": {
+"c": [
+"0x112104",
+"0x122ce8"
+],
+"name": null,
+"t": []
+},
+"0x112320": {
+"c": [
+"0x111f9c"
+],
+"name": null,
+"t": []
+},
+"0x1123c8": {
+"c": [
+"0x112024",
+"0x11b23c",
+"0x122a8c"
+],
+"name": null,
+"t": []
+},
+"0x1124a0": {
+"c": [
+"0x113094",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x1124e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11250c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112538": {
+"c": [
+"0x11257c",
+"0x112568"
+],
+"name": null,
+"t": []
+},
+"0x112568": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11257c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112590": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1125d4": {
+"c": [
+"0x12cacc",
+"0x12cab8",
+"0x12ca8c",
+"0x12cd04",
+"0x12ce9c"
+],
+"name": null,
+"t": []
+},
+"0x112690": {
+"c": [
+"0x136730",
+"0x12d738"
+],
+"name": null,
+"t": []
+},
+"0x1126cc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1126e0": {
+"c": [
+"0x11abec",
+"0x11f560",
+"0x1127b4",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x1127b4": {
+"c": [
+"0x114814",
+"0x11fae0",
+"0x1124a0",
+"0x112fd0",
+"0x11abec",
+"0x136730",
+"0x12cab8",
+"0x115d38",
+"0x1120cc",
+"0x112690",
+"0x1125d4",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x112b50": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112b60": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112b70": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112b84": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112bbc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112c00": {
+"c": [
+"0x136c74",
+"0x1226b4",
+"0x11abec",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x112cb4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112d6c": {
+"c": [
+"0x112cb4"
+],
+"name": null,
+"t": []
+},
+"0x112d88": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x112dac": {
+"c": [
+"0x11eb64",
+"0x11fb58",
+"0x119ffc",
+"0x1109b0"
+],
+"name": null,
+"t": []
+},
+"0x112ea0": {
+"c": [
+"0x112dac"
+],
+"name": null,
+"t": []
+},
+"0x112f00": {
+"c": [
+"0x1127b4",
+"0x112dac",
+"0x112f00"
+],
+"name": null,
+"t": []
+},
+"0x112fd0": {
+"c": [
+"0x11ac00",
+"0x12cacc",
+"0x1163b0",
+"0x112178",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x113094": {
+"c": [
+"0x10e344",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x1130d0": {
+"c": [
+"0x1226b4",
+"0x11fae0",
+"0x11ac00",
+"0x112fd0",
+"0x1124a0",
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x1131a8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1131bc": {
+"c": [
+"0x136730",
+"0x11648c"
+],
+"name": null,
+"t": []
+},
+"0x1132cc": {
+"c": [
+"0x11ae88",
+"0x1226b4",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x113350": {
+"c": [
+"0x10ffc0"
+],
+"name": null,
+"t": []
+},
+"0x1133a0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1133c0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x113440": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11349c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1134f0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x113544": {
+"c": [
+"0x10d970",
+"0x10d9b8"
+],
+"name": null,
+"t": []
+},
+"0x113610": {
+"c": [
+"0x11250c",
+"0x1124e0",
+"0x113a24",
+"0x113a10",
+"0x114b08",
+"0x114ad4",
+"0x13670c",
+"0x122678",
+"0x113770"
+],
+"name": null,
+"t": []
+},
+"0x113770": {
+"c": [
+"0x11250c",
+"0x1124e0",
+"0x13670c",
+"0x116514",
+"0x12d690",
+"0x12ca8c",
+"0x12d7a8",
+"0x12d81c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x113a10": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x113a24": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x113a38": {
+"c": [
+"0x1160c4",
+"0x13670c",
+"0x136730",
+"0x1123c8",
+"0x11ef94",
+"0x113094",
+"0x11abec",
+"0x10e330",
+"0x136be8",
+"0x10d60c",
+"0x11f430",
+"0x10e344",
+"0x11ac00",
+"0x10e324",
+"0x10ffc0",
+"0x110368",
+"0x113440",
+"0x113544"
+],
+"name": null,
+"t": []
+},
+"0x11418": {
+"c": [
+"0x1352a4",
+"0x14f0c",
+"0x172cc"
+],
+"name": "rasp_check_vm_iokit_registry",
+"t": [
+"i:CFDataGetBytePtr",
+"i:CFDataGetLength",
+"i:CFDataGetTypeID",
+"i:CFGetTypeID",
+"i:CFRelease",
+"i:CFStringCreateWithCString",
+"i:CFStringGetCString",
+"i:CFStringGetTypeID",
+"i:dlclose",
+"i:dlopen",
+"i:dlsym",
+"i:kCFAllocatorDefault",
+"i:memcpy",
+"i:memset",
+"i:strcasestr",
+"i:strlcpy",
+"k:dp_string_decrypt",
+"s:/System/Library/Frameworks/IOKit.framework/IOKit",
+"s:AppleParavirtGPU",
+"s:AppleParavirtGPUAccelerator",
+"s:AppleParavirtGPUDevice",
+"s:AppleParavirtGPUDeviceUserClient",
+"s:AppleParavirtGPUMetalIOGPUFamily",
+"s:AppleVirtualPlatform",
+"s:AppleVirtualPlatformARM",
+"s:ComputeModule",
+"s:IODeviceTree:/",
+"s:IOIteratorNext",
+"s:IOObjectGetClass",
+"s:IOObjectRelease",
+"s:IORegistryEntryCreateCFProperty",
+"s:IORegistryEntryFromPath",
+"s:IORegistryEntryGetChildIterator",
+"s:IORegistryEntryGetName",
+"s:IORegistryGetRootEntry",
+"s:IOService",
+"s:IOServiceGetMatchingService",
+"s:IOServiceMatching",
+"s:VPHONE600AP",
+"s:VPhone",
+"s:VZPL011SerialPort",
+"s:VirtIOBlockDevice",
+"s:VirtIOEntropyDevice",
+"s:VirtIONetworkDevice",
+"s:VirtIOSocketDevice",
+"s:VirtIOSoundDevice",
+"s:compatible",
+"s:iPhone99,11",
+"s:model",
+"s:vphone600",
+"s:vresearch1",
+"s:vresearch101ap"
+]
+},
+"0x114210": {
+"c": [
+"0x112fd0",
+"0x11ac00",
+"0x11fae0"
+],
+"name": null,
+"t": []
+},
+"0x114260": {
+"c": [
+"0x1124a0",
+"0x11ac00",
+"0x114210",
+"0x11ec1c",
+"0x13670c",
+"0x136730",
+"0x11ef94",
+"0x10f680",
+"0x11f430",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x114510": {
+"c": [
+"0x12ca8c",
+"0x12d26c",
+"0x12cab8",
+"0x12cd04",
+"0x12ce9c",
+"0x12cf94",
+"0x12cacc",
+"0x11f430",
+"0x12d070"
+],
+"name": null,
+"t": []
+},
+"0x11460c": {
+"c": [
+"0x116578"
+],
+"name": null,
+"t": []
+},
+"0x114690": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x114814": {
+"c": [
+"0x12cf94",
+"0x12cab8",
+"0x12ca8c",
+"0x12d26c",
+"0x136c74",
+"0x11abec",
+"0x13670c",
+"0x12cd04",
+"0x12d294",
+"0x12d46c",
+"0x12d498",
+"0x12d548",
+"0x12cacc",
+"0x122678",
+"0x11ac00"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x114ad4": {
+"c": [
+"0x114b3c"
+],
+"name": null,
+"t": []
+},
+"0x114b08": {
+"c": [
+"0x114b3c"
+],
+"name": null,
+"t": []
+},
+"0x114b3c": {
+"c": [
+"0x12cab8",
+"0x12d280",
+"0x12cd04",
+"0x12cbe8",
+"0x12d070",
+"0x122678",
+"0x12cacc",
+"0x12d26c"
+],
+"name": null,
+"t": []
+},
+"0x114ce4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114cf0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114cfc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114d08": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114d14": {
+"c": [
+"0x11abec",
+"0x10f1e0"
+],
+"name": null,
+"t": []
+},
+"0x114d54": {
+"c": [
+"0x10f1f4"
+],
+"name": null,
+"t": []
+},
+"0x114d80": {
+"c": [
+"0x1151f8"
+],
+"name": null,
+"t": []
+},
+"0x114da8": {
+"c": [
+"0x11507c"
+],
+"name": null,
+"t": []
+},
+"0x114de4": {
+"c": [
+"0x11abec",
+"0x115020"
+],
+"name": null,
+"t": []
+},
+"0x114e24": {
+"c": [
+"0x115060"
+],
+"name": null,
+"t": []
+},
+"0x114e50": {
+"c": [
+"0x127a3c"
+],
+"name": null,
+"t": []
+},
+"0x114e8c": {
+"c": [
+"0x11abec",
+"0x1279c8"
+],
+"name": null,
+"t": []
+},
+"0x114ecc": {
+"c": [
+"0x127a00"
+],
+"name": null,
+"t": []
+},
+"0x114ef8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114f10": {
+"c": [
+"0x11abec",
+"0x119424"
+],
+"name": null,
+"t": [
+"k:mbedtls_gcm_auth_decrypt"
+]
+},
+"0x114f50": {
+"c": [
+"0x119fc4"
+],
+"name": null,
+"t": []
+},
+"0x114f7c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114f98": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x114fb4": {
+"c": [
+"0x11abec",
+"0x12e634"
+],
+"name": null,
+"t": []
+},
+"0x114ff4": {
+"c": [
+"0x12e70c"
+],
+"name": null,
+"t": []
+},
+"0x115020": {
+"c": [
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x115060": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11507c": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x115170": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1151f8": {
+"c": [
+"0x115384"
+],
+"name": null,
+"t": []
+},
+"0x115384": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x115630": {
+"c": [
+"0x136730",
+"0x10f1e0"
+],
+"name": null,
+"t": []
+},
+"0x115678": {
+"c": [
+"0x10f1f4",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1156c4": {
+"c": [
+"0x136730",
+"0x10f1e0",
+"0x13670c",
+"0x10f210",
+"0x10f588",
+"0x10f1f4",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1158d8": {
+"c": [
+"0x136730",
+"0x10f588",
+"0x10f210",
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1159dc": {
+"c": [
+"0x136730",
+"0x13670c",
+"0x1156c4",
+"0x1158d8",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x115af8": {
+"c": [
+"0x136730",
+"0x10f210",
+"0x1159dc",
+"0x10f588",
+"0x13670c",
+"0x1158d8",
+"0x1156c4",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x115d24": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x115d38": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x115d4c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x115d58": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x115d64": {
+"c": [
+"0x115de4"
+],
+"name": null,
+"t": []
+},
+"0x115de4": {
+"c": [
+"0x11b454"
+],
+"name": null,
+"t": []
+},
+"0x115e5c": {
+"c": [
+"0x11ae70",
+"0x11ba6c",
+"0x11b724",
+"0x11b640",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x115ee0": {
+"c": [
+"0x11b724",
+"0x11b23c",
+"0x11cdb8",
+"0x116434",
+"0x11c2fc"
+],
+"name": null,
+"t": []
+},
+"0x115fe4": {
+"c": [
+"0x11b23c",
+"0x115ee0",
+"0x11b4e0"
+],
+"name": null,
+"t": []
+},
+"0x1160c4": {
+"c": [
+"0x11b23c",
+"0x115e5c",
+"0x11ae70",
+"0x11b640",
+"0x11afa0",
+"0x11b088",
+"0x11bab4",
+"0x11c178",
+"0x11c2fc",
+"0x11b4e0",
+"0x11ae88",
+"0x11b724",
+"0x116434",
+"0x11cee0"
+],
+"name": null,
+"t": []
+},
+"0x1163b0": {
+"c": [
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x116434": {
+"c": [
+"0x11ce38"
+],
+"name": null,
+"t": []
+},
+"0x11648c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116514": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116544": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116578": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116594": {
+"c": [
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x1165cc": {
+"c": [
+"0x12d26c",
+"0x12d548",
+"0x12d46c",
+"0x12d498",
+"0x12d294",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x116708": {
+"c": [
+"0x12cd04",
+"0x12d26c",
+"0x12d294",
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x1167a0": {
+"c": [
+"0x136730",
+"0x13670c",
+"0x1165cc",
+"0x122678",
+"0x12d26c",
+"0x1167a0",
+"0x12d548",
+"0x12d46c",
+"0x12d498"
+],
+"name": null,
+"t": []
+},
+"0x116a0c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116a20": {
+"c": [
+"0x12cacc",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x116a60": {
+"c": [
+"0x11b454",
+"0x11b23c"
+],
+"name": null,
+"t": []
+},
+"0x116b40": {
+"c": [
+"0x11b724",
+"0x11bab4",
+"0x11b23c",
+"0x121ce4",
+"0x121fc0",
+"0x122100"
+],
+"name": null,
+"t": []
+},
+"0x116d4c": {
+"c": [
+"0x11b23c",
+"0x11b724",
+"0x11b0fc"
+],
+"name": null,
+"t": []
+},
+"0x116e70": {
+"c": [
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x116ea4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x116eb4": {
+"c": [
+"0x116fd8",
+"0x116d4c",
+"0x1221f4",
+"0x1224a4"
+],
+"name": null,
+"t": []
+},
+"0x116f48": {
+"c": [
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x116fd8": {
+"c": [
+"0x116d4c",
+"0x11b224",
+"0x11b0fc",
+"0x11b640",
+"0x116fd8",
+"0x116eb4"
+],
+"name": null,
+"t": []
+},
+"0x1170d4": {
+"c": [
+"0x116d4c",
+"0x11ae70",
+"0x11b454",
+"0x11b640",
+"0x11c2fc",
+"0x11ae88",
+"0x11b4e0"
+],
+"name": null,
+"t": []
+},
+"0x1171b0": {
+"c": [
+"0x116d4c",
+"0x11ae70",
+"0x11b454",
+"0x11b640",
+"0x11afa0",
+"0x117550",
+"0x11bab4",
+"0x11c178",
+"0x11ba6c",
+"0x11cdb8",
+"0x11b98c",
+"0x11c2fc",
+"0x11ba5c",
+"0x11b4e0",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x117550": {
+"c": [
+"0x11ae70",
+"0x11bab4",
+"0x11c178",
+"0x11ae88",
+"0x11cdb8",
+"0x11cee0",
+"0x11c2fc",
+"0x12ca8c",
+"0x12d26c",
+"0x136730",
+"0x12d14c",
+"0x13670c",
+"0x117920"
+],
+"name": null,
+"t": []
+},
+"0x1178c0": {
+"c": [
+"0x12ca8c"
+],
+"name": null,
+"t": []
+},
+"0x117920": {
+"c": [
+"0x12cab8",
+"0x12ca8c",
+"0x12cd04",
+"0x12d26c",
+"0x136730",
+"0x12ce9c",
+"0x12cf94",
+"0x12d070",
+"0x122678",
+"0x12cacc",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x117c2c": {
+"c": [
+"0x12ca8c",
+"0x12d26c",
+"0x1171b0",
+"0x117920",
+"0x1178c0",
+"0x10f680",
+"0x13670c",
+"0x122678",
+"0x10f918",
+"0x10f790",
+"0x117c2c",
+"0x136730",
+"0x11b224",
+"0x1188ac",
+"0x118480",
+"0x11abec",
+"0x1170d4",
+"0x11ac00",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x118480": {
+"c": [
+"0x12ca8c",
+"0x12d26c",
+"0x121c80",
+"0x136730",
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1186a8": {
+"c": [
+"0x1170d4",
+"0x12ca8c",
+"0x12d26c",
+"0x11b224",
+"0x117920",
+"0x1188ac",
+"0x136be8"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x1188ac": {
+"c": [
+"0x12ca8c",
+"0x12cab8",
+"0x12cd04",
+"0x12ce9c",
+"0x12cf94",
+"0x12d070",
+"0x12cacc",
+"0x11abec",
+"0x118480",
+"0x1170d4",
+"0x10f680",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x118ae8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x118b58": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x118bfc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x118c40": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x118cd8": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x118dec": {
+"c": [
+"0x118b58",
+"0x11b454"
+],
+"name": null,
+"t": []
+},
+"0x118e7c": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x118f44": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x119080": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x119114": {
+"c": [
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x119148": {
+"c": [
+"0x1191bc",
+"0x136730",
+"0x118f44"
+],
+"name": null,
+"t": []
+},
+"0x1191bc": {
+"c": [
+"0x11abec"
+],
+"name": null,
+"t": []
+},
+"0x119238": {
+"c": [
+"0x118b58",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x119378": {
+"c": [
+"0x136730",
+"0x119238"
+],
+"name": null,
+"t": []
+},
+"0x1193f0": {
+"c": [
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x119424": {
+"c": [],
+"name": null,
+"struct": [
+"mbedtls_gcm_auth_decrypt"
+],
+"t": []
+},
+"0x119438": {
+"c": [
+"0x12d6d8",
+"0x12d74c",
+"0x12d7a8",
+"0x12d81c",
+"0x136730",
+"0x12d8a0",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x1195c0": {
+"c": [
+"0x136730",
+"0x13670c",
+"0x11973c",
+"0x12d8a0"
+],
+"name": null,
+"t": []
+},
+"0x11973c": {
+"c": [
+"0x13670c",
+"0x110750"
+],
+"name": null,
+"t": []
+},
+"0x1197f4": {
+"c": [
+"0x11973c"
+],
+"name": null,
+"t": []
+},
+"0x11990c": {
+"c": [
+"0x11973c",
+"0x119b00",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x119b00": {
+"c": [
+"0x12d8a0",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x119ce8": {
+"c": [
+"0x11973c",
+"0x13670c",
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x119ea4": {
+"c": [
+"0x1195c0",
+"0x1197f4",
+"0x11990c",
+"0x119ce8"
+],
+"name": null,
+"t": []
+},
+"0x119f3c": {
+"c": [
+"0x119ea4",
+"0x10f680",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x119fc4": {
+"c": [
+"0x12d74c"
+],
+"name": null,
+"t": []
+},
+"0x119ffc": {
+"c": [
+"0x13670c",
+"0x11ec50",
+"0x11ef64",
+"0x116514",
+"0x11460c",
+"0x116544",
+"0x11a4b8",
+"0x11a5b0",
+"0x11a6d4",
+"0x114690",
+"0x1107bc",
+"0x112590",
+"0x11ef48"
+],
+"name": null,
+"t": [
+"i:time"
+]
+},
+"0x11a4b8": {
+"c": [
+"0x136c74",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11a5b0": {
+"c": [
+"0x13670c",
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x11a6d4": {
+"c": [
+"0x1134f0",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11a820": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11a8b8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11a8ec": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11a944": {
+"c": [
+"0x11b23c",
+"0x11b4e0",
+"0x11a820"
+],
+"name": null,
+"t": []
+},
+"0x11aa2c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11aaac": {
+"c": [
+"0x13670c",
+"0x11a820"
+],
+"name": null,
+"t": []
+},
+"0x11ab58": {
+"c": [],
+"name": null,
+"t": [
+"i:fclose",
+"i:fopen",
+"i:fread",
+"i:setbuf"
+]
+},
+"0x11abec": {
+"c": [],
+"name": null,
+"t": [
+"i:calloc"
+]
+},
+"0x11ac00": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x11ac14": {
+"c": [],
+"name": null,
+"t": [
+"i:calloc",
+"i:free"
+]
+},
+"0x11ac34": {
+"c": [
+"0x11acfc",
+"0x126dcc"
+],
+"name": null,
+"t": []
+},
+"0x11acfc": {
+"c": [
+"0x11abec",
+"0x13670c",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x11ada4": {
+"c": [
+"0x11acfc",
+"0x126e0c"
+],
+"name": null,
+"t": []
+},
+"0x11ae70": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ae88": {
+"c": [
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x11aed0": {
+"c": [
+"0x11abec",
+"0x13670c",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x11afa0": {
+"c": [
+"0x136730",
+"0x11acfc",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11b088": {
+"c": [
+"0x11acfc",
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x11b0fc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b134": {
+"c": [
+"0x11acfc"
+],
+"name": null,
+"t": []
+},
+"0x11b1d4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b224": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b23c": {
+"c": [
+"0x126d08"
+],
+"name": null,
+"t": []
+},
+"0x11b26c": {
+"c": [
+"0x11acfc",
+"0x11afa0",
+"0x127398"
+],
+"name": null,
+"t": []
+},
+"0x11b320": {
+"c": [
+"0x11b99c"
+],
+"name": null,
+"t": []
+},
+"0x11b368": {
+"c": [
+"0x11b3d4"
+],
+"name": null,
+"t": []
+},
+"0x11b3d4": {
+"c": [
+"0x136730",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x11b454": {
+"c": [
+"0x11b3d4"
+],
+"name": null,
+"t": []
+},
+"0x11b4c0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b4e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b500": {
+"c": [
+"0x126d08",
+"0x11acfc",
+"0x12724c"
+],
+"name": null,
+"t": []
+},
+"0x11b570": {
+"c": [
+"0x12716c"
+],
+"name": null,
+"t": []
+},
+"0x11b5a0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b640": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b724": {
+"c": [
+"0x11b640"
+],
+"name": null,
+"t": []
+},
+"0x11b768": {
+"c": [
+"0x11afa0",
+"0x11acfc",
+"0x127308"
+],
+"name": null,
+"t": []
+},
+"0x11b878": {
+"c": [
+"0x11acfc",
+"0x13670c",
+"0x136730",
+"0x127350",
+"0x12799c"
+],
+"name": null,
+"t": []
+},
+"0x11b98c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11b99c": {
+"c": [
+"0x11b768",
+"0x11b5a0",
+"0x11b878"
+],
+"name": null,
+"t": []
+},
+"0x11ba5c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ba6c": {
+"c": [
+"0x11b99c"
+],
+"name": null,
+"t": []
+},
+"0x11bab4": {
+"c": [
+"0x11afa0",
+"0x11acfc",
+"0x11b088",
+"0x12754c",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x11bc4c": {
+"c": [
+"0x11b640",
+"0x11b5a0",
+"0x11afa0",
+"0x11acfc",
+"0x11b088",
+"0x126d08",
+"0x11b500",
+"0x11b99c",
+"0x1226b4",
+"0x122678",
+"0x12716c",
+"0x11b26c"
+],
+"name": null,
+"t": [
+"i:__udivti3"
+]
+},
+"0x11c178": {
+"c": [
+"0x11b640",
+"0x11bc4c",
+"0x11b99c"
+],
+"name": null,
+"t": []
+},
+"0x11c254": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11c2fc": {
+"c": [
+"0x11b640",
+"0x126d08",
+"0x1275c8",
+"0x136730",
+"0x11acfc",
+"0x1226b4",
+"0x13670c",
+"0x11c178",
+"0x11afa0",
+"0x11b088",
+"0x11b500",
+"0x12760c",
+"0x11ca90",
+"0x11b99c"
+],
+"name": null,
+"t": []
+},
+"0x11ca90": {
+"c": [
+"0x11ac34"
+],
+"name": null,
+"t": []
+},
+"0x11cb24": {
+"c": [
+"0x11afa0",
+"0x1226b4",
+"0x11b640",
+"0x12716c",
+"0x11b878",
+"0x11b500"
+],
+"name": null,
+"t": []
+},
+"0x11cdb8": {
+"c": [
+"0x11b3d4"
+],
+"name": null,
+"t": []
+},
+"0x11ce38": {
+"c": [
+"0x11b640",
+"0x11b3d4",
+"0x127824"
+],
+"name": null,
+"t": []
+},
+"0x11cee0": {
+"c": [
+"0x11b640",
+"0x11cb24",
+"0x11c178",
+"0x11afa0",
+"0x11b088",
+"0x12716c",
+"0x11b99c",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x11d3d8": {
+"c": [
+"0x11b640",
+"0x11d4f4",
+"0x11d5a8"
+],
+"name": null,
+"t": []
+},
+"0x11d4f4": {
+"c": [
+"0x11c254",
+"0x11b640"
+],
+"name": null,
+"t": []
+},
+"0x11d5a8": {
+"c": [
+"0x11b99c",
+"0x11afa0",
+"0x1226b4",
+"0x12716c",
+"0x11cdb8",
+"0x126d08",
+"0x11b640",
+"0x11c2fc",
+"0x11bab4",
+"0x11c178"
+],
+"name": null,
+"t": []
+},
+"0x11d934": {
+"c": [
+"0x11abec",
+"0x136750",
+"0x1226b4"
+],
+"name": null,
+"t": [
+"i:fclose",
+"i:fopen",
+"i:fread",
+"i:fseek",
+"i:ftell",
+"i:setbuf"
+]
+},
+"0x11da54": {
+"c": [
+"0x1216e0",
+"0x1218e8",
+"0x10ff2c",
+"0x10ff58",
+"0x110368",
+"0x11df70",
+"0x10fee0",
+"0x11dc9c",
+"0x1216f4"
+],
+"name": null,
+"t": []
+},
+"0x11dc9c": {
+"c": [
+"0x118bfc",
+"0x11de38",
+"0x119080",
+"0x10ff2c",
+"0x10ff58",
+"0x110368",
+"0x11df70",
+"0x11e0cc",
+"0x11e130",
+"0x10fee0",
+"0x11e61c"
+],
+"name": null,
+"t": []
+},
+"0x11de38": {
+"c": [
+"0x136730",
+"0x119238",
+"0x121a70",
+"0x121b78"
+],
+"name": null,
+"t": []
+},
+"0x11df70": {
+"c": [
+"0x118bfc",
+"0x116a60",
+"0x116b40",
+"0x116fd8"
+],
+"name": null,
+"t": []
+},
+"0x11e0cc": {
+"c": [
+"0x110368",
+"0x1284ac"
+],
+"name": null,
+"t": []
+},
+"0x11e130": {
+"c": [
+"0x121af4",
+"0x122aec",
+"0x118cd8",
+"0x122a2c",
+"0x122bdc",
+"0x1284ac",
+"0x11b640",
+"0x11b0fc",
+"0x118bfc",
+"0x11ae88",
+"0x122ba0",
+"0x110368",
+"0x118dec",
+"0x11b224",
+"0x11b454",
+"0x122f3c",
+"0x11b23c",
+"0x11b088"
+],
+"name": null,
+"t": []
+},
+"0x11e61c": {
+"c": [
+"0x122f3c",
+"0x124338"
+],
+"name": null,
+"t": []
+},
+"0x11e678": {
+"c": [
+"0x112bbc",
+"0x11e7dc",
+"0x11e854",
+"0x12daa4",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11e7dc": {
+"c": [
+"0x136730",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11e854": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11e8d4": {
+"c": [
+"0x112bbc",
+"0x11e7dc",
+"0x11e854",
+"0x12dbf0"
+],
+"name": null,
+"t": []
+},
+"0x11ea48": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11eb64": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ec1c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ec50": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ec84": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ed7c": {
+"c": [
+"0x13670c",
+"0x11e678",
+"0x11eb64"
+],
+"name": null,
+"t": []
+},
+"0x11ef48": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11ef64": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11ef94": {
+"c": [
+"0x11ea48",
+"0x13670c",
+"0x11f318",
+"0x11e8d4",
+"0x11f430"
+],
+"name": null,
+"t": [
+"i:memmove"
+]
+},
+"0x11f318": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11f430": {
+"c": [
+"0x11ef94",
+"0x136730",
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x11f560": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11f5a4": {
+"c": [
+"0x11f940",
+"0x112ea0",
+"0x13670c",
+"0x122678",
+"0x11ef94",
+"0x112f00",
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x11f940": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11f9b8": {
+"c": [
+"0x11f940",
+"0x112ea0",
+"0x112d6c",
+"0x11eb64",
+"0x13670c",
+"0x11ed7c"
+],
+"name": null,
+"t": []
+},
+"0x11fa90": {
+"c": [
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x11fae0": {
+"c": [
+"0x12d74c"
+],
+"name": null,
+"t": []
+},
+"0x11fb24": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x11fb58": {
+"c": [
+"0x11f430"
+],
+"name": null,
+"t": []
+},
+"0x11fbb8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11fbd4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11fbe8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11fc04": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x11fc64": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x121440": {
+"c": [
+"0x13670c",
+"0x11fc64"
+],
+"name": null,
+"t": []
+},
+"0x121520": {
+"c": [
+"0x13670c",
+"0x121440",
+"0x122678",
+"0x136730",
+"0x121520"
+],
+"name": null,
+"t": []
+},
+"0x1216e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1216f4": {
+"c": [
+"0x136750",
+"0x136c74",
+"0x122708",
+"0x11abec",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x1218e8": {
+"c": [
+"0x1226b4",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x12192c": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x1219b0": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x121a20": {
+"c": [
+"0x1219b0"
+],
+"name": null,
+"t": []
+},
+"0x121a70": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x121af4": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x121b78": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x121bfc": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x121c80": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x121ce4": {
+"c": [
+"0x11b724",
+"0x11b640",
+"0x11ae70",
+"0x11bab4",
+"0x11ba6c",
+"0x11ae88",
+"0x11b1d4",
+"0x11b570",
+"0x11b088",
+"0x11cb24",
+"0x11c2fc",
+"0x11b320",
+"0x11c178",
+"0x11bc4c"
+],
+"name": null,
+"t": []
+},
+"0x121fc0": {
+"c": [
+"0x11b724",
+"0x11ae70",
+"0x11ba6c",
+"0x11cb24",
+"0x11bab4",
+"0x11bc4c",
+"0x11cee0",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x122100": {
+"c": [
+"0x11ae70",
+"0x11ba6c",
+"0x11c178",
+"0x11cee0",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x1221f4": {
+"c": [
+"0x11ae70",
+"0x11d3d8",
+"0x11ae88",
+"0x11bab4",
+"0x11b724",
+"0x11b640",
+"0x11ba6c",
+"0x11c178"
+],
+"name": null,
+"t": []
+},
+"0x1224a4": {
+"c": [
+"0x11ae70",
+"0x11ba6c",
+"0x11ba5c",
+"0x11c178",
+"0x11b724",
+"0x11bab4",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x122678": {
+"c": [],
+"name": "dp_secure_zero",
+"t": []
+},
+"0x1226b4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1226fc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x122708": {
+"c": [
+"0x122954"
+],
+"name": null,
+"t": []
+},
+"0x122954": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x122a2c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x122a8c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x122ab8": {
+"c": [
+"0x11ae70"
+],
+"name": null,
+"t": []
+},
+"0x122aec": {
+"c": [
+"0x11ae70"
+],
+"name": null,
+"t": []
+},
+"0x122b5c": {
+"c": [
+"0x122aec",
+"0x11ae70"
+],
+"name": null,
+"t": []
+},
+"0x122ba0": {
+"c": [
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x122bdc": {
+"c": [
+"0x11ae88",
+"0x122ba0",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x122c9c": {
+"c": [
+"0x122bdc",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x122ce8": {
+"c": [
+"0x11afa0"
+],
+"name": null,
+"t": []
+},
+"0x122d40": {
+"c": [
+"0x11b088"
+],
+"name": null,
+"t": []
+},
+"0x122d98": {
+"c": [
+"0x11b724"
+],
+"name": null,
+"t": []
+},
+"0x122dc4": {
+"c": [
+"0x11b23c",
+"0x11b724",
+"0x11b0fc",
+"0x11b4c0",
+"0x11b4e0"
+],
+"name": null,
+"t": []
+},
+"0x122f3c": {
+"c": [
+"0x11b23c",
+"0x11b454",
+"0x11b088",
+"0x11b368",
+"0x11ae88",
+"0x11b134",
+"0x11b0fc",
+"0x11ae70",
+"0x12490c",
+"0x11b320",
+"0x11b570",
+"0x11c2fc",
+"0x11ba5c"
+],
+"name": null,
+"t": []
+},
+"0x123218": {
+"c": [
+"0x122dc4"
+],
+"name": null,
+"t": []
+},
+"0x1232cc": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x123378": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x123394": {
+"c": [
+"0x124550",
+"0x124338",
+"0x11b640",
+"0x11ae70",
+"0x11afa0",
+"0x122ce8",
+"0x11b088",
+"0x11ae88",
+"0x11b878",
+"0x11abec",
+"0x124fd4",
+"0x12531c",
+"0x123f68",
+"0x124244",
+"0x11b0fc",
+"0x11ba5c",
+"0x11ac34",
+"0x136730",
+"0x1257cc",
+"0x125644",
+"0x1256d0",
+"0x122ba0",
+"0x11ac00",
+"0x124b98",
+"0x11ada4",
+"0x124c40",
+"0x124ef4"
+],
+"name": null,
+"t": []
+},
+"0x123cbc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x123cd8": {
+"c": [
+"0x11ae70",
+"0x123e20",
+"0x123f68",
+"0x124244",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x123e20": {
+"c": [
+"0x11ae70",
+"0x11b724",
+"0x123394",
+"0x124338",
+"0x122d40",
+"0x122ce8",
+"0x11ae88",
+"0x11ba5c",
+"0x11ac34"
+],
+"name": null,
+"t": []
+},
+"0x123f68": {
+"c": [
+"0x11b724",
+"0x124a30",
+"0x124f60",
+"0x11afa0",
+"0x1255e0"
+],
+"name": null,
+"t": []
+},
+"0x124244": {
+"c": [
+"0x11b724",
+"0x11ae70",
+"0x11cee0",
+"0x124a30",
+"0x11b088",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x124338": {
+"c": [
+"0x11b724",
+"0x11b640",
+"0x11b23c",
+"0x11ae70",
+"0x11afa0",
+"0x11ba5c",
+"0x11b320",
+"0x124a30",
+"0x12490c",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x124550": {
+"c": [
+"0x11b724",
+"0x11b640",
+"0x11b0fc",
+"0x11b224"
+],
+"name": null,
+"t": []
+},
+"0x124624": {
+"c": [
+"0x11ce38",
+"0x11cdb8",
+"0x11b570",
+"0x11b134",
+"0x124624"
+],
+"name": null,
+"t": []
+},
+"0x1247c4": {
+"c": [
+"0x11b640",
+"0x122ab8",
+"0x122aec",
+"0x1284ac",
+"0x123394",
+"0x122ba0",
+"0x122bdc"
+],
+"name": null,
+"t": []
+},
+"0x12490c": {
+"c": [
+"0x124a30",
+"0x11b98c",
+"0x11b640",
+"0x11b878",
+"0x11ba6c",
+"0x11b724"
+],
+"name": null,
+"t": []
+},
+"0x124a30": {
+"c": [
+"0x11bab4",
+"0x11b224",
+"0x11b724",
+"0x11b98c",
+"0x11b878",
+"0x11b640"
+],
+"name": null,
+"t": []
+},
+"0x124b30": {
+"c": [
+"0x11b98c",
+"0x11b640",
+"0x11b878"
+],
+"name": null,
+"t": []
+},
+"0x124b98": {
+"c": [
+"0x11ae70",
+"0x11ce38",
+"0x124a30",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x124c40": {
+"c": [
+"0x11b98c",
+"0x11b640",
+"0x11b878",
+"0x11ba5c",
+"0x11b724",
+"0x124a30",
+"0x124f60",
+"0x124b30"
+],
+"name": null,
+"t": []
+},
+"0x124ef4": {
+"c": [
+"0x11cee0",
+"0x124a30"
+],
+"name": null,
+"t": []
+},
+"0x124f60": {
+"c": [
+"0x11ba5c",
+"0x11b724",
+"0x11b98c"
+],
+"name": null,
+"t": []
+},
+"0x124fd4": {
+"c": [
+"0x124a30",
+"0x11b26c",
+"0x11b640",
+"0x11b878",
+"0x11b98c",
+"0x11b724",
+"0x124b30",
+"0x11ba5c",
+"0x125578",
+"0x1255e0",
+"0x124f60",
+"0x11afa0"
+],
+"name": null,
+"t": []
+},
+"0x12531c": {
+"c": [
+"0x11abec",
+"0x11ae70",
+"0x11afa0",
+"0x124a30",
+"0x11cee0",
+"0x11aed0",
+"0x11b088",
+"0x11ae88",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x125578": {
+"c": [
+"0x11b26c",
+"0x11b640",
+"0x11b878"
+],
+"name": null,
+"t": []
+},
+"0x1255e0": {
+"c": [
+"0x11b500",
+"0x11b640",
+"0x11b878"
+],
+"name": null,
+"t": []
+},
+"0x125644": {
+"c": [
+"0x11ae70",
+"0x11b724",
+"0x11ba5c",
+"0x11ac34",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x1256d0": {
+"c": [
+"0x11ae70",
+"0x11ce38",
+"0x124a30",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x1257cc": {
+"c": [
+"0x11ac34",
+"0x125644"
+],
+"name": null,
+"t": []
+},
+"0x125898": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1258d8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x125914": {
+"c": [
+"0x136730",
+"0x125898",
+"0x136c74",
+"0x1258d8"
+],
+"name": null,
+"t": [
+"i:snprintf"
+]
+},
+"0x125a2c": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x125abc": {
+"c": [
+"0x119238"
+],
+"name": null,
+"t": []
+},
+"0x125ae8": {
+"c": [
+"0x118bfc",
+"0x119378",
+"0x121bfc",
+"0x119238",
+"0x118cd8",
+"0x125e2c"
+],
+"name": null,
+"t": []
+},
+"0x125e2c": {
+"c": [
+"0x118bfc",
+"0x121bfc"
+],
+"name": null,
+"t": []
+},
+"0x125f20": {
+"c": [
+"0x118bfc",
+"0x118b58",
+"0x11abec",
+"0x1193f0"
+],
+"name": null,
+"t": []
+},
+"0x126108": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x126400": {
+"c": [
+"0x119080"
+],
+"name": null,
+"t": []
+},
+"0x12647c": {
+"c": [
+"0x121a20",
+"0x11abec",
+"0x125ae8",
+"0x11ac00"
+],
+"name": null,
+"t": []
+},
+"0x126584": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": []
+},
+"0x126620": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12668c": {
+"c": [
+"0x1226fc"
+],
+"name": null,
+"t": []
+},
+"0x1266f8": {
+"c": [
+"0x136730",
+"0x118b58",
+"0x1268a8",
+"0x1193f0",
+"0x11abec",
+"0x119114"
+],
+"name": null,
+"t": []
+},
+"0x1268a8": {
+"c": [
+"0x136730",
+"0x118bfc",
+"0x125f20",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x126b88": {
+"c": [
+"0x118bfc",
+"0x1266f8"
+],
+"name": null,
+"t": []
+},
+"0x126c04": {
+"c": [
+"0x118e7c"
+],
+"name": null,
+"t": []
+},
+"0x126c7c": {
+"c": [
+"0x118e7c"
+],
+"name": null,
+"t": []
+},
+"0x126d08": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x126d4c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x126dcc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x126e0c": {
+"c": [
+"0x136730",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x12716c": {
+"c": [],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x12724c": {
+"c": [],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x127308": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127350": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127398": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12754c": {
+"c": [
+"0x136730",
+"0x127398"
+],
+"name": null,
+"t": []
+},
+"0x1275c8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12760c": {
+"c": [
+"0x136730",
+"0x127398"
+],
+"name": null,
+"t": []
+},
+"0x127744": {
+"c": [
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x127824": {
+"c": [
+"0x127744",
+"0x12716c",
+"0x126d4c"
+],
+"name": null,
+"t": []
+},
+"0x12799c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1279c8": {
+"c": [
+"0x115020",
+"0x12ad10"
+],
+"name": null,
+"t": []
+},
+"0x127a00": {
+"c": [
+"0x115060",
+"0x12ad20"
+],
+"name": null,
+"t": []
+},
+"0x127a3c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127a48": {
+"c": [
+"0x115170",
+"0x136730",
+"0x1151f8",
+"0x12ad3c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x127ae4": {
+"c": [
+"0x127bc4",
+"0x12ae4c",
+"0x1151f8"
+],
+"name": null,
+"t": []
+},
+"0x127bc4": {
+"c": [
+"0x136730",
+"0x12ae4c",
+"0x127bc4",
+"0x13670c",
+"0x12b124"
+],
+"name": null,
+"t": []
+},
+"0x127d48": {
+"c": [
+"0x127d88"
+],
+"name": null,
+"t": []
+},
+"0x127d88": {
+"c": [
+"0x127a48",
+"0x12ae4c",
+"0x127ae4"
+],
+"name": null,
+"t": []
+},
+"0x127e58": {
+"c": [
+"0x127d88",
+"0x10f680",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x127ed4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127ee8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127f04": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127f38": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x127fa4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1280f4": {
+"c": [
+"0x13670c",
+"0x127fa4"
+],
+"name": null,
+"t": []
+},
+"0x1281ec": {
+"c": [
+"0x136730",
+"0x127fa4",
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1283d4": {
+"c": [
+"0x136730",
+"0x1280f4",
+"0x1281ec",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x1284ac": {
+"c": [
+"0x12939c",
+"0x1299ec",
+"0x128b60",
+"0x1299a4",
+"0x128d08",
+"0x129980",
+"0x1298c0",
+"0x128f84",
+"0x1299c8",
+"0x129a84",
+"0x122bdc",
+"0x122aec",
+"0x11b088",
+"0x11b500",
+"0x11ba6c",
+"0x11b224",
+"0x11b454",
+"0x11b134",
+"0x11ae88",
+"0x128c38",
+"0x11ae70",
+"0x11ba5c"
+],
+"name": null,
+"t": []
+},
+"0x128b60": {
+"c": [
+"0x11acfc"
+],
+"name": "lib_mbedtls_ecp_mod_p192",
+"t": [
+"i:bzero"
+]
+},
+"0x128c38": {
+"c": [
+"0x11b224"
+],
+"name": null,
+"t": []
+},
+"0x128d08": {
+"c": [
+"0x11acfc",
+"0x129be8"
+],
+"name": null,
+"t": []
+},
+"0x128f84": {
+"c": [
+"0x11acfc",
+"0x129be8"
+],
+"name": null,
+"t": []
+},
+"0x12939c": {
+"c": [
+"0x11acfc",
+"0x129be8"
+],
+"name": null,
+"t": []
+},
+"0x1298c0": {
+"c": [
+"0x13670c",
+"0x11b570",
+"0x11b768"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x129980": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1299a4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1299c8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1299ec": {
+"c": [
+"0x13670c",
+"0x136730",
+"0x127398"
+],
+"name": null,
+"t": []
+},
+"0x129a84": {
+"c": [
+"0x136730",
+"0x13670c",
+"0x11b98c",
+"0x11b570",
+"0x11b500"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x129be8": {
+"c": [
+"0x136730",
+"0x13670c",
+"0x11b570",
+"0x11bab4",
+"0x11b768"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x129e64": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x129e78": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x129e94": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x129ec0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x129ee8": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12aa70": {
+"c": [
+"0x13670c",
+"0x129ee8"
+],
+"name": null,
+"t": []
+},
+"0x12ab50": {
+"c": [
+"0x136730",
+"0x129ee8",
+"0x13670c",
+"0x122678",
+"0x12aa70",
+"0x12ab50"
+],
+"name": null,
+"t": []
+},
+"0x12ad10": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12ad20": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12ad3c": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12ae4c": {
+"c": [
+"0x13670c",
+"0x12af40"
+],
+"name": null,
+"t": []
+},
+"0x12af40": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x12b124": {
+"c": [
+"0x136730",
+"0x12af40",
+"0x13670c"
+],
+"name": null,
+"t": []
+},
+"0x12b274": {
+"c": [
+"0x12b304",
+"0x12d26c",
+"0x12b384",
+"0x122678"
+],
+"name": "mbedtls_hkdf",
+"struct": [
+"mbedtls_hkdf"
+],
+"t": []
+},
+"0x12b304": {
+"c": [
+"0x12d5b0",
+"0x12d26c"
+],
+"name": null,
+"t": []
+},
+"0x12b384": {
+"c": [
+"0x12d26c",
+"0x12cab8",
+"0x12cd04",
+"0x136730",
+"0x12d294",
+"0x12d46c",
+"0x12d498",
+"0x13670c",
+"0x12cacc",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12b52c": {
+"c": [
+"0x11ab58",
+"0x136730",
+"0x12cab8"
+],
+"name": null,
+"t": []
+},
+"0x12b5ac": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12b5f0": {
+"c": [
+"0x12cacc",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12b63c": {
+"c": [
+"0x12ca8c",
+"0x12d14c",
+"0x12cf94",
+"0x12cd04",
+"0x12ce9c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12b738": {
+"c": [
+"0x12b63c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12b82c": {
+"c": [
+"0x12b738",
+"0x136730",
+"0x12d070",
+"0x12cacc",
+"0x12cab8",
+"0x12ca8c",
+"0x12cd04",
+"0x12ce9c",
+"0x12cf94",
+"0x12d14c",
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12ba1c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12ba30": {
+"c": [
+"0x136730"
+],
+"name": "mbedtls_net_connect",
+"t": [
+"i:close",
+"i:connect",
+"i:freeaddrinfo",
+"i:getaddrinfo",
+"i:signal",
+"i:socket"
+]
+},
+"0x12bb3c": {
+"c": [],
+"name": null,
+"t": [
+"i:__error",
+"i:fcntl"
+]
+},
+"0x12bb8c": {
+"c": [
+"0x12bb3c"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:read"
+]
+},
+"0x12bc1c": {
+"c": [
+"0x12bb3c"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:write"
+]
+},
+"0x12bcac": {
+"c": [],
+"name": null,
+"t": [
+"i:close",
+"i:shutdown"
+]
+},
+"0x12bcf4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12bd08": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12bd24": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12bd70": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12bdec": {
+"c": [
+"0x12c6c8",
+"0x12bea4",
+"0x12c718"
+],
+"name": null,
+"t": []
+},
+"0x12bea4": {
+"c": [
+"0x13670c",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12c2e4": {
+"c": [
+"0x13670c",
+"0x12bdec",
+"0x12c6c8",
+"0x12c718",
+"0x12bea4"
+],
+"name": null,
+"t": []
+},
+"0x12c44c": {
+"c": [
+"0x136730",
+"0x12bdec",
+"0x13670c",
+"0x12bd08",
+"0x12bcf4",
+"0x12bd70",
+"0x12c2e4",
+"0x12c44c"
+],
+"name": null,
+"t": []
+},
+"0x12c6c8": {
+"c": [],
+"name": "lib_mbedtls_sha512_hw_supported",
+"t": [
+"i:sysctlbyname"
+]
+},
+"0x12c718": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12ca8c": {
+"c": [],
+"name": "mbedtls_md_info_from_type",
+"t": []
+},
+"0x12cab8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12cacc": {
+"c": [
+"0x129e78",
+"0x127ee8",
+"0x12bd08",
+"0x11fbe8",
+"0x11ac00",
+"0x1226b4"
+],
+"name": null,
+"t": []
+},
+"0x12cbe8": {
+"c": [
+"0x12bd24",
+"0x127f04",
+"0x11fc04",
+"0x129e94"
+],
+"name": null,
+"t": []
+},
+"0x12cd04": {
+"c": [
+"0x11abec",
+"0x129e64",
+"0x127ed4",
+"0x12bcf4",
+"0x11fbd4",
+"0x12cacc"
+],
+"name": null,
+"t": []
+},
+"0x12ce9c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12cf94": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d070": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d14c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d26c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d280": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d294": {
+"c": [
+"0x12ce9c",
+"0x12cf94",
+"0x12d070",
+"0x136730",
+"0x122678"
+],
+"name": null,
+"t": []
+},
+"0x12d46c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d498": {
+"c": [
+"0x12d070",
+"0x12ce9c",
+"0x12cf94"
+],
+"name": null,
+"t": []
+},
+"0x12d548": {
+"c": [
+"0x12ce9c"
+],
+"name": null,
+"t": []
+},
+"0x12d5b0": {
+"c": [
+"0x136730",
+"0x12cd04",
+"0x12d294",
+"0x12cacc",
+"0x12cf94",
+"0x12d498"
+],
+"name": null,
+"t": []
+},
+"0x12d690": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d6d8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d738": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d74c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d7a8": {
+"c": [
+"0x136730"
+],
+"name": null,
+"t": []
+},
+"0x12d81c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12d8a0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12daa4": {
+"c": [
+"0x119ea4",
+"0x127d48"
+],
+"name": null,
+"t": []
+},
+"0x12dbf0": {
+"c": [
+"0x119f3c",
+"0x127e58"
+],
+"name": null,
+"t": []
+},
+"0x12dd1c": {
+"c": [
+"0x11b724",
+"0x11b640",
+"0x122ab8",
+"0x11ae70",
+"0x124624",
+"0x123378",
+"0x11c178",
+"0x12df90",
+"0x11bab4",
+"0x11b98c",
+"0x11cee0",
+"0x122ba0",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x12df90": {
+"c": [
+"0x11b454",
+"0x11b570",
+"0x11b640"
+],
+"name": null,
+"t": []
+},
+"0x12e03c": {
+"c": [
+"0x116a0c",
+"0x12ca8c",
+"0x11ae70",
+"0x116594",
+"0x11b4e0",
+"0x12df90",
+"0x116708",
+"0x12dd1c",
+"0x116a20",
+"0x11ae88"
+],
+"name": null,
+"t": []
+},
+"0x12e180": {
+"c": [
+"0x122ab8",
+"0x11ae70",
+"0x11b724",
+"0x11b640",
+"0x122ba0",
+"0x11ae88",
+"0x12df90",
+"0x11cee0",
+"0x11bab4",
+"0x11c178",
+"0x123cd8",
+"0x122d98"
+],
+"name": null,
+"t": []
+},
+"0x12e388": {
+"c": [
+"0x11ae70",
+"0x12e03c",
+"0x11a944",
+"0x11a820",
+"0x11a8b8",
+"0x11ae88",
+"0x13670c",
+"0x12e388"
+],
+"name": null,
+"t": []
+},
+"0x12e52c": {
+"c": [
+"0x11ae70",
+"0x118bfc",
+"0x11ae88",
+"0x118dec",
+"0x12e180"
+],
+"name": null,
+"t": []
+},
+"0x12e634": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x12e648": {
+"c": [
+"0x12d6d8",
+"0x12d74c",
+"0x12d7a8"
+],
+"name": null,
+"t": []
+},
+"0x12e70c": {
+"c": [
+"0x12d74c"
+],
+"name": null,
+"t": []
+},
+"0x12e73c": {
+"c": [
+"0x13670c",
+"0x136730",
+"0x12d8a0",
+"0x122678",
+"0x12ece4",
+"0x10f680",
+"0x10f708"
+],
+"name": null,
+"t": [
+"i:memmove"
+]
+},
+"0x12ece4": {
+"c": [
+"0x13670c",
+"0x12d8a0",
+"0x136730",
+"0x122678"
+],
+"name": null,
+"t": [
+"i:memmove"
+]
+},
+"0x12eea4": {
+"c": [],
+"name": "rasp_save_macho_header_copy",
+"t": [
+"i:exit"
+]
+},
+"0x12ef50": {
+"c": [],
+"name": "rasp_check_macho_header_integrity",
+"t": [
+"i:exit"
+]
+},
+"0x12f198": {
+"c": [
+"0x136d3c"
+],
+"name": "rasp_check_code_integrity",
+"t": [
+"i:dladdr",
+"i:exit",
+"i:mach_task_self_",
+"i:task_info"
+]
+},
+"0x134e7c": {
+"c": [],
+"name": "rasp_memsig_match_nzcv_save_restore_thunk",
+"t": []
+},
+"0x1352a4": {
+"c": [],
+"name": "dp_string_decrypt",
+"struct": [
+"dp_string_decrypt"
+],
+"t": []
+},
+"0x135c44": {
+"c": [
+"0x135c44"
+],
+"name": "rasp_sort_u64",
+"t": []
+},
+"0x1366a0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1366d4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x13670c": {
+"c": [],
+"name": "dp_memcpy",
+"t": []
+},
+"0x136730": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136750": {
+"c": [
+"0x1366a0",
+"0x136be8",
+"0x136d9c"
+],
+"name": null,
+"t": []
+},
+"0x136be8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136c74": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136c94": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136ce4": {
+"c": [
+"0x136c74",
+"0x13670c"
+],
+"name": null,
+"t": [
+"i:malloc"
+]
+},
+"0x136d3c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136d70": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136d9c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x136dd8": {
+"c": [
+"0x136c74",
+"0x1366d4",
+"0x1352a4",
+"0x136750"
+],
+"name": "dp_get_main_executable_path",
+"t": [
+"i:mach_task_self_",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:pthread_mutex_lock",
+"i:pthread_mutex_unlock",
+"i:realpath$DARWIN_EXTSN",
+"i:task_info",
+"k:dp_string_decrypt",
+"s:.app/"
+]
+},
+"0x1377c4": {
+"c": [
+"0x136dd8",
+"0x1352a4",
+"0x136c74"
+],
+"name": "dp_get_bundle_relative_path",
+"t": [
+"i:malloc",
+"i:memcpy",
+"i:pthread_mutex_lock",
+"i:pthread_mutex_unlock",
+"k:dp_string_decrypt",
+"s:/Frameworks"
+]
+},
+"0x137bb4": {
+"c": [
+"0x136c74",
+"0x136c94"
+],
+"name": "dp_path_has_prefix",
+"t": []
+},
+"0x137e5c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1380a0": {
+"c": [
+"0x1384e4"
+],
+"name": null,
+"t": []
+},
+"0x1384e4": {
+"c": [],
+"name": "dp_find_section_by_hash",
+"t": []
+},
+"0x138e68": {
+"c": [
+"0x1384e4",
+"0x13670c"
+],
+"name": "dp_read_section_value",
+"t": []
+},
+"0x139d2c": {
+"c": [
+"0x138e68",
+"0xa6da4"
+],
+"name": "dp_image_has_no_marker",
+"t": [
+"k:wb_aes_cbc_decrypt"
+]
+},
+"0x13a520": {
+"c": [],
+"name": null,
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x13a85c": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x13aa34": {
+"c": [],
+"name": null,
+"t": [
+"i:realloc"
+]
+},
+"0x13ad30": {
+"c": [
+"0x13aa34"
+],
+"name": null,
+"t": []
+},
+"0x13afdc": {
+"c": [
+"0x13aa34"
+],
+"name": null,
+"t": []
+},
+"0x13b378": {
+"c": [
+"0x13aa34"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x13b5b4": {
+"c": [
+"0x13afdc",
+"0x13b378"
+],
+"name": null,
+"t": []
+},
+"0x13b7f0": {
+"c": [
+"0x13b378",
+"0x13aa34"
+],
+"name": null,
+"t": []
+},
+"0x13bb14": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x13bbf8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x13bd54": {
+"c": [],
+"name": null,
+"t": [
+"i:read"
+]
+},
+"0x13c064": {
+"c": [],
+"name": null,
+"t": [
+"i:send"
+]
+},
+"0x13c4bc": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x13cfcc": {
+"c": [],
+"name": null,
+"t": [
+"i:malloc"
+]
+},
+"0x13d1f8": {
+"c": [
+"0x13670c"
+],
+"name": null,
+"t": [
+"i:realloc"
+]
+},
+"0x13d688": {
+"c": [],
+"name": null,
+"t": [
+"i:memcpy",
+"i:realloc"
+]
+},
+"0x13db18": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x13dcf0": {
+"c": [],
+"name": null,
+"t": [
+"i:malloc"
+]
+},
+"0x13e16c": {
+"c": [
+"0x136c74"
+],
+"name": "rasp_str_concat_alloc",
+"t": [
+"i:malloc",
+"i:memcpy"
+]
+},
+"0x13e398": {
+"c": [],
+"name": "rasp_svc_sysctl_kern_osversion",
+"t": [
+"i:__error",
+"n:svc1"
+]
+},
+"0x13e8ec": {
+"c": [
+"0x13e398"
+],
+"name": "rasp_get_ios_major_version",
+"t": [
+"i:memset"
+]
+},
+"0x13ef0c": {
+"c": [
+"0x13e398"
+],
+"name": "rasp_is_ios14",
+"t": [
+"i:memset"
+]
+},
+"0x13f2d4": {
+"c": [],
+"name": "rasp_scan_memory_signatures",
+"t": [
+"i:mach_port_deallocate",
+"i:mach_task_self_",
+"i:memset",
+"i:vm_read_overwrite",
+"i:vm_region_64"
+]
+},
+"0x140640": {
+"c": [],
+"name": "rasp_react_wipe_app_container",
+"t": [
+"i:CFCopyHomeDirectoryURL",
+"i:CFRelease",
+"i:CFStringGetCString",
+"i:CFURLCopyFileSystemPath",
+"i:arc4random_buf",
+"i:chmod",
+"i:fts_close",
+"i:fts_open",
+"i:fts_read",
+"i:memcpy",
+"i:memmove",
+"i:memset",
+"i:remove",
+"i:rename",
+"i:truncate",
+"i:utimensat"
+]
+},
+"0x141870": {
+"c": [
+"0x136d70"
+],
+"name": "rasp_session_id_generate",
+"t": [
+"i:arc4random_buf",
+"i:gettimeofday",
+"i:memset"
+]
+},
+"0x1432b8": {
+"c": [],
+"name": "rasp_api_set_debugger",
+"t": []
+},
+"0x143390": {
+"c": [],
+"name": "rasp_api_set_emulator",
+"t": []
+},
+"0x143460": {
+"c": [],
+"name": "rasp_api_set_unencrypted",
+"t": []
+},
+"0x143534": {
+"c": [],
+"name": "rasp_api_set_jailbreak",
+"t": []
+},
+"0x143608": {
+"c": [],
+"name": "rasp_api_set_devmode",
+"t": []
+},
+"0x1436dc": {
+"c": [],
+"name": "rasp_api_set_jailbreak_summary",
+"t": []
+},
+"0x1437b0": {
+"c": [],
+"name": "rasp_api_set_hooking",
+"t": []
+},
+"0x143880": {
+"c": [],
+"name": "rasp_api_set_env_anomaly",
+"t": []
+},
+"0x143984": {
+"c": [
+"0x7d184"
+],
+"name": "rasp_api_set_callback",
+"t": []
+},
+"0x143ab8": {
+"c": [
+"0x1452b8",
+"0x144f24",
+"0x144df8",
+"0x144ccc",
+"0x914e8",
+"0x84c0",
+"0x145050",
+"0x1453ec",
+"0x144a64",
+"0x144b98",
+"0x145184",
+"0x143984",
+"0x1352a4"
+],
+"name": "rasp_register_public_api_class",
+"t": [
+"i:class_addMethod",
+"i:objc_allocateClassPair",
+"i:objc_getClass",
+"i:objc_registerClassPair",
+"i:object_getClass",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:@@:",
+"s:@@:@",
+"s:B@:",
+"s:NSObject",
+"s:RtcStatus",
+"s:customFirmware",
+"s:debugger",
+"s:devMode",
+"s:emulator",
+"s:getJWT:",
+"s:hook",
+"s:jailbreak",
+"s:linkUser:",
+"s:manualInstall",
+"s:root",
+"s:rootCategory1",
+"s:sessionId",
+"s:v@:*"
+]
+},
+"0x144a64": {
+"c": [],
+"name": "rasp_api_get_bit_debugger",
+"t": []
+},
+"0x144b98": {
+"c": [],
+"name": "rasp_api_get_bit_emulator",
+"t": []
+},
+"0x144ccc": {
+"c": [],
+"name": "rasp_api_get_bit_unencrypted",
+"t": []
+},
+"0x144df8": {
+"c": [],
+"name": "rasp_api_get_bit_0x8",
+"t": []
+},
+"0x144f24": {
+"c": [],
+"name": "rasp_api_get_bit_jailbreak",
+"t": []
+},
+"0x145050": {
+"c": [],
+"name": "rasp_api_get_bit_devmode",
+"t": []
+},
+"0x145184": {
+"c": [],
+"name": "rasp_api_get_bit_jailbreak2",
+"t": []
+},
+"0x1452b8": {
+"c": [],
+"name": "rasp_api_get_bit_hooking",
+"t": []
+},
+"0x1453ec": {
+"c": [],
+"name": "rasp_api_get_bit_env",
+"t": []
+},
+"0x145558": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x145740": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x145c10": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x145e48": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1463a0": {
+"c": [
+"0x13dcf0"
+],
+"name": "rasp_evt_build_simple",
+"t": [
+"i:memset"
+]
+},
+"0x146680": {
+"c": [],
+"name": "rasp_evt_put_tag",
+"t": []
+},
+"0x146a58": {
+"c": [
+"0x13dcf0"
+],
+"name": "rasp_evt_serialize",
+"t": []
+},
+"0x146bf4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x146e0c": {
+"c": [],
+"name": "rasp_evt_put_value",
+"t": []
+},
+"0x1471e8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1475b0": {
+"c": [
+"0x1801c",
+"0x17ba0"
+],
+"name": "rasp_evt_seal",
+"t": []
+},
+"0x147b88": {
+"c": [],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x147cec": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset"
+]
+},
+"0x147fb8": {
+"c": [
+"0x147cec"
+],
+"name": null,
+"t": []
+},
+"0x148054": {
+"c": [
+"0x136c74",
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset"
+]
+},
+"0x14834c": {
+"c": [
+"0x148054"
+],
+"name": null,
+"t": []
+},
+"0x1483e8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1484a4": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x1485e4": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset"
+]
+},
+"0x1488ac": {
+"c": [
+"0x148ef0"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x148d54": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x148ef0": {
+"c": [],
+"name": null,
+"t": [
+"i:realloc"
+]
+},
+"0x149118": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1493b4": {
+"c": [
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x149640": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x149860": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1498d8": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x149a94": {
+"c": [
+"0x147cec",
+"0x1488ac",
+"0x136c74",
+"0x136750"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memcpy",
+"i:memset"
+]
+},
+"0x14a600": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14a7f0": {
+"c": [
+"0x136c74",
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14a9fc": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14abb4": {
+"c": [
+"0x136c74",
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14ad6c": {
+"c": [
+"0x147cec"
+],
+"name": null,
+"t": []
+},
+"0x14ae14": {
+"c": [
+"0x136c74",
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14afc8": {
+"c": [
+"0x147cec",
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x14b18c": {
+"c": [
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x14b234": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x14b2b0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x14b384": {
+"c": [
+"0x1488ac"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:vsnprintf"
+]
+},
+"0x14b804": {
+"c": [
+"0x14b384"
+],
+"name": null,
+"t": []
+},
+"0x14b894": {
+"c": [
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x14b92c": {
+"c": [
+"0x14834c"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:opendir"
+]
+},
+"0x14ba84": {
+"c": [
+"0x14b92c"
+],
+"name": null,
+"t": []
+},
+"0x14bb20": {
+"c": [],
+"name": null,
+"t": [
+"i:readdir"
+]
+},
+"0x14bc84": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x14bd2c": {
+"c": [
+"0x1484a4"
+],
+"name": null,
+"t": [
+"i:closedir"
+]
+},
+"0x14be94": {
+"c": [
+"0x14bd2c"
+],
+"name": null,
+"t": []
+},
+"0x14bf20": {
+"c": [
+"0x147b88",
+"0x147fb8",
+"0x14c088",
+"0x1483e8",
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x14c088": {
+"c": [
+"0x147fb8",
+"0x14ae14",
+"0x1498d8",
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x14c170": {
+"c": [
+"0x14bf20"
+],
+"name": null,
+"t": []
+},
+"0x14c214": {
+"c": [
+"0x14c610",
+"0x149860",
+"0x199ee4"
+],
+"name": null,
+"t": [
+"i:open"
+]
+},
+"0x14c610": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": [
+"i:close",
+"i:fsync"
+]
+},
+"0x14cc08": {
+"c": [
+"0x14c610",
+"0x199ee4",
+"0x149860"
+],
+"name": null,
+"t": [
+"i:open"
+]
+},
+"0x14d00c": {
+"c": [],
+"name": null,
+"t": [
+"i:__error",
+"i:write"
+]
+},
+"0x14d66c": {
+"c": [
+"0x149860",
+"0x14b18c"
+],
+"name": null,
+"t": []
+},
+"0x14d724": {
+"c": [
+"0x148d54",
+"0x14c214"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:read"
+]
+},
+"0x14de88": {
+"c": [
+"0x14c610",
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x14df3c": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:memset",
+"i:stat"
+]
+},
+"0x14e1f0": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:memset",
+"i:stat"
+]
+},
+"0x14e5fc": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:memset",
+"i:stat"
+]
+},
+"0x14e9f4": {
+"c": [],
+"name": null,
+"t": [
+"i:__error",
+"i:read"
+]
+},
+"0x14f0c": {
+"c": [
+"0x16fec",
+"0x14f0c",
+"0x136c74",
+"0x172cc"
+],
+"name": "rasp_iokit_walk_children",
+"t": [
+"i:CFRelease",
+"i:kCFAllocatorDefault",
+"i:memset",
+"i:strlcpy",
+"i:strncasecmp",
+"i:strnlen"
+]
+},
+"0x14f2a8": {
+"c": [
+"0x14c214"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:read"
+]
+},
+"0x14f99c": {
+"c": [
+"0x147b88",
+"0x14a600"
+],
+"name": null,
+"t": []
+},
+"0x14fbcc": {
+"c": [
+"0x14f99c"
+],
+"name": null,
+"t": []
+},
+"0x14fc68": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x14fce8": {
+"c": [
+"0x147fb8",
+"0x147b88"
+],
+"name": null,
+"t": []
+},
+"0x14fde8": {
+"c": [
+"0x149860",
+"0x14e1f0",
+"0x14e5fc"
+],
+"name": null,
+"t": [
+"i:rmdir",
+"i:unlink"
+]
+},
+"0x150144": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1501c8": {
+"c": [
+"0x149860",
+"0x14e5fc"
+],
+"name": null,
+"t": [
+"i:mkdir"
+]
+},
+"0x150444": {
+"c": [
+"0x147b88",
+"0x161680",
+"0x161538",
+"0x1352a4",
+"0x14834c",
+"0x150b8c",
+"0x14afc8",
+"0x1484a4",
+"0x147fb8",
+"0x14c088",
+"0x14df3c",
+"0x14c610",
+"0x14a600"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:tmp_"
+]
+},
+"0x150b8c": {
+"c": [
+"0x1352a4",
+"0x147b88",
+"0x1485e4"
+],
+"name": null,
+"t": [
+"i:memset",
+"k:dp_string_decrypt",
+"s:zyxwvutsrqponmlkjihgfedcba9876543210123456789abcdefghijklmnopqrstuvwxyz"
+]
+},
+"0x1510c0": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:close",
+"i:open",
+"i:read",
+"i:write"
+]
+},
+"0x151e7c": {
+"c": [
+"0x149860",
+"0x1510c0",
+"0x14fde8"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:rename"
+]
+},
+"0x1522b4": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:memset",
+"i:stat"
+]
+},
+"0x15260c": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:utimes"
+]
+},
+"0x1527e0": {
+"c": [
+"0x149860"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:memset",
+"i:stat"
+]
+},
+"0x152ad4": {
+"c": [
+"0x147fb8"
+],
+"name": null,
+"t": []
+},
+"0x152b84": {
+"c": [],
+"name": null,
+"t": [
+"i:pthread_mutex_lock"
+]
+},
+"0x152c18": {
+"c": [],
+"name": null,
+"t": [
+"i:pthread_mutex_unlock"
+]
+},
+"0x152cb0": {
+"c": [],
+"name": null,
+"t": [
+"i:gettimeofday"
+]
+},
+"0x152e84": {
+"c": [
+"0x156894"
+],
+"name": null,
+"t": []
+},
+"0x152f38": {
+"c": [
+"0x156794"
+],
+"name": null,
+"t": []
+},
+"0x153118": {
+"c": [
+"0x1485e4"
+],
+"name": null,
+"t": []
+},
+"0x1531c8": {
+"c": [
+"0x14b18c",
+"0x199ee4",
+"0x19a04c",
+"0x122708",
+"0x149860",
+"0x154f74"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x154208": {
+"c": [
+"0x199ee4",
+"0x19a04c"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x154558": {
+"c": [
+"0x199ee4",
+"0x19a04c"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x1547e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x15487c": {
+"c": [
+"0x154f74"
+],
+"name": null,
+"t": []
+},
+"0x154918": {
+"c": [
+"0x154f74",
+"0x199ee4",
+"0x19a04c"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset"
+]
+},
+"0x154f74": {
+"c": [
+"0x19a1b0",
+"0x19a24c"
+],
+"name": null,
+"t": []
+},
+"0x1551d0": {
+"c": [
+"0x199ee4",
+"0x19a04c",
+"0x154f74"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x15549c": {
+"c": [
+"0x154f74"
+],
+"name": null,
+"t": []
+},
+"0x155548": {
+"c": [
+"0x154918"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x1556bc": {
+"c": [
+"0x154918"
+],
+"name": null,
+"t": []
+},
+"0x155870": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x155aec": {
+"c": [
+"0x1551d0"
+],
+"name": null,
+"t": []
+},
+"0x155b9c": {
+"c": [
+"0x1551d0"
+],
+"name": null,
+"t": []
+},
+"0x155ce4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x155e04": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x155f94": {
+"c": [
+"0x199ee4",
+"0x19a04c",
+"0x154918"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset"
+]
+},
+"0x156320": {
+"c": [
+"0x155f94"
+],
+"name": null,
+"t": []
+},
+"0x1563c4": {
+"c": [
+"0x19a24c",
+"0x19a04c"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x156794": {
+"c": [
+"0x14b18c",
+"0x1563c4",
+"0x149860"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x156894": {
+"c": [
+"0x147fb8",
+"0x156794"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x156aa8": {
+"c": [],
+"name": null,
+"t": [
+"i:gettimeofday",
+"i:memset"
+]
+},
+"0x156d5c": {
+"c": [
+"0x18eb64",
+"0x18ea74"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memset"
+]
+},
+"0x1571c0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x157550": {
+"c": [
+"0x1352a4",
+"0x157550"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:closedir",
+"i:memset",
+"i:opendir",
+"i:readdir",
+"i:remove",
+"i:rmdir",
+"i:snprintf",
+"i:stat",
+"k:dp_string_decrypt",
+"s:%s/%s"
+]
+},
+"0x1583a0": {
+"c": [],
+"name": null,
+"t": [
+"i:memset",
+"i:stat"
+]
+},
+"0x1586cc": {
+"c": [],
+"name": null,
+"t": [
+"i:memset",
+"i:stat"
+]
+},
+"0x1589f8": {
+"c": [
+"0x158fe4",
+"0x129e78",
+"0x129e64",
+"0x129ec0",
+"0x12aa70",
+"0x12ab50"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:close",
+"i:memset",
+"i:open"
+]
+},
+"0x158fe4": {
+"c": [],
+"name": null,
+"t": [
+"i:__error",
+"i:write"
+]
+},
+"0x1594a4": {
+"c": [
+"0x12aa70",
+"0x12ab50",
+"0x129e78",
+"0x136be8",
+"0x129e64",
+"0x129ec0"
+],
+"name": null,
+"t": [
+"i:__error",
+"i:close",
+"i:free",
+"i:malloc",
+"i:memset",
+"i:open",
+"i:read",
+"i:stat"
+]
+},
+"0x15a018": {
+"c": [],
+"name": null,
+"t": [
+"i:close"
+]
+},
+"0x15a358": {
+"c": [
+"0x18f1dc",
+"0x149860",
+"0x14b234",
+"0x18f17c"
+],
+"name": null,
+"t": []
+},
+"0x15a528": {
+"c": [
+"0x1484a4",
+"0x19a24c"
+],
+"name": null,
+"t": []
+},
+"0x15a6a0": {
+"c": [
+"0x14b894",
+"0x14834c"
+],
+"name": "InitFunc_8",
+"struct": [
+"InitFunc_8"
+],
+"t": []
+},
+"0x15a7f4": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x15ab80": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x15aefc": {
+"c": [
+"0x147b88",
+"0x1352a4",
+"0x1485e4"
+],
+"name": null,
+"t": [
+"i:memset",
+"k:dp_string_decrypt",
+"s:zyxwvutsrqponmlkjihgfedcba9876543210123456789abcdefghijklmnopqrstuvwxyz"
+]
+},
+"0x15b6d0": {
+"c": [
+"0x15f158",
+"0x15f4b4",
+"0x1484a4",
+"0x15c188",
+"0x14de88",
+"0x1352a4",
+"0x1493b4",
+"0x152c18",
+"0x14fc68",
+"0x149860",
+"0x18f99c",
+"0x19018c",
+"0x14be94",
+"0x199ee4",
+"0x14bc84",
+"0x15f7e4",
+"0x19a1b0",
+"0x14834c",
+"0x14c170",
+"0x14bb20",
+"0x152b84",
+"0x1594a4",
+"0x14ba84",
+"0x149118"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memset",
+"i:remove",
+"k:dp_string_decrypt",
+"s:.pb",
+"s:pb-"
+]
+},
+"0x15c188": {
+"c": [
+"0x15f7e4",
+"0x19a1b0",
+"0x15e87c",
+"0x15df68"
+],
+"name": null,
+"t": []
+},
+"0x15c800": {
+"c": [
+"0x136ce4",
+"0x15ccb8",
+"0x15b6d0"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:pthread_mutex_init"
+]
+},
+"0x15ccb8": {
+"c": [
+"0x1352a4",
+"0x1583a0",
+"0x136c74",
+"0x1589f8",
+"0x136be8",
+"0x1594a4",
+"0x157550",
+"0x1586cc"
+],
+"name": null,
+"t": [
+"i:free",
+"i:mkdir",
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%s/%s",
+"s:%s/%s.00",
+"s:%s/pb",
+"s:%s/version",
+"s:.incidents.q",
+"s:.incidents.r"
+]
+},
+"0x15dd2c": {
+"c": [
+"0x15c800",
+"0x152b84",
+"0x15c188",
+"0x152c18"
+],
+"name": null,
+"t": []
+},
+"0x15dea0": {
+"c": [
+"0x152b84",
+"0x15df68",
+"0x152c18"
+],
+"name": null,
+"t": []
+},
+"0x15df68": {
+"c": [
+"0x1352a4",
+"0x1586cc"
+],
+"name": null,
+"t": [
+"i:remove",
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%s%s%s",
+"s:%s/%s",
+"s:.pb",
+"s:pb-"
+]
+},
+"0x15e700": {
+"c": [
+"0x152b84",
+"0x152c18"
+],
+"name": null,
+"t": []
+},
+"0x15e7b8": {
+"c": [
+"0x152b84",
+"0x152c18"
+],
+"name": null,
+"t": []
+},
+"0x15e87c": {
+"c": [
+"0x15fa00",
+"0x15f898",
+"0x1352a4",
+"0x1589f8",
+"0x18ea74",
+"0x18eb64"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memset",
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%s/%s%s%s",
+"s:.pb",
+"s:pb-"
+]
+},
+"0x15eff8": {
+"c": [
+"0x152b84",
+"0x152c18"
+],
+"name": null,
+"t": []
+},
+"0x15f0b0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x15f0bc": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x15f158": {
+"c": [
+"0x18f870"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memset"
+]
+},
+"0x15f4b4": {
+"c": [
+"0x18f870"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x15f7e4": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x15f898": {
+"c": [
+"0x18f1dc",
+"0x18f17c"
+],
+"name": null,
+"t": []
+},
+"0x15fa00": {
+"c": [
+"0x18f17c",
+"0x18f1dc",
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x15fb60": {
+"c": [
+"0x152c18",
+"0x152b84",
+"0x161680",
+"0x1613f0",
+"0x15fee4"
+],
+"name": null,
+"t": [
+"i:pthread_exit",
+"i:sleep"
+]
+},
+"0x15fee4": {
+"c": [
+"0x15e7b8",
+"0x15f7e4",
+"0x19a1b0",
+"0x15e700",
+"0x15dea0",
+"0x17b25c",
+"0x1651d8",
+"0x168244",
+"0x17a9d0"
+],
+"name": null,
+"t": [
+"i:pthread_mutex_trylock",
+"i:pthread_mutex_unlock"
+]
+},
+"0x160370": {
+"c": [
+"0x17bae0"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x160980": {
+"c": [
+"0x152b84",
+"0x152c18",
+"0x1484a4"
+],
+"name": null,
+"t": [
+"i:pthread_join"
+]
+},
+"0x160a98": {
+"c": [
+"0x160980"
+],
+"name": null,
+"t": []
+},
+"0x160b24": {
+"c": [
+"0x160980"
+],
+"name": null,
+"t": []
+},
+"0x160bb0": {
+"c": [
+"0x15fb60",
+"0x152b84",
+"0x152c18"
+],
+"name": null,
+"t": [
+"i:pthread_create"
+]
+},
+"0x160d9c": {
+"c": [
+"0x12b82c",
+"0x199ee4",
+"0x12b52c",
+"0x115630",
+"0x115af8"
+],
+"name": null,
+"t": []
+},
+"0x161000": {
+"c": [
+"0x115d24"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x1613f0": {
+"c": [
+"0x161000"
+],
+"name": null,
+"t": []
+},
+"0x161538": {
+"c": [
+"0x161000"
+],
+"name": null,
+"t": []
+},
+"0x161680": {
+"c": [
+"0x199ee4",
+"0x160d9c"
+],
+"name": null,
+"t": []
+},
+"0x1618e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x161a18": {
+"c": [
+"0x161680",
+"0x161000",
+"0x156aa8"
+],
+"name": null,
+"t": []
+},
+"0x162560": {
+"c": [
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x163650": {
+"c": [
+"0x14b804"
+],
+"name": null,
+"t": []
+},
+"0x1637a4": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x1638fc": {
+"c": [
+"0x1618e0",
+"0x1643cc",
+"0x1637a4",
+"0x163fb0",
+"0x147b88",
+"0x14fc68",
+"0x1483e8",
+"0x1484a4",
+"0x163c68",
+"0x161a18",
+"0x162560"
+],
+"name": null,
+"t": []
+},
+"0x163c68": {
+"c": [
+"0x14e9f4",
+"0x1352a4",
+"0x14834c",
+"0x14c170",
+"0x1484a4",
+"0x14e1f0",
+"0x14c214",
+"0x14de88"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:.iuid0xdd"
+]
+},
+"0x163fb0": {
+"c": [
+"0x14cc08",
+"0x1352a4",
+"0x14834c",
+"0x14c170",
+"0x1484a4",
+"0x14d00c",
+"0x14de88"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:.iuid0xdd"
+]
+},
+"0x1643cc": {
+"c": [
+"0x14de88",
+"0x1352a4",
+"0x14834c",
+"0x14c170",
+"0x1484a4",
+"0x14e1f0",
+"0x14d724"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:.iuid0xde"
+]
+},
+"0x1645c4": {
+"c": [
+"0x1638fc"
+],
+"name": null,
+"t": []
+},
+"0x164668": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x1646f0": {
+"c": [
+"0x18f17c",
+"0x18f1dc"
+],
+"name": null,
+"t": []
+},
+"0x164b74": {
+"c": [
+"0x15a358",
+"0x1646f0",
+"0x147fb8",
+"0x164e6c",
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x164e6c": {
+"c": [
+"0x199ee4",
+"0x1696ec",
+"0x147fb8",
+"0x169d7c"
+],
+"name": null,
+"t": []
+},
+"0x1651d8": {
+"c": [
+"0x1654bc",
+"0x19a2e8",
+"0x19a9fc",
+"0x168f00"
+],
+"name": null,
+"t": [
+"i:__cxa_atexit"
+]
+},
+"0x1654bc": {
+"c": [
+"0x16933c"
+],
+"name": null,
+"t": []
+},
+"0x165548": {
+"c": [],
+"name": "rasp_telemetry_enabled",
+"t": []
+},
+"0x1655d0": {
+"c": [
+"0x1484a4",
+"0x14de88",
+"0x199ee4",
+"0x14834c",
+"0x14fce8",
+"0x1352a4",
+"0x150144",
+"0x174bb8",
+"0x160bb0",
+"0x1501c8",
+"0x14fc68",
+"0x149860",
+"0x15dd2c",
+"0x1645c4",
+"0x16662c",
+"0x174328",
+"0x160370",
+"0x14c170",
+"0x1664cc",
+"0x14df3c"
+],
+"name": "rasp_ct_loglist_queue_init",
+"t": [
+"k:dp_string_decrypt",
+"s:.dexp-ll",
+"s:.dexp-queue",
+"s:.dexp-queue.s",
+"s:YQD72dTi8RrGfztIvgNV9JIafMnGHeNPcDfIF3PHieI=",
+"s:ct-loglist",
+"s:https://amdb.alice.licelus.com/ctloglist.env"
+]
+},
+"0x1664cc": {
+"c": [
+"0x19a1b0",
+"0x14de88"
+],
+"name": null,
+"t": []
+},
+"0x16662c": {
+"c": [
+"0x1484a4",
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x1667a4": {
+"c": [
+"0x14a7f0",
+"0x16a0ec"
+],
+"name": null,
+"t": []
+},
+"0x16691c": {
+"c": [
+"0x14a7f0"
+],
+"name": null,
+"t": []
+},
+"0x166a40": {
+"c": [
+"0x15a358",
+"0x147fb8",
+"0x164e6c",
+"0x1484a4",
+"0x163650",
+"0x161a18",
+"0x156aa8",
+"0x1352a4",
+"0x166f70",
+"0x164668"
+],
+"name": "dp_report_build_incident_header",
+"t": [
+"k:dp_string_decrypt",
+"s:blocked"
+]
+},
+"0x166f70": {
+"c": [
+"0x199ee4",
+"0x14834c",
+"0x1696ec",
+"0x169d7c"
+],
+"name": null,
+"t": []
+},
+"0x16730c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x167388": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x16740c": {
+"c": [
+"0x149860",
+"0x167b9c",
+"0x14834c",
+"0x147b88",
+"0x12d294",
+"0x12d46c",
+"0x12d498",
+"0x12cacc",
+"0x12ca8c",
+"0x12cd04",
+"0x14b2b0",
+"0x12cab8"
+],
+"name": null,
+"t": [
+"i:snprintf"
+]
+},
+"0x167b9c": {
+"c": [
+"0x1352a4",
+"0x1366a0"
+],
+"name": null,
+"t": [
+"i:__tolower",
+"k:dp_string_decrypt",
+"s:0123456789abcdef"
+]
+},
+"0x167d50": {
+"c": [
+"0x16740c",
+"0x14834c",
+"0x152f38",
+"0x149860",
+"0x14b804",
+"0x153118",
+"0x15a528",
+"0x1484a4",
+"0x152e84",
+"0x14b2b0"
+],
+"name": null,
+"t": []
+},
+"0x168244": {
+"c": [
+"0x1774d4",
+"0x167d50",
+"0x156320",
+"0x16a9b4",
+"0x1484a4",
+"0x15487c",
+"0x1786e8"
+],
+"name": null,
+"t": []
+},
+"0x1685e8": {
+"c": [
+"0x168694"
+],
+"name": "rasp_telemetry_enqueue",
+"t": []
+},
+"0x168694": {
+"c": [
+"0x1352a4",
+"0x149860",
+"0x199ee4",
+"0x156d5c"
+],
+"name": null,
+"t": [
+"i:asprintf",
+"i:memset",
+"k:dp_string_decrypt",
+"s:%d",
+"s:%s"
+]
+},
+"0x168aa8": {
+"c": [
+"0x1651d8",
+"0x17757c"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x168f00": {
+"c": [
+"0x161a18",
+"0x147b88"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x16933c": {
+"c": [
+"0x1484a4",
+"0x16662c",
+"0x1664cc"
+],
+"name": null,
+"t": []
+},
+"0x1696ec": {
+"c": [
+"0x169840",
+"0x1571c0"
+],
+"name": null,
+"t": []
+},
+"0x169840": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x169b98": {
+"c": [
+"0x1484a4",
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x169cd4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x169ce0": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x169d7c": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x16a0ec": {
+"c": [
+"0x1366a0",
+"0x1485e4",
+"0x14a600",
+"0x14834c",
+"0x1483e8",
+"0x1484a4",
+"0x14b2b0",
+"0x1366d4",
+"0x136c74",
+"0x136c94",
+"0x149640",
+"0x14a7f0"
+],
+"name": null,
+"t": []
+},
+"0x16a9b4": {
+"c": [
+"0x12bc1c",
+"0x12bb8c",
+"0x12b82c",
+"0x115d24",
+"0x11fa90",
+"0x1130d0",
+"0x1132cc",
+"0x12bcac",
+"0x115678",
+"0x12b5f0",
+"0x1484a4",
+"0x149860",
+"0x16d190",
+"0x125914",
+"0x1131bc",
+"0x112d88",
+"0x16d5ec",
+"0x14b804",
+"0x14a9fc",
+"0x14abb4",
+"0x112b70",
+"0x115af8",
+"0x12ba1c",
+"0x1126cc",
+"0x1131a8",
+"0x12b52c",
+"0x115630",
+"0x112ea0",
+"0x112b60",
+"0x112b50",
+"0x12ba30",
+"0x16c954",
+"0x14b234",
+"0x16cc98",
+"0x17b674",
+"0x17440c",
+"0x1126e0",
+"0x17b92c",
+"0x112c00"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:snprintf"
+]
+},
+"0x16c954": {
+"c": [
+"0x125914"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:snprintf"
+]
+},
+"0x16cc98": {
+"c": [],
+"name": null,
+"t": [
+"i:setsockopt"
+]
+},
+"0x16d190": {
+"c": [
+"0x16c954",
+"0x11f9b8"
+],
+"name": null,
+"t": []
+},
+"0x16d5ec": {
+"c": [
+"0x16c954",
+"0x136750",
+"0x11f5a4"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:sscanf"
+]
+},
+"0x16dde8": {
+"c": [
+"0x12bc1c",
+"0x12bb8c",
+"0x12b82c",
+"0x115d24",
+"0x1130d0",
+"0x1132cc",
+"0x12bcac",
+"0x115678",
+"0x12b5f0",
+"0x1484a4",
+"0x16c954",
+"0x14b804",
+"0x149860",
+"0x12ba1c",
+"0x1126cc",
+"0x1131a8",
+"0x12b52c",
+"0x115630",
+"0x171980",
+"0x16cc98",
+"0x16d190",
+"0x11f5a4",
+"0x112ea0",
+"0x112d88",
+"0x1126e0",
+"0x112b70",
+"0x125914",
+"0x115af8",
+"0x17440c",
+"0x147b88",
+"0x1131bc",
+"0x112b60",
+"0x112b50",
+"0x12ba30",
+"0x16a0ec",
+"0x112c00",
+"0x170e0c",
+"0x11fa90",
+"0x136750"
+],
+"name": null,
+"t": [
+"i:close",
+"i:memcpy",
+"i:memset",
+"i:open",
+"i:rename",
+"i:snprintf",
+"i:unlink"
+]
+},
+"0x16fec": {
+"c": [
+"0x136be8",
+"0x136c74"
+],
+"name": null,
+"t": []
+},
+"0x170e0c": {
+"c": [
+"0x136750",
+"0x136c74"
+],
+"name": null,
+"t": [
+"i:snprintf",
+"i:sscanf",
+"i:strncasecmp"
+]
+},
+"0x171980": {
+"c": [],
+"name": null,
+"t": [
+"i:__error",
+"i:write"
+]
+},
+"0x171d70": {
+"c": [
+"0x172778",
+"0x17b92c",
+"0x10d888",
+"0x14b2b0",
+"0x149860",
+"0x10dab0"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x172778": {
+"c": [
+"0x1283d4"
+],
+"name": null,
+"t": []
+},
+"0x172b74": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": []
+},
+"0x172cc": {
+"c": [
+"0x16fec"
+],
+"name": "rasp_iokit_cfprop_to_cstr",
+"t": [
+"i:CFDataGetBytePtr",
+"i:CFDataGetLength",
+"i:CFDataGetTypeID",
+"i:CFGetTypeID",
+"i:CFStringGetCString",
+"i:CFStringGetTypeID",
+"i:memset",
+"i:strnlen"
+]
+},
+"0x1731b4": {
+"c": [
+"0x177df4",
+"0x183100",
+"0x177e98",
+"0x17b92c",
+"0x177d58",
+"0x1774d4"
+],
+"name": null,
+"t": []
+},
+"0x173cc8": {
+"c": [
+"0x14b2b0",
+"0x1484a4",
+"0x1751e8",
+"0x149a94",
+"0x176704",
+"0x147fb8",
+"0x1531c8",
+"0x1760ec",
+"0x15487c",
+"0x155aec"
+],
+"name": null,
+"t": [
+"i:malloc"
+]
+},
+"0x174328": {
+"c": [
+"0x173cc8"
+],
+"name": null,
+"t": []
+},
+"0x17440c": {
+"c": [
+"0x17fb00",
+"0x17b92c",
+"0x171d70",
+"0x1731b4",
+"0x1774d4",
+"0x187ab4",
+"0x172b74"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x174bb8": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x174c30": {
+"c": [
+"0x174f14",
+"0x1765ec"
+],
+"name": null,
+"t": []
+},
+"0x174cf4": {
+"c": [
+"0x174f14",
+"0x1765ec"
+],
+"name": null,
+"t": []
+},
+"0x174dc4": {
+"c": [
+"0x174f14"
+],
+"name": null,
+"t": []
+},
+"0x174e64": {
+"c": [
+"0x174f14"
+],
+"name": null,
+"t": []
+},
+"0x174f14": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x1751e8": {
+"c": [
+"0x1571c0",
+"0x17533c"
+],
+"name": null,
+"t": []
+},
+"0x17533c": {
+"c": [
+"0x1547e0"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x1756f0": {
+"c": [
+"0x17577c"
+],
+"name": null,
+"t": [
+"i:pthread_exit"
+]
+},
+"0x17577c": {
+"c": [
+"0x178374",
+"0x176ec8",
+"0x17ede8",
+"0x147b88",
+"0x14a600",
+"0x17dc60",
+"0x1484a4"
+],
+"name": null,
+"t": [
+"i:pthread_rwlock_rdlock",
+"i:pthread_rwlock_unlock"
+]
+},
+"0x175d74": {
+"c": [
+"0x17d1bc",
+"0x154208",
+"0x147b88"
+],
+"name": null,
+"t": [
+"i:memset",
+"i:pthread_mutex_init",
+"i:pthread_rwlock_init"
+]
+},
+"0x1760ec": {
+"c": [
+"0x175d74"
+],
+"name": null,
+"t": []
+},
+"0x1761b8": {
+"c": [
+"0x1828f0",
+"0x1763d4",
+"0x1484a4",
+"0x15487c",
+"0x177ff8",
+"0x14de88"
+],
+"name": null,
+"t": [
+"i:pthread_mutex_destroy",
+"i:pthread_rwlock_destroy"
+]
+},
+"0x1763d4": {
+"c": [
+"0x152c18",
+"0x152b84"
+],
+"name": null,
+"t": [
+"i:pthread_join"
+]
+},
+"0x1765ec": {
+"c": [
+"0x1761b8"
+],
+"name": null,
+"t": []
+},
+"0x176678": {
+"c": [
+"0x1761b8"
+],
+"name": null,
+"t": []
+},
+"0x176704": {
+"c": [
+"0x17f508",
+"0x155e04",
+"0x17f588",
+"0x17f608",
+"0x17f684",
+"0x176ec8",
+"0x1484a4",
+"0x15487c",
+"0x156320",
+"0x17c0ac",
+"0x18c9cc"
+],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x176ec8": {
+"c": [
+"0x180c64",
+"0x155b9c",
+"0x14a600",
+"0x1828f0"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"i:memset",
+"i:pthread_rwlock_unlock",
+"i:pthread_rwlock_wrlock"
+]
+},
+"0x1774d4": {
+"c": [],
+"name": null,
+"t": [
+"i:pthread_rwlock_rdlock",
+"i:pthread_rwlock_unlock"
+]
+},
+"0x17757c": {
+"c": [
+"0x1756f0",
+"0x155e04",
+"0x152c18",
+"0x152b84"
+],
+"name": null,
+"t": [
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:pthread_create",
+"i:pthread_rwlock_rdlock",
+"i:pthread_rwlock_unlock"
+]
+},
+"0x177d58": {
+"c": [],
+"name": null,
+"t": [
+"i:pthread_rwlock_rdlock"
+]
+},
+"0x177df4": {
+"c": [],
+"name": null,
+"t": [
+"i:pthread_rwlock_unlock"
+]
+},
+"0x177e98": {
+"c": [
+"0x180974"
+],
+"name": null,
+"t": []
+},
+"0x177ff8": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x178374": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x1786e8": {
+"c": [
+"0x150b8c",
+"0x179a10",
+"0x1484a4",
+"0x1352a4",
+"0x14834c",
+"0x15aefc",
+"0x17a47c",
+"0x15eff8",
+"0x179c28",
+"0x152cb0"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:dpat.batch_time",
+"s:dpat.first_time",
+"s:dpat.idx",
+"s:dpat.previous_error",
+"s:dpat.previous_http_status",
+"s:dpat.queue_size",
+"s:dpat.this_time",
+"s:dpat.try_count"
+]
+},
+"0x179a10": {
+"c": [
+"0x15a358",
+"0x156d5c",
+"0x155870"
+],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x179c28": {
+"c": [
+"0x1485e4",
+"0x147b88",
+"0x1352a4"
+],
+"name": null,
+"t": [
+"i:memset",
+"k:dp_string_decrypt",
+"s:zyxwvutsrqponmlkjihgfedcba9876543210123456789abcdefghijklmnopqrstuvwxyz"
+]
+},
+"0x17a47c": {
+"c": [
+"0x1352a4",
+"0x147b88",
+"0x1485e4"
+],
+"name": null,
+"t": [
+"i:memset",
+"k:dp_string_decrypt",
+"s:zyxwvutsrqponmlkjihgfedcba9876543210123456789abcdefghijklmnopqrstuvwxyz"
+]
+},
+"0x17a9d0": {
+"c": [
+"0x17ac1c"
+],
+"name": null,
+"t": []
+},
+"0x17ac1c": {
+"c": [
+"0x156d5c",
+"0x1589f8",
+"0x149860"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x17aeac": {
+"c": [
+"0x149860",
+"0x18f99c",
+"0x19018c",
+"0x1594a4"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x17b25c": {
+"c": [
+"0x152cb0",
+"0x15e7b8",
+"0x17ac1c"
+],
+"name": null,
+"t": []
+},
+"0x17b674": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17b92c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17ba0": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_read_dev_urandom",
+"t": [
+"i:close",
+"i:open",
+"i:read",
+"k:dp_string_decrypt",
+"s:/dev/urandom"
+]
+},
+"0x17bae0": {
+"c": [
+"0x147fb8",
+"0x17aeac"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x17bc68": {
+"c": [
+"0x147fb8",
+"0x11da54",
+"0x10fed0",
+"0x149860",
+"0x14b18c",
+"0x10fee0"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x17c0ac": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17c124": {
+"c": [
+"0x15487c",
+"0x155b9c",
+"0x18c9cc",
+"0x156320",
+"0x155ce4",
+"0x1527e0",
+"0x154558",
+"0x14f2a8",
+"0x154208",
+"0x14fce8",
+"0x14e1f0",
+"0x14de88"
+],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x17c724": {
+"c": [
+"0x155aec",
+"0x147fb8"
+],
+"name": null,
+"t": []
+},
+"0x17c828": {
+"c": [
+"0x14fce8",
+"0x14fde8",
+"0x14b2b0",
+"0x1484a4",
+"0x14de88",
+"0x15487c"
+],
+"name": null,
+"t": []
+},
+"0x17c9c4": {
+"c": [
+"0x17c828"
+],
+"name": null,
+"t": []
+},
+"0x17ca50": {
+"c": [
+"0x17c828"
+],
+"name": null,
+"t": []
+},
+"0x17cadc": {
+"c": [
+"0x154208",
+"0x17bc68",
+"0x199ee4",
+"0x147fb8",
+"0x14fbcc",
+"0x17cfec",
+"0x1501c8"
+],
+"name": null,
+"t": []
+},
+"0x17cfec": {
+"c": [
+"0x154208",
+"0x150144",
+"0x14fc68",
+"0x17c124",
+"0x1484a4",
+"0x14de88",
+"0x155b9c",
+"0x15487c"
+],
+"name": null,
+"t": []
+},
+"0x17d1bc": {
+"c": [
+"0x17cadc"
+],
+"name": null,
+"t": []
+},
+"0x17d288": {
+"c": [
+"0x150144",
+"0x1522b4",
+"0x14de88",
+"0x156aa8",
+"0x155e04"
+],
+"name": null,
+"t": []
+},
+"0x17d5d0": {
+"c": [
+"0x154208",
+"0x14834c",
+"0x147b88",
+"0x199ee4",
+"0x17c724",
+"0x1484a4",
+"0x15487c"
+],
+"name": null,
+"t": []
+},
+"0x17d954": {
+"c": [
+"0x199ee4",
+"0x17c724"
+],
+"name": null,
+"t": []
+},
+"0x17dc60": {
+"c": [
+"0x17d5d0",
+"0x14de88",
+"0x14fde8",
+"0x14834c",
+"0x14fc68",
+"0x17d954",
+"0x150144",
+"0x15260c",
+"0x1484a4",
+"0x150444",
+"0x152ad4",
+"0x14df3c",
+"0x154208",
+"0x16dde8",
+"0x15487c",
+"0x1651d8",
+"0x16730c",
+"0x149860",
+"0x147fb8",
+"0x17d288",
+"0x17ebf8",
+"0x17c124",
+"0x155e04"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x17e30": {
+"c": [
+"0x17ba0"
+],
+"name": "dp_entropy_cb_urandom",
+"t": []
+},
+"0x17ebf8": {
+"c": [
+"0x14ad6c",
+"0x150144",
+"0x1484a4",
+"0x147b88",
+"0x14d724",
+"0x14de88"
+],
+"name": null,
+"t": []
+},
+"0x17ede8": {
+"c": [
+"0x14de88",
+"0x155b9c",
+"0x17f12c",
+"0x150144",
+"0x14fce8",
+"0x14e1f0",
+"0x151e7c"
+],
+"name": null,
+"t": []
+},
+"0x17f12c": {
+"c": [
+"0x14ad6c",
+"0x150144",
+"0x1484a4",
+"0x14de88",
+"0x14b2b0",
+"0x147fb8",
+"0x14d66c",
+"0x14cc08"
+],
+"name": null,
+"t": []
+},
+"0x17f508": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17f588": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17f608": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17f684": {
+"c": [
+"0x17ebf8"
+],
+"name": null,
+"t": []
+},
+"0x17f728": {
+"c": [
+"0x1484a4",
+"0x19a1b0",
+"0x10fee0"
+],
+"name": null,
+"t": []
+},
+"0x17f868": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17f874": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x17f910": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17fa58": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x17fa64": {
+"c": [
+"0x19a1b0"
+],
+"name": null,
+"t": []
+},
+"0x17fb00": {
+"c": [
+"0x17ff5c"
+],
+"name": null,
+"t": []
+},
+"0x17ff5c": {
+"c": [
+"0x10e344"
+],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x1801c": {
+"c": [
+"0x17e30",
+"0x115d24",
+"0x12b82c",
+"0x12b274",
+"0x1284ac",
+"0x122dc4",
+"0x12b5ac",
+"0x119fc4",
+"0x122bdc",
+"0x11ae88",
+"0x122ba0",
+"0x12b5f0",
+"0x115678",
+"0x122678",
+"0x12ca8c",
+"0x123cbc",
+"0x119ea4",
+"0x115af8",
+"0x122f3c",
+"0x1247c4",
+"0x119438",
+"0x119424",
+"0x122aec",
+"0x11ae70",
+"0x122ab8",
+"0x12b52c",
+"0x115630"
+],
+"name": "dp_evt_seal_encrypt",
+"t": [
+"i:memcpy",
+"k:mbedtls_gcm_auth_decrypt",
+"k:mbedtls_hkdf"
+]
+},
+"0x180974": {
+"c": [
+"0x136be8"
+],
+"name": "ct_find_log",
+"t": []
+},
+"0x180c64": {
+"c": [
+"0x118bfc",
+"0x1352a4",
+"0x189af0",
+"0x10fed0",
+"0x118cd8",
+"0x11da54",
+"0x10fee0",
+"0x189da4"
+],
+"name": "ct_log_list_parse",
+"t": [
+"i:calloc",
+"i:free",
+"i:malloc",
+"i:memcpy",
+"i:strndup",
+"k:dp_string_decrypt",
+"s:0123456789abcdef"
+]
+},
+"0x1828f0": {
+"c": [
+"0x10fee0"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x183100": {
+"c": [
+"0x186c7c",
+"0x18a88c",
+"0x18b718",
+"0x187008",
+"0x186718",
+"0x18a2d8",
+"0x1872f0",
+"0x136be8",
+"0x18b314",
+"0x18b4bc",
+"0x118b58",
+"0x18ab48"
+],
+"name": "ct_verify_sct",
+"t": [
+"i:free",
+"i:gettimeofday",
+"i:malloc",
+"i:memcpy",
+"i:memset"
+]
+},
+"0x186718": {
+"c": [
+"0x18a2d8"
+],
+"name": null,
+"t": []
+},
+"0x186c7c": {
+"c": [
+"0x18a718",
+"0x186718"
+],
+"name": null,
+"t": []
+},
+"0x187008": {
+"c": [
+"0x12ca8c",
+"0x12d14c",
+"0x1100a8"
+],
+"name": null,
+"t": []
+},
+"0x1872f0": {
+"c": [
+"0x1280f4",
+"0x127f38",
+"0x127ed4",
+"0x127ee8",
+"0x1281ec"
+],
+"name": null,
+"t": [
+"i:__stderrp",
+"i:free",
+"i:fwrite",
+"i:malloc",
+"i:memset"
+]
+},
+"0x187ab4": {
+"c": [
+"0x118b58",
+"0x136be8",
+"0x18b890",
+"0x118bfc",
+"0x17ff5c",
+"0x118c40",
+"0x10d624",
+"0x10e330"
+],
+"name": "mbedtls_x509_crt_parse_der",
+"t": [
+"i:calloc",
+"i:malloc",
+"i:memset"
+]
+},
+"0x189af0": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": []
+},
+"0x189da4": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": []
+},
+"0x18a2d8": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memcpy"
+]
+},
+"0x18a718": {
+"c": [
+"0x18a2d8"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x18a88c": {
+"c": [
+"0x118b58"
+],
+"name": null,
+"t": []
+},
+"0x18ab48": {
+"c": [
+"0x11aaac",
+"0x18a2d8",
+"0x18b718",
+"0x11aa2c"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memcpy"
+]
+},
+"0x18b314": {
+"c": [
+"0x11a8ec",
+"0x11a820",
+"0x11a8b8",
+"0x18a718"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x18b4bc": {
+"c": [
+"0x11a8ec",
+"0x11a820",
+"0x11a8b8",
+"0x18a718"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x18b718": {
+"c": [
+"0x11a8ec",
+"0x11a820",
+"0x11a8b8",
+"0x18a718"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x18b890": {
+"c": [
+"0x118bfc"
+],
+"name": null,
+"t": [
+"i:calloc"
+]
+},
+"0x18c9cc": {
+"c": [
+"0x18de94",
+"0x127f38",
+"0x18e3ec",
+"0x127ed4",
+"0x1280f4",
+"0x1100a8",
+"0x18f99c",
+"0x19018c",
+"0x1281ec"
+],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x18de94": {
+"c": [
+"0x18f870"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc",
+"i:memset"
+]
+},
+"0x18e3ec": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x18e5c4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18e5e0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18e774": {
+"c": [
+"0x18e5e0"
+],
+"name": null,
+"t": []
+},
+"0x18e7e0": {
+"c": [
+"0x18e81c",
+"0x18e5e0"
+],
+"name": null,
+"t": []
+},
+"0x18e81c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18e890": {
+"c": [
+"0x18e81c",
+"0x18e5e0"
+],
+"name": null,
+"t": []
+},
+"0x18e960": {
+"c": [
+"0x18e81c",
+"0x18e5e0"
+],
+"name": null,
+"t": []
+},
+"0x18e9f0": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18ea0c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18ea18": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18ea74": {
+"c": [
+"0x18ea94"
+],
+"name": null,
+"t": []
+},
+"0x18ea94": {
+"c": [],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x18eac4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18eb64": {
+"c": [
+"0x18e9f0",
+"0x18ea0c",
+"0x18ec44",
+"0x18e7e0"
+],
+"name": null,
+"t": []
+},
+"0x18ec44": {
+"c": [
+"0x18f23c",
+"0x18f09c",
+"0x18f454",
+"0x18f17c",
+"0x18eac4",
+"0x18f714",
+"0x18f818",
+"0x18eb64"
+],
+"name": null,
+"t": []
+},
+"0x18f09c": {
+"c": [
+"0x18eac4"
+],
+"name": null,
+"t": []
+},
+"0x18f17c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18f1dc": {
+"c": [
+"0x18f09c"
+],
+"name": null,
+"t": []
+},
+"0x18f23c": {
+"c": [
+"0x18ea18",
+"0x18e5c4",
+"0x18f23c",
+"0x18e7e0"
+],
+"name": null,
+"t": []
+},
+"0x18f454": {
+"c": [
+"0x18f17c",
+"0x18f09c",
+"0x18eac4"
+],
+"name": null,
+"t": []
+},
+"0x18f714": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18f818": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18f870": {
+"c": [
+"0x18f964",
+"0x18f870"
+],
+"name": null,
+"t": []
+},
+"0x18f964": {
+"c": [],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x18f99c": {
+"c": [
+"0x18f964"
+],
+"name": null,
+"t": []
+},
+"0x18f9b8": {
+"c": [
+"0x18fb8c"
+],
+"name": null,
+"t": []
+},
+"0x18faf0": {
+"c": [
+"0x18fb8c"
+],
+"name": null,
+"t": []
+},
+"0x18fb8c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x18fc10": {
+"c": [
+"0x18f870",
+"0x18f9b8"
+],
+"name": null,
+"t": []
+},
+"0x18fd34": {
+"c": [
+"0x18f9b8"
+],
+"name": null,
+"t": []
+},
+"0x18fdb8": {
+"c": [
+"0x18f870"
+],
+"name": null,
+"t": []
+},
+"0x18fe0c": {
+"c": [
+"0x18e5c4",
+"0x19019c",
+"0x18f9b8",
+"0x18e890",
+"0x18e960",
+"0x190444",
+"0x18e774",
+"0x18fc10"
+],
+"name": null,
+"t": []
+},
+"0x19018c": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x19019c": {
+"c": [
+"0x18f964",
+"0x18f9b8",
+"0x18e774",
+"0x19019c",
+"0x18e5c4",
+"0x190444",
+"0x18e7e0"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x190444": {
+"c": [
+"0x18f964",
+"0x18fd34",
+"0x18f870",
+"0x190888",
+"0x18fdb8",
+"0x18e5c4",
+"0x19019c"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x190888": {
+"c": [
+"0x18faf0",
+"0x18fd34",
+"0x18f9b8",
+"0x18f870",
+"0x18fe0c"
+],
+"name": null,
+"t": [
+"i:bzero"
+]
+},
+"0x190e68": {
+"c": [
+"0x1352a4"
+],
+"name": null,
+"t": [
+"k:dp_string_decrypt",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2"
+]
+},
+"0x191074": {
+"c": [
+"0x156320",
+"0x1655d0",
+"0x1484a4",
+"0x1352a4",
+"0x1667a4",
+"0x16691c",
+"0x167388",
+"0x163650",
+"0x1483e8",
+"0x149860",
+"0x15487c",
+"0x198430",
+"0x19a9fc",
+"0x154208",
+"0x193aa8",
+"0x19a2e8",
+"0x136750",
+"0x193398",
+"0x1651d8",
+"0x165548"
+],
+"name": "rasp_telemetry_init",
+"t": [
+"i:CFGetTypeID",
+"i:CFPreferencesCopyAppValue",
+"i:CFRelease",
+"i:CFStringCreateWithCString",
+"i:CFStringGetCString",
+"i:CFStringGetTypeID",
+"i:fclose",
+"i:fileno",
+"i:fopen",
+"i:fread",
+"i:free",
+"i:fstat",
+"i:kCFAllocatorDefault",
+"i:kCFPreferencesCurrentApplication",
+"i:malloc",
+"i:memset",
+"i:snprintf",
+"i:strtoll",
+"k:dp_string_decrypt",
+"s:\"6aec96d6-7928\"",
+"s:-----BEGIN PUBLIC KEY-----\nMFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEbV/usloAFeqqyY2Ar+U2UM1iuuEGfiUU\nLsvEXStJCHPJT6TsAm5mj0qCECguPG0Rl6dW9OvOY2cSQEq1F2t0Yg==\n-----END PUBLIC KEY-----\n",
+"s:0",
+"s:10.159",
+"s:20261106-202612031347",
+"s:33817",
+"s:bb3687395901ec5578cc43d61f8c74d113a0ab7a3d5958093c921391c545cd04",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2",
+"s:com.revolut.revolut",
+"s:dxpid",
+"s:https://aws-gate.licelus.com:9443/api/send",
+"s:iOS",
+"s:support.txt"
+]
+},
+"0x193398": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_get_home_library_path",
+"t": [
+"i:CFCopyHomeDirectoryURL",
+"i:CFRelease",
+"i:CFStringGetCString",
+"i:CFURLCopyFileSystemPath",
+"i:memset",
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%s/Library"
+]
+},
+"0x193aa8": {
+"c": [
+"0x14834c",
+"0x14ae14",
+"0x1498d8",
+"0x147fb8",
+"0x1484a4"
+],
+"name": null,
+"t": []
+},
+"0x193b90": {
+"c": [
+"0x1352a4"
+],
+"name": null,
+"t": [
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%s"
+]
+},
+"0x193e90": {
+"c": [
+"0x15a358",
+"0x199d54",
+"0x1651d8",
+"0x165548",
+"0x194e08",
+"0x1685e8",
+"0x194544"
+],
+"name": "rasp_report_sink_observe",
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x194544": {
+"c": [
+"0x15a358",
+"0x1352a4",
+"0x164e6c",
+"0x1484a4",
+"0x166f70",
+"0x1651d8",
+"0x166a40",
+"0x7ba98",
+"0x149860",
+"0x193aa8",
+"0x19949c",
+"0x136d3c"
+],
+"name": "rasp_report_envelope",
+"t": [
+"i:memset",
+"i:snprintf",
+"i:uname",
+"k:dp_string_decrypt",
+"s:%s",
+"s:com.revolut.revolut",
+"s:fd7623a5f5c96ec67406a0b57ecaf9948e0a7b86"
+]
+},
+"0x1949c": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_check_dobby_symbols",
+"t": [
+"i:dlsym",
+"k:dp_string_decrypt",
+"s:DobbyCodePatch",
+"s:DobbyDestroy",
+"s:DobbyGetVersion",
+"s:DobbyHook",
+"s:DobbyImportTableReplace",
+"s:DobbyInstrument",
+"s:DobbySymbolResolver"
+]
+},
+"0x194e08": {
+"c": [
+"0x1696ec",
+"0x199ee4",
+"0x14834c",
+"0x169d7c"
+],
+"name": null,
+"t": []
+},
+"0x195174": {
+"c": [
+"0x199d54"
+],
+"name": null,
+"t": []
+},
+"0x195200": {
+"c": [
+"0x15a358",
+"0x194e08",
+"0x1651d8",
+"0x165548",
+"0x199d54",
+"0x1685e8",
+"0x194544"
+],
+"name": "rasp_report_sink_enforce",
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x1959c0": {
+"c": [
+"0x15a358",
+"0x1651d8",
+"0x165548",
+"0x194e08",
+"0x1685e8",
+"0x199d54",
+"0x194544"
+],
+"name": null,
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x196008": {
+"c": [
+"0x196b54",
+"0x197170",
+"0x1651d8",
+"0x165548",
+"0x164b74",
+"0x1484a4",
+"0x1685e8",
+"0x174f14",
+"0x199d54",
+"0x194544",
+"0x14834c",
+"0x197544"
+],
+"name": "rasp_net_report_build_evt20",
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x196b54": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_iso8601_timestamp",
+"t": [
+"i:gettimeofday",
+"i:gmtime_r",
+"i:snprintf",
+"k:dp_string_decrypt",
+"s:%04d-%02d-%02dT%02d:%02d:%02d.%03dZ"
+]
+},
+"0x197170": {
+"c": [
+"0x136c74",
+"0x156320",
+"0x1751e8",
+"0x1547e0",
+"0x15487c"
+],
+"name": null,
+"t": []
+},
+"0x197544": {
+"c": [
+"0x1352a4",
+"0x136c94"
+],
+"name": "dp_url_is_https",
+"t": [
+"i:atoi",
+"k:dp_string_decrypt",
+"s:https"
+]
+},
+"0x197814": {
+"c": [
+"0x196b54",
+"0x197170",
+"0x14834c",
+"0x197544",
+"0x1651d8",
+"0x165548",
+"0x164b74",
+"0x1484a4",
+"0x1685e8",
+"0x174f14",
+"0x199d54",
+"0x194544"
+],
+"name": null,
+"t": [
+"i:malloc",
+"i:memset"
+]
+},
+"0x198430": {
+"c": [
+"0x1366d4"
+],
+"name": "dp_get_own_image_path",
+"t": [
+"i:dladdr",
+"i:memcpy"
+]
+},
+"0x198774": {
+"c": [
+"0x199d54"
+],
+"name": null,
+"t": []
+},
+"0x198800": {
+"c": [
+"0x198950"
+],
+"name": null,
+"t": []
+},
+"0x1988a0": {
+"c": [
+"0x198950"
+],
+"name": null,
+"t": []
+},
+"0x198950": {
+"c": [
+"0x169d7c"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x198c2c": {
+"c": [
+"0x198d7c"
+],
+"name": null,
+"t": []
+},
+"0x198ccc": {
+"c": [
+"0x198d7c"
+],
+"name": null,
+"t": []
+},
+"0x198d7c": {
+"c": [
+"0x15a7f4"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x199064": {
+"c": [
+"0x1991b4"
+],
+"name": null,
+"t": []
+},
+"0x199104": {
+"c": [
+"0x1991b4"
+],
+"name": null,
+"t": []
+},
+"0x1991b4": {
+"c": [
+"0x15ab80"
+],
+"name": null,
+"t": [
+"i:free",
+"i:malloc"
+]
+},
+"0x19949c": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_os_version_string",
+"t": [
+"i:memset",
+"i:snprintf",
+"i:sysctlbyname",
+"k:dp_string_decrypt",
+"s:Version %s (Build %s)",
+"s:kern.osproductversion",
+"s:kern.osversion"
+]
+},
+"0x199d54": {
+"c": [
+"0x1991b4",
+"0x198d7c",
+"0x198950"
+],
+"name": null,
+"t": []
+},
+"0x199e38": {
+"c": [
+"0x1484a4",
+"0x147b88"
+],
+"name": "InitFunc_9",
+"struct": [
+"InitFunc_9"
+],
+"t": []
+},
+"0x199ee4": {
+"c": [],
+"name": null,
+"t": [
+"i:abort",
+"i:malloc"
+]
+},
+"0x19a04c": {
+"c": [],
+"name": null,
+"t": [
+"i:abort",
+"i:malloc"
+]
+},
+"0x19a1b0": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x19a24c": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x19a2e8": {
+"c": [],
+"name": null,
+"t": [
+"i:abort",
+"i:pthread_cond_wait",
+"i:pthread_mutex_lock",
+"i:pthread_mutex_unlock"
+]
+},
+"0x19a9fc": {
+"c": [],
+"name": null,
+"t": [
+"i:abort",
+"i:pthread_cond_broadcast",
+"i:pthread_mutex_lock",
+"i:pthread_mutex_unlock"
+]
+},
+"0x19ad74": {
+"c": [
+"0x8190"
+],
+"name": "lib_compilerrt_dispatch_once_os_version",
+"t": []
+},
+"0x19ad88": {
+"c": [
+"0x8000"
+],
+"name": "lib_compilerrt_dispatch_once_os_version2",
+"t": []
+},
+"0x19bc4": {
+"c": [],
+"name": "rasp_memsig_match_ldr_literal_br_trampoline",
+"t": []
+},
+"0x1a094": {
+"c": [
+"0x21ba4",
+"0x13e8ec",
+"0x1c57c",
+"0x135c44"
+],
+"name": "rasp_check_env_metrics",
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x1c57c": {
+"c": [
+"0x1352a4",
+"0x1e2e0"
+],
+"name": "rasp_env_collect_iokit_regids",
+"t": [
+"i:dlclose",
+"i:dlopen",
+"i:dlsym",
+"i:mach_port_deallocate",
+"i:mach_task_self_",
+"i:memcpy",
+"i:memset",
+"k:dp_string_decrypt",
+"s:/System/Library/Frameworks/IOKit.framework/IOKit",
+"s:AppleSPUHIDDriver",
+"s:IOHIDEventServiceUserClient",
+"s:IOIteratorNext",
+"s:IOMasterPort",
+"s:IOObjectGetClass",
+"s:IOObjectRelease",
+"s:IOPMrootDomain",
+"s:IOPlatformDevice",
+"s:IORegistryEntryGetChildIterator",
+"s:IORegistryEntryGetName",
+"s:IORegistryEntryGetRegistryEntryID",
+"s:IORegistryGetRootEntry",
+"s:IOSurfaceRootUserClient",
+"s:RootDomainUserClient"
+]
+},
+"0x1de68": {
+"c": [
+"0x145558",
+"0x146bf4",
+"0x145740",
+"0x145c10",
+"0x146680",
+"0x145e48"
+],
+"name": "rasp_evt_encode_env_metrics",
+"t": []
+},
+"0x1e2e0": {
+"c": [
+"0x136d3c",
+"0x1e2e0",
+"0x1fd50"
+],
+"name": "rasp_env_iokit_walk",
+"t": [
+"i:memset"
+]
+},
+"0x1fd50": {
+"c": [
+"0x1352a4",
+"0x136d3c",
+"0x136750",
+"0x20c28",
+"0x21084"
+],
+"name": "rasp_env_classify_entry",
+"t": [
+"k:dp_string_decrypt",
+"s:IOPCIDevice",
+"s:IOUserServer",
+"s:bcmwlan",
+"s:wlan"
+]
+},
+"0x20c28": {
+"c": [],
+"name": "rasp_env_idset_insert",
+"t": [
+"i:realloc"
+]
+},
+"0x21084": {
+"c": [
+"0x1352a4",
+"0x136c94",
+"0x136c74",
+"0x136d3c",
+"0x136be8"
+],
+"name": "rasp_env_is_driverkit_class",
+"t": [
+"k:dp_string_decrypt",
+"s:AppleUserHIDEvent",
+"s:CCIOService",
+"s:IO80211Controller",
+"s:IOSkywalkLegacyEthernetInterface",
+"s:IOUserNetwork",
+"s:IOUserServer",
+"s:IOUserService",
+"s:UserClient"
+]
+},
+"0x21ba4": {
+"c": [],
+"name": "rasp_env_cmp_u64",
+"t": []
+},
+"0x21c44": {
+"c": [
+"0x136be8",
+"0x1352a4"
+],
+"name": "rasp_jpeg_icc_profile_verify",
+"t": [
+"i:memcpy",
+"i:memset",
+"k:dp_string_decrypt",
+"s:ICC_PROFILE"
+]
+},
+"0x23f9c": {
+"c": [],
+"name": "rasp_timestamp",
+"t": []
+},
+"0x23fc0": {
+"c": [
+"0x136c74"
+],
+"name": "dp_init_protected_files",
+"t": [
+"i:abort",
+"i:calloc",
+"i:free",
+"i:malloc",
+"i:memset"
+]
+},
+"0x26aac": {
+"c": [
+"0x136be8",
+"0x136c74"
+],
+"name": "dp_lookup_protected_file",
+"t": []
+},
+"0x27fb0": {
+"c": [
+"0x122678",
+"0x10f1e0",
+"0xa6da4",
+"0x10f210",
+"0x10f588",
+"0x10f5a8",
+"0x10f1f4"
+],
+"name": "dp_file_decrypt_ctr",
+"t": [
+"i:memcpy",
+"i:memset",
+"k:wb_aes_cbc_decrypt"
+]
+},
+"0x28aa0": {
+"c": [
+"0x26aac",
+"0x136dd8",
+"0x1377c4",
+"0x27fb0",
+"0x137bb4"
+],
+"name": "dp_protected_file_copy_decrypt",
+"t": [
+"i:close",
+"i:memset",
+"i:open",
+"i:read",
+"i:realpath$DARWIN_EXTSN",
+"i:write"
+]
+},
+"0x29d7c": {
+"c": [
+"0x137bb4",
+"0x26aac",
+"0x1377c4",
+"0x136dd8",
+"0x27fb0"
+],
+"name": "hook_read",
+"struct": [
+"hook_read"
+],
+"t": [
+"i:__error",
+"i:fcntl",
+"i:lseek",
+"i:memset",
+"i:read"
+]
+},
+"0x2a554": {
+"c": [
+"0x27fb0",
+"0x1377c4",
+"0x137bb4",
+"0x26aac",
+"0x136dd8"
+],
+"name": "hook_pread",
+"struct": [
+"hook_pread"
+],
+"t": [
+"i:__error",
+"i:fcntl",
+"i:memset",
+"i:pread"
+]
+},
+"0x2ab80": {
+"c": [
+"0x27fb0",
+"0x26aac",
+"0x137bb4",
+"0x1377c4",
+"0x136dd8"
+],
+"name": "hook_mmap",
+"struct": [
+"hook_mmap"
+],
+"t": [
+"i:__error",
+"i:fcntl",
+"i:fstat",
+"i:memset",
+"i:mmap",
+"i:mprotect"
+]
+},
+"0x2b798": {
+"c": [
+"0x28aa0"
+],
+"name": "-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_copyItemAtPath:toPath:options:error:]",
+"struct": [
+"-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_copyItemAtPath:toPath:options:error:]"
+],
+"t": [
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:enumeratorAtPath:",
+"o:fileExistsAtPath:isDirectory:",
+"o:nextObject",
+"o:stringByAppendingPathComponent:",
+"o:swizzled_copyItemAtPath:toPath:options:error:"
+]
+},
+"0x2bea4": {
+"c": [
+"0x2c098"
+],
+"name": "-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfFile:]",
+"struct": [
+"-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfFile:]"
+],
+"t": [
+"i:objc_autoreleaseReturnValue",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:bytes",
+"o:length",
+"o:swizzled_initWithContentsOfFile:"
+]
+},
+"0x2c098": {
+"c": [
+"0x137bb4",
+"0x136dd8",
+"0x27fb0",
+"0x26aac",
+"0x1377c4"
+],
+"name": "dp_protected_file_load_decrypt",
+"t": [
+"i:close",
+"i:mach_task_self_",
+"i:open",
+"i:read",
+"i:realpath$DARWIN_EXTSN",
+"i:vm_protect",
+"i:vm_region_64"
+]
+},
+"0x2d050": {
+"c": [
+"0x2c098"
+],
+"name": "-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfFile:options:error:]",
+"struct": [
+"-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfFile:options:error:]"
+],
+"t": [
+"i:objc_autoreleaseReturnValue",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:bytes",
+"o:length",
+"o:swizzled_initWithContentsOfFile:options:error:"
+]
+},
+"0x2d25c": {
+"c": [
+"0x2c098"
+],
+"name": "-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfURL:]",
+"struct": [
+"-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfURL:]"
+],
+"t": [
+"i:objc_autoreleaseReturnValue",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:bytes",
+"o:isFileURL",
+"o:length",
+"o:path",
+"o:swizzled_initWithContentsOfURL:"
+]
+},
+"0x2d4e4": {
+"c": [
+"0x2c098"
+],
+"name": "-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfURL:options:error:]",
+"struct": [
+"-[AMyQUEGNeM_Z7fMmozmAGClBr swizzled_initWithContentsOfURL:options:error:]"
+],
+"t": [
+"i:objc_autoreleaseReturnValue",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:bytes",
+"o:isFileURL",
+"o:length",
+"o:path",
+"o:swizzled_initWithContentsOfURL:options:error:"
+]
+},
+"0x2d774": {
+"c": [
+"0x1352a4",
+"0x2dea0"
+],
+"name": "dp_install_nsdata_file_swizzles",
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSFileManager",
+"i:objc_msgSend",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"o:class",
+"s:copyItemAtPath:toPath:options:error:",
+"s:initWithContentsOfFile:",
+"s:initWithContentsOfFile:options:error:",
+"s:initWithContentsOfURL:",
+"s:initWithContentsOfURL:options:error:",
+"s:swizzled_copyItemAtPath:toPath:options:error:",
+"s:swizzled_initWithContentsOfFile:",
+"s:swizzled_initWithContentsOfFile:options:error:",
+"s:swizzled_initWithContentsOfURL:",
+"s:swizzled_initWithContentsOfURL:options:error:"
+]
+},
+"0x2dea0": {
+"c": [],
+"name": "dp_swizzle_instance_method",
+"t": [
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:method_getTypeEncoding"
+]
+},
+"0x2e0f0": {
+"c": [
+"0x1475b0",
+"0x140640"
+],
+"name": "rasp_react_show_block_screen",
+"t": [
+"i:NSStringFromClass",
+"i:UIApplicationMain",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:class"
+]
+},
+"0x2e700": {
+"c": [],
+"name": "rasp_react_show_block_screen_thunk",
+"t": []
+},
+"0x2e778": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR showAlertLogic:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR showAlertLogic:]"
+],
+"t": [
+"i:OBJC_CLASS_$_UIColor",
+"i:OBJC_CLASS_$_UILabel",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:DXP_showOurDesignedCrashInfo:",
+"o:init",
+"o:rootViewController",
+"o:setText:",
+"o:setTextAlignment:",
+"o:setTextColor:",
+"o:setView:",
+"o:whiteColor"
+]
+},
+"0x2e994": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_reducedHashCode:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_reducedHashCode:]"
+],
+"t": [
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:characterAtIndex:",
+"o:length"
+]
+},
+"0x2ee84": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_getCode:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_getCode:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSMutableString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:DXP_reducedHashCode:",
+"o:appendFormat:",
+"o:appendString:",
+"o:stringWithCapacity:"
+]
+},
+"0x2f448": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_openFacebook]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_openFacebook]"
+],
+"t": []
+},
+"0x2f454": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_openTwitter]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_openTwitter]"
+],
+"t": []
+},
+"0x2f460": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_openInstagram]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_openInstagram]"
+],
+"t": []
+},
+"0x2f46c": {
+"c": [
+"0x1352a4",
+"0x916f4"
+],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_showDesignedCrashInfo:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_showDesignedCrashInfo:]"
+],
+"t": [
+"i:CFErrorCopyDescription",
+"i:CFRelease",
+"i:CGDataProviderCreateWithCFData",
+"i:CGFontCreateWithDataProvider",
+"i:CTFontManagerRegisterGraphicsFont",
+"i:NSLog",
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSString",
+"i:OBJC_CLASS_$_UIButton",
+"i:OBJC_CLASS_$_UIColor",
+"i:OBJC_CLASS_$_UIFont",
+"i:OBJC_CLASS_$_UIImage",
+"i:OBJC_CLASS_$_UIImageView",
+"i:OBJC_CLASS_$_UILabel",
+"i:OBJC_CLASS_$_UITextView",
+"i:OBJC_CLASS_$_UIView",
+"i:OBJC_CLASS_$_UIViewController",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:CGColor",
+"o:DXP_getCode:",
+"o:DXP_openFacebook",
+"o:DXP_openInstagram",
+"o:DXP_openTwitter",
+"o:addSubview:",
+"o:addTarget:action:forControlEvents:",
+"o:bounds",
+"o:buttonWithType:",
+"o:count",
+"o:dataWithContentsOfFile:",
+"o:fontNamesForFamilyName:",
+"o:fontWithName:size:",
+"o:fontWithSize:",
+"o:frame",
+"o:grayColor",
+"o:imageNamed:",
+"o:imageView",
+"o:init",
+"o:initWithFrame:",
+"o:initWithImage:",
+"o:layer",
+"o:lightGrayColor",
+"o:makeKeyAndVisible",
+"o:orangeColor",
+"o:pathForResource:ofType:",
+"o:setAdjustsFontSizeToFitWidth:",
+"o:setBackgroundColor:",
+"o:setBorderColor:",
+"o:setBorderWidth:",
+"o:setContentMode:",
+"o:setCornerRadius:",
+"o:setDataDetectorTypes:",
+"o:setEditable:",
+"o:setFont:",
+"o:setFrame:",
+"o:setImage:forState:",
+"o:setNumberOfLines:",
+"o:setRootViewController:",
+"o:setText:",
+"o:setTextAlignment:",
+"o:setTextColor:",
+"o:size",
+"o:stringByAppendingString:",
+"o:stringWithFormat:",
+"o:stringWithUTF8String:",
+"o:systemFontOfSize:",
+"o:view",
+"o:whiteColor",
+"s:Revolut"
+]
+},
+"0x3172c": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR generateQRCodeFromString:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR generateQRCodeFromString:]"
+],
+"t": [
+"i:CGAffineTransformMakeScale",
+"i:OBJC_CLASS_$_CIFilter",
+"i:OBJC_CLASS_$_UIImage",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:dataUsingEncoding:",
+"o:extent",
+"o:filterWithName:",
+"o:imageByApplyingTransform:",
+"o:imageWithCIImage:",
+"o:outputImage",
+"o:setValue:forKey:"
+]
+},
+"0x3199c": {
+"c": [
+"0x136c74",
+"0x13dcf0",
+"0x1352a4"
+],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_showOurDesignedCrashInfo:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_showOurDesignedCrashInfo:]"
+],
+"t": [
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_NSBundle",
+"i:OBJC_CLASS_$_NSMutableData",
+"i:OBJC_CLASS_$_NSString",
+"i:OBJC_CLASS_$_UIButton",
+"i:OBJC_CLASS_$_UIColor",
+"i:OBJC_CLASS_$_UIFont",
+"i:OBJC_CLASS_$_UIImage",
+"i:OBJC_CLASS_$_UIImageView",
+"i:OBJC_CLASS_$_UILabel",
+"i:OBJC_CLASS_$_UIViewController",
+"i:free",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:DXP_okPressed",
+"o:addSubview:",
+"o:addTarget:action:forControlEvents:",
+"o:appendBytes:length:",
+"o:blackColor",
+"o:bounds",
+"o:buttonWithType:",
+"o:count",
+"o:data",
+"o:fontNamesForFamilyName:",
+"o:fontWithName:size:",
+"o:fontWithSize:",
+"o:frame",
+"o:generateQRCodeFromString:",
+"o:imageNamed:",
+"o:init",
+"o:initWithFrame:",
+"o:initWithImage:",
+"o:lastObject",
+"o:lightGrayColor",
+"o:mainBundle",
+"o:makeKeyAndVisible",
+"o:objectForInfoDictionaryKey:",
+"o:objectForKeyedSubscript:",
+"o:performSelector:withObject:",
+"o:setAdjustsFontSizeToFitWidth:",
+"o:setBackgroundColor:",
+"o:setContentMode:",
+"o:setFont:",
+"o:setFrame:",
+"o:setImage:",
+"o:setNumberOfLines:",
+"o:setRootViewController:",
+"o:setText:",
+"o:setTextAlignment:",
+"o:setTextColor:",
+"o:setTitle:forState:",
+"o:setTitleColor:forState:",
+"o:stringByAppendingFormat:",
+"o:stringWithUTF8String:",
+"o:systemFontOfSize:",
+"o:view",
+"o:whiteColor",
+"s:OK",
+"s:Security Alert",
+"s:This device does not meet the security standards required to use this app. Please restore the device to a supported software configuration and/or update to the latest supported OS version.",
+"s:base64EncodedStringWithOptions:"
+]
+},
+"0x32f8c": {
+"c": [
+"0x140640",
+"0x1475b0"
+],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR DXP_okPressed]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR DXP_okPressed]"
+],
+"t": [
+"i:memset"
+]
+},
+"0x3323c": {
+"c": [],
+"name": "+[mbF6cGTkP1WYZWf8iJiaR showRootedQuestion:]",
+"struct": [
+"+[mbF6cGTkP1WYZWf8iJiaR showRootedQuestion:]"
+],
+"t": [
+"i:OBJC_CLASS_$_UIAlertAction",
+"i:OBJC_CLASS_$_UIAlertController",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:actionWithTitle:style:handler:",
+"o:addAction:",
+"o:alertControllerWithTitle:message:preferredStyle:",
+"o:presentViewController:animated:completion:",
+"o:rootViewController"
+]
+},
+"0x33560": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x3356c": {
+"c": [],
+"name": "dp_ui_write_agree_dxp_marker",
+"t": [
+"i:NSSearchPathForDirectoriesInDomains",
+"i:OBJC_CLASS_$_NSFileManager",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:createFileAtPath:contents:attributes:",
+"o:defaultManager",
+"o:objectAtIndex:",
+"o:stringByAppendingPathComponent:"
+]
+},
+"0x3381c": {
+"c": [],
+"name": "-[Exj256nywBfO4yNAIZuKGxxRiayb scene:willConnectToSession:options:]",
+"struct": [
+"-[Exj256nywBfO4yNAIZuKGxxRiayb scene:willConnectToSession:options:]"
+],
+"t": [
+"i:OBJC_CLASS_$_UIViewController",
+"i:OBJC_CLASS_$_UIWindow",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:init",
+"o:initWithWindowScene:",
+"o:makeKeyAndVisible",
+"o:setRootViewController:",
+"o:setWindow:",
+"o:showAlertLogic:",
+"o:window"
+]
+},
+"0x339bc": {
+"c": [],
+"name": "-[Exj256nywBfO4yNAIZuKGxxRiayb window]",
+"struct": [
+"-[Exj256nywBfO4yNAIZuKGxxRiayb window]"
+],
+"t": []
+},
+"0x33a40": {
+"c": [],
+"name": "-[Exj256nywBfO4yNAIZuKGxxRiayb setWindow:]",
+"struct": [
+"-[Exj256nywBfO4yNAIZuKGxxRiayb setWindow:]"
+],
+"t": [
+"i:objc_retain"
+]
+},
+"0x33af8": {
+"c": [],
+"name": "-[Exj256nywBfO4yNAIZuKGxxRiayb .cxx_destruct]",
+"struct": [
+"-[Exj256nywBfO4yNAIZuKGxxRiayb .cxx_destruct]"
+],
+"t": []
+},
+"0x33b80": {
+"c": [
+"0x916f4",
+"0x8008",
+"0x136d3c"
+],
+"name": "+[sq3Z5_gsqFbeOo3YkgkI3s1IaE load]",
+"struct": [
+"+[sq3Z5_gsqFbeOo3YkgkI3s1IaE load]"
+],
+"t": [
+"i:NSClassFromString",
+"i:OBJC_CLASS_$_NSBundle",
+"i:OBJC_CLASS_$_NSString",
+"i:class_addMethod",
+"i:class_conformsToProtocol",
+"i:class_getInstanceMethod",
+"i:class_getName",
+"i:malloc",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:objc_copyClassNamesForImage",
+"i:objc_getClassList",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:UTF8String",
+"o:application:didFinishLaunchingWithOptions:",
+"o:application:dxp_original_didFinishLaunchingWithOptions:",
+"o:bundleForClass:",
+"o:class",
+"o:dxp_swizzled_application:dxpdidFinishLaunchingWithOptions:",
+"o:executablePath",
+"o:isKindOfClass:",
+"o:mainBundle",
+"o:stringWithUTF8String:"
+]
+},
+"0x349d4": {
+"c": [
+"0x8008"
+],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE dxp_swizzled_application:dxpdidFinishLaunchingWithOptions:]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE dxp_swizzled_application:dxpdidFinishLaunchingWithOptions:]"
+],
+"t": [
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_UIApplication",
+"i:memset",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:application:dxp_original_didFinishLaunchingWithOptions:",
+"o:countByEnumeratingWithState:objects:count:",
+"o:methodForSelector:",
+"o:openSessions",
+"o:performSelector:withObject:withObject:",
+"o:respondsToSelector:",
+"o:sharedApplication"
+]
+},
+"0x35480": {
+"c": [],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE application:configurationForConnectingSceneSession:options:]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE application:configurationForConnectingSceneSession:options:]"
+],
+"t": [
+"i:OBJC_CLASS_$_UISceneConfiguration",
+"i:objc_alloc",
+"i:objc_autoreleaseReturnValue",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:class",
+"o:initWithName:sessionRole:",
+"o:role",
+"o:setDelegateClass:",
+"o:setStoryboard:"
+]
+},
+"0x355bc": {
+"c": [
+"0x8008"
+],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE application:didFinishLaunchingWithOptions:]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE application:didFinishLaunchingWithOptions:]"
+],
+"t": [
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_UIScreen",
+"i:OBJC_CLASS_$_UIViewController",
+"i:OBJC_CLASS_$_UIWindow",
+"i:memset",
+"i:objc_alloc",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:bounds",
+"o:countByEnumeratingWithState:objects:count:",
+"o:init",
+"o:initWithFrame:",
+"o:mainScreen",
+"o:makeKeyAndVisible",
+"o:methodForSelector:",
+"o:openSessions",
+"o:respondsToSelector:",
+"o:setRootViewController:",
+"o:setWindow:",
+"o:showAlertLogic:",
+"o:window"
+]
+},
+"0x36144": {
+"c": [],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE window]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE window]"
+],
+"t": []
+},
+"0x361c8": {
+"c": [],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE setWindow:]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE setWindow:]"
+],
+"t": [
+"i:objc_retain"
+]
+},
+"0x36280": {
+"c": [],
+"name": "-[sq3Z5_gsqFbeOo3YkgkI3s1IaE .cxx_destruct]",
+"struct": [
+"-[sq3Z5_gsqFbeOo3YkgkI3s1IaE .cxx_destruct]"
+],
+"t": []
+},
+"0x36308": {
+"c": [
+"0x366f4",
+"0x1352a4"
+],
+"name": "InitFunc_1",
+"struct": [
+"InitFunc_1"
+],
+"t": [
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:method_exchangeImplementations",
+"i:method_getTypeEncoding",
+"i:objc_getClass",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:AVCapturePhotoOutput",
+"s:capturePhotoWithSettings:delegate:",
+"s:secure_capturePhotoWithSettings:delegate:"
+]
+},
+"0x366f4": {
+"c": [
+"0x3d5c4",
+"0x1352a4"
+],
+"name": "rasp_swizzled_capturePhoto",
+"t": [
+"i:objc_msgSend",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:alloc",
+"s:initWithTarget:",
+"s:secure_capturePhotoWithSettings:delegate:"
+]
+},
+"0x3696c": {
+"c": [],
+"name": "rasp_get_method_imp",
+"t": [
+"i:class_getClassMethod",
+"i:class_getInstanceMethod",
+"i:objc_getClass",
+"i:sel_registerName"
+]
+},
+"0x36b2c": {
+"c": [
+"0x1352a4",
+"0x136ce4",
+"0x3696c"
+],
+"name": "rasp_snapshot_avcapture_imps",
+"t": [
+"i:malloc",
+"i:memset",
+"i:objc_getClass",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:AVCaptureMetadataOutput",
+"s:AVCapturePhotoOutput",
+"s:AVCaptureSession",
+"s:AVCaptureStillImageOutput",
+"s:AVCaptureVideoDataOutput",
+"s:AVCaptureVideoPreviewLayer",
+"s:JPEGPhotoDataRepresentationForJPEGSampleBuffer:previewPhotoSampleBuffer:",
+"s:addInput:",
+"s:addOutput:",
+"s:addSublayer:",
+"s:captureOutput:didFinishProcessingPhoto:error:",
+"s:captureOutput:didFinishProcessingPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error:",
+"s:captureOutput:didFinishProcessingRawPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error:",
+"s:captureOutput:didOutputMetadataObjects:fromConnection:",
+"s:captureOutput:didOutputSampleBuffer:fromConnection:",
+"s:capturePhotoWithSettings:delegate:",
+"s:captureStillImageAsynchronouslyFromConnection:completionHandler:",
+"s:jpegStillImageNSDataRepresentation:",
+"s:setMetadataObjectsDelegate:queue:",
+"s:setSampleBufferDelegate:queue:",
+"s:startRunning",
+"s:step:",
+"s:stopRunning"
+]
+},
+"0x39b70": {
+"c": [
+"0x366f4",
+"0x146a58",
+"0x7d5a0",
+"0x1437b0",
+"0x1471e8",
+"0x146680",
+"0x3696c",
+"0x1475b0",
+"0x140640",
+"0x13ef0c"
+],
+"name": "rasp_check_avcapture_imp_swizzle",
+"t": [
+"i:free",
+"i:memset",
+"i:objc_getClass",
+"i:sel_registerName"
+]
+},
+"0x3a8ec": {
+"c": [
+"0x1471e8",
+"0x146a58",
+"0x7d5a0",
+"0x1437b0",
+"0x3696c",
+"0x13ef0c",
+"0x1475b0",
+"0x140640",
+"0x146680"
+],
+"name": "rasp_check_avcapture_imp_inline_hook",
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x3cfac": {
+"c": [
+"0x3d04c"
+],
+"name": "InitFunc_0",
+"struct": [
+"InitFunc_0"
+],
+"t": [
+"i:_dyld_register_func_for_add_image"
+]
+},
+"0x3d04c": {
+"c": [
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x1437b0",
+"0x1475b0",
+"0x140640"
+],
+"name": "rasp_dyld_addimage_injected_thread_check",
+"t": [
+"i:free",
+"i:mach_port_deallocate",
+"i:mach_task_self_",
+"i:mach_thread_self",
+"i:memset",
+"i:pthread_from_mach_thread_np",
+"i:pthread_mach_thread_np"
+]
+},
+"0x3d5c4": {
+"c": [
+"0x3ec70",
+"0x3eaa8",
+"0x3dfb0",
+"0x3e8e0",
+"0x1352a4"
+],
+"name": "rasp_create_photo_delegate_proxy_class",
+"t": [
+"i:class_addIvar",
+"i:class_addMethod",
+"i:objc_allocateClassPair",
+"i:objc_getClass",
+"i:objc_registerClassPair",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:@",
+"s:@@::",
+"s:@@:@",
+"s:B@::",
+"s:ForwardingProxy_C",
+"s:NSProxy",
+"s:_target",
+"s:forwardInvocation:",
+"s:initWithTarget:",
+"s:methodSignatureForSelector:",
+"s:respondsToSelector:",
+"s:v@:@"
+]
+},
+"0x3dfb0": {
+"c": [
+"0x1352a4",
+"0x136d3c",
+"0x3ed84"
+],
+"name": "rasp_photo_proxy_forwardInvocation",
+"t": [
+"i:class_getInstanceVariable",
+"i:objc_msgSend",
+"i:object_getClass",
+"i:object_getIvar",
+"i:sel_getName",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:_target",
+"s:captureOutput:didFinishProcessingPhoto:error:",
+"s:doesNotRecognizeSelector:",
+"s:getArgument:atIndex:",
+"s:invokeWithTarget:",
+"s:respondsToSelector:",
+"s:selector"
+]
+},
+"0x3e8e0": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_photo_proxy_methodSignatureForSelector",
+"t": [
+"i:class_getInstanceVariable",
+"i:objc_msgSend",
+"i:object_getClass",
+"i:object_getIvar",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:_target",
+"s:methodSignatureForSelector:"
+]
+},
+"0x3eaa8": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_photo_proxy_respondsToSelector",
+"t": [
+"i:class_getInstanceVariable",
+"i:objc_msgSend",
+"i:object_getClass",
+"i:object_getIvar",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:_target",
+"s:respondsToSelector:"
+]
+},
+"0x3ec70": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_photo_proxy_initWithTarget",
+"t": [
+"i:class_getInstanceVariable",
+"i:object_getClass",
+"i:object_setIvarWithStrongDefault",
+"k:dp_string_decrypt",
+"s:_target"
+]
+},
+"0x3ed84": {
+"c": [
+"0x1352a4",
+"0x146680",
+"0x146e0c",
+"0x146a58",
+"0x7d5a0",
+"0x1437b0",
+"0x21c44"
+],
+"name": "rasp_check_captured_photo_jpeg_icc",
+"t": [
+"i:free",
+"i:memset",
+"i:objc_msgSend",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"s:bytes",
+"s:fileDataRepresentation",
+"s:length"
+]
+},
+"0x3f430": {
+"c": [],
+"name": "rasp_cfi_token_target",
+"t": []
+},
+"0x3f43c": {
+"c": [
+"0x2d774",
+"0x143ab8",
+"0x84638",
+"0x36b2c",
+"0x1352a4",
+"0x996e0",
+"0x7e724",
+"0x191074",
+"0x3ff20",
+"0x92f5c",
+"0x23fc0",
+"0x8ee24",
+"0x48c24"
+],
+"name": "InitFunc_2",
+"struct": [
+"InitFunc_2"
+],
+"t": [
+"i:_os_log_default",
+"i:_os_log_impl",
+"i:dlopen",
+"i:dlsym",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:os_log_type_enabled",
+"i:printf",
+"k:dp_load_runtime_config",
+"k:dp_string_decrypt",
+"s:Fingerprint:"
+]
+},
+"0x3ff20": {
+"c": [
+"0x3f430",
+"0x49e04",
+"0x7d5a0",
+"0x146680",
+"0x13e8ec",
+"0x145558",
+"0x145740",
+"0x12f198",
+"0x146a58",
+"0x1de68",
+"0x1475b0",
+"0x101ac8",
+"0xa5354",
+"0x7f8a4",
+"0x143880",
+"0x10c518",
+"0x146e0c",
+"0x84170",
+"0x143460",
+"0x9e200",
+"0xa17d4",
+"0x1463a0",
+"0x2e700",
+"0xfc4b0",
+"0xa5c00",
+"0x2e0f0",
+"0x140640",
+"0x9cb50",
+"0x9d46c",
+"0x143534",
+"0x9a384",
+"0x1a094",
+"0x12ef50",
+"0xa368c",
+"0x1023b4",
+"0x102c04",
+"0x10355c",
+"0x103d6c",
+"0x104780",
+"0x104964",
+"0x104a24",
+"0x106ccc",
+"0x1059d4",
+"0x109cac",
+"0x1436dc",
+"0x13ef0c",
+"0x146bf4",
+"0x1432b8",
+"0x143608",
+"0x9a788",
+"0x10959c"
+],
+"name": "rasp_main_check_dispatcher",
+"t": [
+"i:_NSConcreteGlobalBlock",
+"i:_Unwind_Resume",
+"i:free",
+"i:memset",
+"i:objc_begin_catch",
+"i:objc_end_catch",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:count",
+"o:enumerateKeysAndObjectsUsingBlock:"
+]
+},
+"0x48758": {
+"c": [
+"0x48c24"
+],
+"name": "InitFunc_3",
+"struct": [
+"InitFunc_3"
+],
+"t": []
+},
+"0x48884": {
+"c": [
+"0x48910"
+],
+"name": "InitFunc_4",
+"struct": [
+"InitFunc_4"
+],
+"t": []
+},
+"0x48910": {
+"c": [],
+"name": "rasp_schedule_slow_monitor",
+"t": [
+"i:dispatch_after",
+"i:dispatch_get_global_queue",
+"i:dispatch_time",
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x48c24": {
+"c": [],
+"name": "rasp_schedule_fast_monitor",
+"t": [
+"i:dispatch_after",
+"i:dispatch_get_global_queue",
+"i:dispatch_time",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x49060": {
+"c": [
+"0x1475b0",
+"0x140640",
+"0x12ef50",
+"0x48c24",
+"0x84170",
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x39b70",
+"0x3a8ec",
+"0x12f198",
+"0x1432b8"
+],
+"name": "rasp_fast_monitor_tick",
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x49e04": {
+"c": [
+"0x1475b0",
+"0x140640",
+"0x146680",
+"0x146a58",
+"0x7d5a0"
+],
+"name": "rasp_check_bundle_file_hash_block",
+"t": [
+"i:free",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:isEqualToNumber:",
+"o:objectForKey:"
+]
+},
+"0x4a424": {
+"c": [
+"0x3ff20",
+"0x146680",
+"0x146a58",
+"0x146e0c",
+"0x1463a0",
+"0x108af8",
+"0x1949c",
+"0x48910",
+"0x1475b0",
+"0x140640",
+"0x13f2d4",
+"0x13ef0c",
+"0x7d2b4",
+"0x10931c"
+],
+"name": "rasp_slow_monitor_tick",
+"t": [
+"i:free",
+"i:memcpy",
+"i:memset"
+]
+},
+"0x4b9d8": {
+"c": [],
+"name": "rasp_check_vpn_proxy",
+"t": [
+"i:CFNetworkCopySystemProxySettings",
+"i:memset",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:allKeys",
+"o:countByEnumeratingWithState:objects:count:",
+"o:objectForKeyedSubscript:",
+"o:rangeOfString:"
+]
+},
+"0x4c688": {
+"c": [
+"0x136be8",
+"0x13c064",
+"0x136d9c"
+],
+"name": "rasp_net_http_proxy_connect",
+"t": [
+"i:__error",
+"i:inet_pton",
+"i:read",
+"i:snprintf",
+"i:strtol"
+]
+},
+"0x4e098": {
+"c": [
+"0x13c4bc",
+"0x10e344",
+"0x10e330",
+"0x916f4",
+"0x10d82c",
+"0x10dab0",
+"0x10d60c",
+"0x6e910",
+"0x679ac",
+"0x1283d4"
+],
+"name": "rasp_net_ssl_pin_evaluate",
+"t": [
+"i:CFRelease",
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSMutableArray",
+"i:OBJC_CLASS_$_NSMutableData",
+"i:OBJC_CLASS_$_NSString",
+"i:SecCertificateCreateWithData",
+"i:SecPolicyCreateSSL",
+"i:SecTrustCreateWithCertificates",
+"i:SecTrustEvaluateWithError",
+"i:_Unwind_Resume",
+"i:free",
+"i:memset",
+"i:objc_alloc",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:addObject:",
+"o:addObjectsFromArray:",
+"o:containsObject:",
+"o:count",
+"o:countByEnumeratingWithState:objects:count:",
+"o:dataWithBytes:length:",
+"o:dataWithLength:",
+"o:fileSystemRepresentation",
+"o:init",
+"o:mutableBytes",
+"o:pathForResource:ofType:",
+"o:performSelector:withObject:",
+"o:stringWithUTF8String:"
+]
+},
+"0x51a1c": {
+"c": [
+"0x6e910",
+"0x17fb00",
+"0x679ac",
+"0x183100",
+"0x187ab4",
+"0x180974"
+],
+"name": "rasp_net_tls_probe_worker",
+"t": [
+"i:_Unwind_Resume",
+"i:free",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:addObjectsFromArray:"
+]
+},
+"0x52960": {
+"c": [],
+"name": "rasp_net_resolve_and_probe_thread",
+"t": [
+"i:_Unwind_Resume",
+"i:free",
+"i:freeaddrinfo",
+"i:getaddrinfo",
+"i:inet_ntop",
+"i:malloc",
+"i:memset",
+"i:objc_release",
+"i:pthread_create",
+"i:pthread_join",
+"i:usleep"
+]
+},
+"0x53b98": {
+"c": [
+"0x51a1c",
+"0x7cf6c",
+"0x52960",
+"0x1352a4"
+],
+"name": "rasp_net_policyA_check_host",
+"t": [
+"i:OBJC_CLASS_$_NSMutableArray",
+"i:OBJC_CLASS_$_NSString",
+"i:_Unwind_Resume",
+"i:objc_alloc",
+"i:objc_begin_catch",
+"i:objc_end_catch",
+"i:objc_exception_rethrow",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"i:objc_terminate",
+"k:dp_string_decrypt",
+"o:characterAtIndex:",
+"o:init",
+"o:rangeOfString:options:",
+"o:stringWithCString:",
+"o:stringWithCString:encoding:",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2"
+]
+},
+"0x5529c": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": [
+"i:abort",
+"i:calloc",
+"i:free",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:strncpy"
+]
+},
+"0x59038": {
+"c": [
+"0x136be8"
+],
+"name": null,
+"t": [
+"i:strncpy"
+]
+},
+"0x5a718": {
+"c": [
+"0x5ba68",
+"0x53b98",
+"0x5529c",
+"0x59038",
+"0x5cae0",
+"0x5c7d4"
+],
+"name": "rasp_hook_write",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:free",
+"i:fstat",
+"i:memcpy",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:sprintf",
+"i:time",
+"o:stringWithCString:encoding:"
+]
+},
+"0x5ba68": {
+"c": [
+"0x72dbc"
+],
+"name": null,
+"t": []
+},
+"0x5c7d4": {
+"c": [],
+"name": "rasp_net_getpeername_host",
+"t": [
+"i:getpeername"
+]
+},
+"0x5cae0": {
+"c": [
+"0x7384c"
+],
+"name": "rasp_net_policyB_check_host",
+"t": [
+"i:OBJC_CLASS_$_NSMutableSet",
+"i:OBJC_CLASS_$_NSSet",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:strtol",
+"i:time",
+"o:addObject:",
+"o:characterAtIndex:",
+"o:count",
+"o:init",
+"o:rangeOfString:options:",
+"o:stringWithCString:",
+"o:stringWithCString:encoding:"
+]
+},
+"0x5db9c": {
+"c": [
+"0x5c7d4",
+"0x5ba68",
+"0x5cae0",
+"0x53b98"
+],
+"name": "rasp_hook_send",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:free",
+"i:memcpy",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:sprintf",
+"o:stringWithCString:encoding:"
+]
+},
+"0x5e594": {
+"c": [
+"0x53b98",
+"0x5cae0"
+],
+"name": "rasp_hook_nw_endpoint_create_host",
+"t": [
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x5e9b0": {
+"c": [
+"0x1352a4",
+"0x1828f0",
+"0x11da54",
+"0x74240",
+"0x10fee0",
+"0x168aa8",
+"0x136c74",
+"0x10fed0",
+"0x180c64"
+],
+"name": "rasp_net_load_support_policy",
+"t": [
+"i:OBJC_CLASS_$_NSBundle",
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSString",
+"i:calloc",
+"i:free",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:URLForResource:withExtension:",
+"o:bundleForClass:",
+"o:bytes",
+"o:class",
+"o:dataWithContentsOfURL:options:error:",
+"o:length",
+"o:stringWithUTF8String:",
+"s:-----BEGIN PUBLIC KEY-----\nMFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEbV/usloAFeqqyY2Ar+U2UM1iuuEGfiUU\nLsvEXStJCHPJT6TsAm5mj0qCECguPG0Rl6dW9OvOY2cSQEq1F2t0Yg==\n-----END PUBLIC KEY-----\n",
+"s:support",
+"s:txt"
+]
+},
+"0x5ff78": {
+"c": [
+"0x60128"
+],
+"name": "-[ckHZ7l5jOEM6SL3ZAN resume_dxp]",
+"struct": [
+"-[ckHZ7l5jOEM6SL3ZAN resume_dxp]"
+],
+"t": [
+"i:_NSConcreteStackBlock",
+"i:dispatch_async",
+"i:dispatch_get_global_queue",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x60128": {
+"c": [
+"0x136c94",
+"0x53b98",
+"0x5cae0"
+],
+"name": "rasp_net_task_resume_policy_check",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:OBJC_CLASS_$_NSURLComponents",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:cStringUsingEncoding:",
+"o:cancel",
+"o:componentsSeparatedByString:",
+"o:componentsWithURL:resolvingAgainstBaseURL:",
+"o:defaultCStringEncoding",
+"o:firstObject",
+"o:host",
+"o:originalRequest",
+"o:path",
+"o:port",
+"o:resume",
+"o:scheme",
+"o:stringValue"
+]
+},
+"0x60ef4": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x60f78": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x60ffc": {
+"c": [
+"0x5a718",
+"0x5db9c",
+"0x5e594",
+"0x7aaa0",
+"0x5e9b0",
+"0x1352a4",
+"0x191074",
+"0x190e68",
+"0x996e0"
+],
+"name": "+[ckHZ7l5jOEM6SL3ZAN load]",
+"struct": [
+"+[ckHZ7l5jOEM6SL3ZAN load]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSURLSessionTask",
+"i:class_getInstanceMethod",
+"i:class_getMethodImplementation",
+"i:method_exchangeImplementations",
+"i:objc_msgSend",
+"k:dp_load_runtime_config",
+"k:dp_string_decrypt",
+"o:class",
+"o:resume",
+"o:resume_dxp",
+"s:nw_endpoint_create_host",
+"s:send",
+"s:write"
+]
+},
+"0x617cc": {
+"c": [
+"0x136c94",
+"0x5cae0",
+"0x53b98"
+],
+"name": "-[m2ldvCdrE5YiA1RV9aH2LXr DEXPROTECTOR_REPLACE_2573_loadRequestDXP:]",
+"struct": [
+"-[m2ldvCdrE5YiA1RV9aH2LXr DEXPROTECTOR_REPLACE_2573_loadRequestDXP:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:OBJC_CLASS_$_WKWebView",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:cStringUsingEncoding:",
+"o:class",
+"o:defaultCStringEncoding",
+"o:host",
+"o:init",
+"o:isKindOfClass:",
+"o:port",
+"o:scheme",
+"o:stringValue"
+]
+},
+"0x62250": {
+"c": [
+"0x62460"
+],
+"name": "-[m2ldvCdrE5YiA1RV9aH2LXr webView:didReceiveAuthenticationChallenge:completionHandler:]",
+"struct": [
+"-[m2ldvCdrE5YiA1RV9aH2LXr webView:didReceiveAuthenticationChallenge:completionHandler:]"
+],
+"t": [
+"i:_NSConcreteStackBlock",
+"i:dispatch_async",
+"i:dispatch_get_global_queue",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x62460": {
+"c": [
+"0x53b98",
+"0x5cae0"
+],
+"name": "rasp_net_webview_auth_policy_check",
+"t": [
+"i:OBJC_CLASS_$_NSNumber",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"o:cStringUsingEncoding:",
+"o:defaultCStringEncoding",
+"o:host",
+"o:numberWithInteger:",
+"o:port",
+"o:protectionSpace",
+"o:protocol",
+"o:stringValue"
+]
+},
+"0x62dd4": {
+"c": [],
+"name": null,
+"t": [
+"i:objc_retain"
+]
+},
+"0x62ecc": {
+"c": [],
+"name": null,
+"t": [
+"i:objc_release"
+]
+},
+"0x62f6c": {
+"c": [
+"0x996e0",
+"0x1352a4"
+],
+"name": "+[m2ldvCdrE5YiA1RV9aH2LXr load]",
+"struct": [
+"+[m2ldvCdrE5YiA1RV9aH2LXr load]"
+],
+"t": [
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:class_getMethodImplementation",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:objc_getClass",
+"i:objc_msgSend",
+"k:dp_load_runtime_config",
+"k:dp_string_decrypt",
+"o:DEXPROTECTOR_REPLACE_2573_loadRequestDXP:",
+"o:class",
+"o:loadRequest:",
+"o:webView:didReceiveAuthenticationChallenge:completionHandler:",
+"s:CAPWebViewDelegationHandler",
+"s:WKWebView"
+]
+},
+"0x632f0": {
+"c": [
+"0x136c94",
+"0x53b98",
+"0x5cae0"
+],
+"name": "+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_sendAsynchronousRequest:queue:completionHandler:]",
+"struct": [
+"+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_sendAsynchronousRequest:queue:completionHandler:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSMutableSet",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"i:objc_unsafeClaimAutoreleasedReturnValue",
+"i:time",
+"o:cStringUsingEncoding:",
+"o:defaultCStringEncoding",
+"o:dxp_sendAsynchronousRequest:queue:completionHandler:",
+"o:host",
+"o:init",
+"o:port",
+"o:rangeOfString:options:",
+"o:scheme",
+"o:stringValue"
+]
+},
+"0x63e88": {
+"c": [
+"0x53b98",
+"0x136c94",
+"0x5cae0"
+],
+"name": "+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_sendSynchronousRequest:returningResponse:error:]",
+"struct": [
+"+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_sendSynchronousRequest:returningResponse:error:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSError",
+"i:OBJC_CLASS_$_NSMutableSet",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_alloc",
+"i:objc_autorelease",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"i:time",
+"o:cStringUsingEncoding:",
+"o:defaultCStringEncoding",
+"o:dxp_sendSynchronousRequest:returningResponse:error:",
+"o:errorWithDomain:code:userInfo:",
+"o:host",
+"o:init",
+"o:port",
+"o:rangeOfString:options:",
+"o:scheme",
+"o:stringValue"
+]
+},
+"0x64c64": {
+"c": [
+"0x136c94",
+"0x5cae0",
+"0x53b98"
+],
+"name": "-[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_start]",
+"struct": [
+"-[lR4RIvpUMpy5TaVsbOoglz10xfUpJE dxp_start]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSMutableSet",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"i:time",
+"o:cStringUsingEncoding:",
+"o:cancel",
+"o:defaultCStringEncoding",
+"o:host",
+"o:init",
+"o:originalRequest",
+"o:port",
+"o:rangeOfString:options:",
+"o:scheme",
+"o:start",
+"o:stringValue"
+]
+},
+"0x65954": {
+"c": [
+"0x996e0"
+],
+"name": "+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE load]",
+"struct": [
+"+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE load]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSURLConnection",
+"i:class_getClassMethod",
+"i:class_getInstanceMethod",
+"i:class_getMethodImplementation",
+"i:method_exchangeImplementations",
+"i:objc_msgSend",
+"k:dp_load_runtime_config",
+"o:class",
+"o:dxp_sendAsynchronousRequest:queue:completionHandler:",
+"o:dxp_sendSynchronousRequest:returningResponse:error:",
+"o:dxp_start",
+"o:sendAsynchronousRequest:queue:completionHandler:",
+"o:sendSynchronousRequest:returningResponse:error:",
+"o:start"
+]
+},
+"0x65c2c": {
+"c": [
+"0x65fc0",
+"0x996e0"
+],
+"name": "+[NSUserDefaults(DXPSwizzling) load]",
+"struct": [
+"+[NSUserDefaults(DXPSwizzling) load]"
+],
+"t": [
+"i:_NSConcreteGlobalBlock",
+"i:dispatch_once",
+"k:dp_load_runtime_config"
+]
+},
+"0x65fc0": {
+"c": [],
+"name": "dp_nsuserdefaults_swizzle_once",
+"t": [
+"i:OBJC_CLASS_$_NSNumber",
+"i:OBJC_CLASS_$_NSUserDefaults",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:boolForKey:",
+"o:class",
+"o:numberWithBool:",
+"o:objectForKey:",
+"o:setObject:forKey:",
+"o:standardUserDefaults",
+"o:swizzleMethod:originalSelector:swizzledSelector:",
+"o:swizzled_objectForKey:",
+"o:swizzled_setObject:forKey:"
+]
+},
+"0x662c0": {
+"c": [],
+"name": "+[NSUserDefaults(DXPSwizzling) swizzleMethod:originalSelector:swizzledSelector:]",
+"struct": [
+"+[NSUserDefaults(DXPSwizzling) swizzleMethod:originalSelector:swizzledSelector:]"
+],
+"t": [
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:class_replaceMethod",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:method_getTypeEncoding"
+]
+},
+"0x664a8": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) swizzled_setObject:forKey:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) swizzled_setObject:forKey:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:class",
+"o:deleteFromKeychainWithKey:",
+"o:isKindOfClass:",
+"o:saveToKeychainWithKey:value:",
+"o:swizzled_setObject:forKey:"
+]
+},
+"0x66888": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) swizzled_objectForKey:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) swizzled_objectForKey:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:class",
+"o:deleteFromKeychainWithKey:",
+"o:getFromKeychainWithKey:",
+"o:isKindOfClass:",
+"o:moveToSecureStorageWithKey:value:",
+"o:swizzled_objectForKey:"
+]
+},
+"0x66df0": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) moveToSecureStorageWithKey:value:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) moveToSecureStorageWithKey:value:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:class",
+"o:isKindOfClass:",
+"o:removeObjectForKey:",
+"o:saveToKeychainWithKey:value:",
+"o:synchronize"
+]
+},
+"0x670f0": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) deleteFromKeychainWithKey:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) deleteFromKeychainWithKey:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSDictionary",
+"i:SecItemDelete",
+"i:kSecAttrAccount",
+"i:kSecClass",
+"i:kSecClassGenericPassword",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:dictionaryWithObjects:forKeys:count:"
+]
+},
+"0x67300": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) saveDataToKeychainWithKey:value:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) saveDataToKeychainWithKey:value:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSDictionary",
+"i:OBJC_CLASS_$_NSKeyedArchiver",
+"i:SecItemAdd",
+"i:SecItemDelete",
+"i:kSecAttrAccount",
+"i:kSecClass",
+"i:kSecClassGenericPassword",
+"i:kSecValueData",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:archivedDataWithRootObject:",
+"o:dictionaryWithObjects:forKeys:count:"
+]
+},
+"0x675a0": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) saveToKeychainWithKey:value:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) saveToKeychainWithKey:value:]"
+],
+"t": [
+"o:saveDataToKeychainWithKey:value:"
+]
+},
+"0x6761c": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) getFromKeychainWithKey:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) getFromKeychainWithKey:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSKeyedUnarchiver",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:getDataFromKeychainWithKey:",
+"o:unarchiveObjectWithData:"
+]
+},
+"0x676ec": {
+"c": [],
+"name": "-[NSUserDefaults(DXPSwizzling) getDataFromKeychainWithKey:]",
+"struct": [
+"-[NSUserDefaults(DXPSwizzling) getDataFromKeychainWithKey:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSDictionary",
+"i:OBJC_CLASS_$_NSNumber",
+"i:SecItemCopyMatching",
+"i:kSecAttrAccount",
+"i:kSecClass",
+"i:kSecClassGenericPassword",
+"i:kSecMatchLimit",
+"i:kSecMatchLimitOne",
+"i:kSecReturnData",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:dictionaryWithObjects:forKeys:count:",
+"o:numberWithBool:"
+]
+},
+"0x679ac": {
+"c": [
+"0x72710",
+"0x122dc4",
+"0x13ad30",
+"0x122bdc",
+"0x4b9d8",
+"0x13b5b4",
+"0x13b378",
+"0x6f99c",
+"0x13afdc",
+"0x11ae88",
+"0x6ec60",
+"0x13bd54",
+"0x13bbf8",
+"0x136c74",
+"0x13bb14",
+"0x122aec",
+"0x11ae70",
+"0x122ab8",
+"0x1284ac",
+"0x1247c4",
+"0x13a520",
+"0x70e30",
+"0x714f8",
+"0x4c688",
+"0x13a85c",
+"0x13b7f0",
+"0x6fc9c",
+"0x13c064",
+"0x72168",
+"0x122ba0"
+],
+"name": "rasp_mbedtls_client",
+"t": [
+"i:CFNetworkCopySystemProxySettings",
+"i:OBJC_CLASS_$_NSMutableArray",
+"i:close",
+"i:connect",
+"i:free",
+"i:freeaddrinfo",
+"i:getaddrinfo",
+"i:kCFNetworkProxiesHTTPEnable",
+"i:kCFNetworkProxiesHTTPPort",
+"i:kCFNetworkProxiesHTTPProxy",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"i:open",
+"i:read",
+"i:socket",
+"i:time",
+"o:UTF8String",
+"o:init",
+"o:stringValue",
+"o:valueForKey:",
+"o:valueForKeyPath:"
+]
+},
+"0x6e910": {
+"c": [],
+"name": null,
+"t": [
+"i:free",
+"i:memset"
+]
+},
+"0x6ec60": {
+"c": [
+"0x13bb14"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x6f99c": {
+"c": [
+"0x72710",
+"0x122ab8",
+"0x11b4e0",
+"0x112024",
+"0x11ae70",
+"0x122f3c",
+"0x11ae88",
+"0x122ba0"
+],
+"name": null,
+"t": []
+},
+"0x6fc9c": {
+"c": [
+"0x12d070",
+"0x12cacc",
+"0x12ce9c",
+"0x12cf94",
+"0x727ec",
+"0x12b304",
+"0x12cd04",
+"0x12ca8c",
+"0x12d26c",
+"0x12cab8",
+"0x12d14c"
+],
+"name": null,
+"t": [
+"i:memset"
+]
+},
+"0x70e30": {
+"c": [],
+"name": "rasp_net_collect_cert_pem",
+"t": [
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_NSData",
+"i:malloc",
+"i:memcpy",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:realloc",
+"o:addObject:",
+"o:dataWithBytes:length:",
+"o:performSelector:withObject:",
+"o:stringByAppendingFormat:"
+]
+},
+"0x714f8": {
+"c": [
+"0x119438",
+"0x1279c8",
+"0x127a3c",
+"0x127e58",
+"0x119f3c",
+"0x127a00",
+"0x119424",
+"0x119fc4"
+],
+"name": null,
+"t": [
+"i:memcpy",
+"k:mbedtls_gcm_auth_decrypt"
+]
+},
+"0x72168": {
+"c": [],
+"name": null,
+"t": [
+"i:memcpy",
+"i:realloc"
+]
+},
+"0x72710": {
+"c": [],
+"name": null,
+"t": [
+"i:arc4random_buf"
+]
+},
+"0x727ec": {
+"c": [
+"0x12b384",
+"0x136c74"
+],
+"name": null,
+"t": [
+"i:memcpy"
+]
+},
+"0x72dbc": {
+"c": [],
+"name": null,
+"t": [
+"i:malloc",
+"i:strncpy"
+]
+},
+"0x7384c": {
+"c": [
+"0x4e098",
+"0x7bd74",
+"0x52960",
+"0x1352a4"
+],
+"name": "rasp_net_policyB_probe_and_report",
+"t": [
+"i:OBJC_CLASS_$_NSMutableArray",
+"i:_Unwind_Resume",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"k:dp_string_decrypt",
+"o:init",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2"
+]
+},
+"0x74240": {
+"c": [
+"0x18c9cc"
+],
+"name": null,
+"t": []
+},
+"0x743e0": {
+"c": [
+"0x916f4",
+"0xa6da4"
+],
+"name": "-[XniFQNY3RsQmpLYA8Xvc9mZ BaseDir]",
+"struct": [
+"-[XniFQNY3RsQmpLYA8Xvc9mZ BaseDir]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSFileManager",
+"i:OBJC_CLASS_$_NSJSONSerialization",
+"i:OBJC_CLASS_$_NSMutableData",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:wb_aes_cbc_decrypt",
+"o:JSONObjectWithData:options:error:",
+"o:URLByResolvingSymlinksInPath",
+"o:URLByStandardizingPath",
+"o:bytes",
+"o:copyItemAtPath:toPath:error:",
+"o:createDirectoryAtPath:withIntermediateDirectories:attributes:error:",
+"o:dataWithBytes:length:",
+"o:dataWithContentsOfFile:",
+"o:dataWithLength:",
+"o:defaultManager",
+"o:fileExistsAtPath:",
+"o:length",
+"o:mutableCopy",
+"o:path",
+"o:pathForResource:ofType:",
+"o:resourcePath",
+"o:stringByAppendingPathComponent:",
+"o:stringByAppendingPathExtension:",
+"o:stringByDeletingLastPathComponent",
+"o:temporaryDirectory",
+"o:valueForKey:",
+"o:writeToFile:atomically:"
+]
+},
+"0x74ba8": {
+"c": [],
+"name": "-[XniFQNY3RsQmpLYA8Xvc9mZ setBaseDir:]",
+"struct": [
+"-[XniFQNY3RsQmpLYA8Xvc9mZ setBaseDir:]"
+],
+"t": [
+"i:objc_retain"
+]
+},
+"0x74c50": {
+"c": [],
+"name": "-[XniFQNY3RsQmpLYA8Xvc9mZ .cxx_destruct]",
+"struct": [
+"-[XniFQNY3RsQmpLYA8Xvc9mZ .cxx_destruct]"
+],
+"t": []
+},
+"0x74ccc": {
+"c": [
+"0xa6da4",
+"0x916f4"
+],
+"name": "-[QxpcBhXfPpzYMC4Wz_R1a43 DXP_sourceURLForBridgeForReplace:]",
+"struct": [
+"-[QxpcBhXfPpzYMC4Wz_R1a43 DXP_sourceURLForBridgeForReplace:]"
+],
+"t": [
+"i:OBJC_CLASS_$_NSCharacterSet",
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSFileManager",
+"i:OBJC_CLASS_$_NSMutableData",
+"i:OBJC_CLASS_$_NSURL",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:wb_aes_cbc_decrypt",
+"o:URLByResolvingSymlinksInPath",
+"o:URLByStandardizingPath",
+"o:URLFragmentAllowedCharacterSet",
+"o:URLWithString:",
+"o:absoluteString",
+"o:bytes",
+"o:class",
+"o:copyItemAtPath:toPath:error:",
+"o:createDirectoryAtPath:withIntermediateDirectories:attributes:error:",
+"o:dataWithBytes:length:",
+"o:dataWithContentsOfFile:",
+"o:dataWithLength:",
+"o:defaultManager",
+"o:dxpSourceURLForBridge:",
+"o:fileExistsAtPath:",
+"o:isKindOfClass:",
+"o:length",
+"o:path",
+"o:pathForResource:ofType:",
+"o:performSelector:withObject:",
+"o:stringByAddingPercentEncodingWithAllowedCharacters:",
+"o:stringByAppendingPathComponent:",
+"o:stringByDeletingLastPathComponent",
+"o:stringByRemovingPercentEncoding",
+"o:temporaryDirectory",
+"o:writeToFile:atomically:"
+]
+},
+"0x754ac": {
+"c": [],
+"name": "InitFunc_5",
+"struct": [
+"InitFunc_5"
+],
+"t": [
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:free",
+"i:malloc",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:objc_getClassList",
+"i:objc_msgSend",
+"o:DXP_sourceURLForBridgeForReplace:",
+"o:class",
+"o:dxpSourceURLForBridge:",
+"o:sourceURLForBridge:"
+]
+},
+"0x75a74": {
+"c": [
+"0x75d70"
+],
+"name": "InitFunc_6",
+"struct": [
+"InitFunc_6"
+],
+"t": [
+"i:class_getMethodImplementation",
+"i:class_replaceMethod",
+"i:objc_getClass",
+"o:webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:"
+]
+},
+"0x75d70": {
+"c": [
+"0xa6da4"
+],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_NSData",
+"i:OBJC_CLASS_$_NSMutableData",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_alloc",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:wb_aes_cbc_decrypt",
+"o:bytes",
+"o:hasPrefix:",
+"o:initWithBase64EncodedString:options:",
+"o:initWithCString:encoding:",
+"o:initWithLength:",
+"o:length",
+"o:stringWithCString:encoding:",
+"o:substringFromIndex:"
+]
+},
+"0x762a8": {
+"c": [
+"0x1352a4",
+"0x136750",
+"0x91ec0",
+"0x91c10",
+"0x1380a0",
+"0x10f1e0",
+"0xa6da4",
+"0x10f5a8",
+"0x10f1f4",
+"0x10f210"
+],
+"name": "dp_hook_rebound_symbol",
+"t": [
+"i:dladdr",
+"i:memset",
+"i:mmap",
+"k:dp_string_decrypt",
+"k:wb_aes_cbc_decrypt",
+"s:__const",
+"s:kDartIsolateSnapshotData",
+"s:kDartVmSnapshotData"
+]
+},
+"0x76cac": {
+"c": [
+"0x762a8",
+"0x1352a4",
+"0x7aaa0"
+],
+"name": "InitFunc_7",
+"struct": [
+"InitFunc_7"
+],
+"t": [
+"k:dp_string_decrypt",
+"s:dlsym"
+]
+},
+"0x76f08": {
+"c": [],
+"name": "-[ex1BXKx4sBWr1BDGCis2fjwJI5 removeAllGestureRecognizers]",
+"struct": [
+"-[ex1BXKx4sBWr1BDGCis2fjwJI5 removeAllGestureRecognizers]"
+],
+"t": []
+},
+"0x76f14": {
+"c": [],
+"name": "+[_WlZCbYlEJmu_UUwXH5AOCTHbY2h0 load]",
+"struct": [
+"+[_WlZCbYlEJmu_UUwXH5AOCTHbY2h0 load]"
+],
+"t": [
+"i:_dispatch_main_q",
+"i:dispatch_after",
+"i:dispatch_time"
+]
+},
+"0x771b8": {
+"c": [],
+"name": "-[_WlZCbYlEJmu_UUwXH5AOCTHbY2h0 dxp_swizzled_application:dxpRestrictKeyboards_shouldAllowExtensionPointIdentifier:]",
+"struct": [
+"-[_WlZCbYlEJmu_UUwXH5AOCTHbY2h0 dxp_swizzled_application:dxpRestrictKeyboards_shouldAllowExtensionPointIdentifier:]"
+],
+"t": [
+"i:UIApplicationKeyboardExtensionPointIdentifier",
+"i:objc_msgSend",
+"o:isEqualToString:"
+]
+},
+"0x7725c": {
+"c": [],
+"name": "rasp_install_keyboard_block_and_capture_mask",
+"t": [
+"i:OBJC_CLASS_$_NSNotificationCenter",
+"i:OBJC_CLASS_$_NSOperationQueue",
+"i:OBJC_CLASS_$_UIApplication",
+"i:UIApplicationUserDidTakeScreenshotNotification",
+"i:UIScreenCapturedDidChangeNotification",
+"i:UIWindowDidBecomeKeyNotification",
+"i:UIWindowDidBecomeVisibleNotification",
+"i:_dispatch_main_q",
+"i:class_addMethod",
+"i:class_getInstanceMethod",
+"i:dispatch_after",
+"i:dispatch_time",
+"i:method_exchangeImplementations",
+"i:method_getImplementation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:objc_unsafeClaimAutoreleasedReturnValue",
+"o:addObserverForName:object:queue:usingBlock:",
+"o:application:shouldAllowExtensionPointIdentifier:",
+"o:class",
+"o:defaultCenter",
+"o:delegate",
+"o:dxp_swizzled_application:dxpRestrictKeyboards_shouldAllowExtensionPointIdentifier:",
+"o:mainQueue",
+"o:sharedApplication"
+]
+},
+"0x77928": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x77934": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x77940": {
+"c": [
+"0x77ea8",
+"0x779d4"
+],
+"name": null,
+"t": [
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x779d4": {
+"c": [
+"0x1352a4"
+],
+"name": "rasp_window_set_disableUpdateMask",
+"t": [
+"i:NSSelectorFromString",
+"i:OBJC_CLASS_$_NSNumber",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_getClass",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:isKindOfClass:",
+"o:layer",
+"o:numberWithInt:",
+"o:respondsToSelector:",
+"o:setValue:forKey:",
+"o:stringWithUTF8String:",
+"s:UITextEffectsWindow",
+"s:disableUpdateMask",
+"s:setDisableUpdateMask:"
+]
+},
+"0x77e14": {
+"c": [
+"0x77ea8",
+"0x779d4"
+],
+"name": null,
+"t": [
+"i:objc_retainAutoreleasedReturnValue"
+]
+},
+"0x77ea8": {
+"c": [
+"0x78790"
+],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_UIApplication",
+"i:_NSConcreteGlobalBlock",
+"i:memset",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutoreleasedReturnValue",
+"o:connectedScenes",
+"o:countByEnumeratingWithState:objects:count:",
+"o:delegate",
+"o:enumerateObjectsUsingBlock:",
+"o:keyWindow",
+"o:sharedApplication",
+"o:window",
+"o:windows"
+]
+},
+"0x78790": {
+"c": [],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_UIWindow",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:class",
+"o:isKindOfClass:"
+]
+},
+"0x78934": {
+"c": [
+"0x7962c",
+"0x779d4"
+],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_UIApplication",
+"i:_NSConcreteGlobalBlock",
+"i:_dispatch_main_q",
+"i:dispatch_after",
+"i:dispatch_time",
+"i:memset",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:connectedScenes",
+"o:countByEnumeratingWithState:objects:count:",
+"o:delegate",
+"o:enumerateObjectsUsingBlock:",
+"o:keyWindow",
+"o:sharedApplication",
+"o:window",
+"o:windows"
+]
+},
+"0x7962c": {
+"c": [
+"0x779d4"
+],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_UIWindow",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:class",
+"o:isKindOfClass:"
+]
+},
+"0x797e8": {
+"c": [],
+"name": "dp_rebind_add_entry",
+"t": [
+"i:free",
+"i:malloc",
+"i:memcpy"
+]
+},
+"0x79aac": {
+"c": [
+"0x136d3c",
+"0x7ae9c"
+],
+"name": "dp_rebind_image",
+"t": [
+"i:dladdr"
+]
+},
+"0x7aaa0": {
+"c": [
+"0x7ae18",
+"0x797e8",
+"0x79aac"
+],
+"name": "dp_rebind_symbols_all_images",
+"t": [
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count",
+"i:_dyld_register_func_for_add_image"
+]
+},
+"0x7ae18": {
+"c": [],
+"name": "dp_rebind_addimage_cb",
+"t": []
+},
+"0x7ae9c": {
+"c": [
+"0x136d3c"
+],
+"name": "dp_rebind_patch_pointers",
+"t": [
+"i:mach_task_self_",
+"i:vm_protect"
+]
+},
+"0x7ba98": {
+"c": [],
+"name": "dp_get_bundle_identifier",
+"t": [
+"i:CFBundleGetIdentifier",
+"i:CFBundleGetMainBundle",
+"i:CFStringGetCString"
+]
+},
+"0x7bd74": {
+"c": [
+"0x7ccb0",
+"0x7c050",
+"0x197814",
+"0x7ca64"
+],
+"name": "rasp_net_pin_report",
+"t": [
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:count"
+]
+},
+"0x7c050": {
+"c": [
+"0x136ce4"
+],
+"name": null,
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:malloc",
+"i:memset",
+"i:objc_enumerationMutation",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"i:objc_retainAutorelease",
+"o:cStringUsingEncoding:",
+"o:countByEnumeratingWithState:objects:count:",
+"o:defaultCStringEncoding"
+]
+},
+"0x7ca64": {
+"c": [],
+"name": null,
+"t": [
+"i:free"
+]
+},
+"0x7ccb0": {
+"c": [
+"0x193b90"
+],
+"name": "rasp_report_post_send_update",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:stringWithUTF8String:"
+]
+},
+"0x7cf6c": {
+"c": [
+"0x7c050",
+"0x196008",
+"0x7ca64",
+"0x7ccb0"
+],
+"name": "rasp_net_report_event",
+"t": [
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retain",
+"o:count"
+]
+},
+"0x7d184": {
+"c": [
+"0x7ccb0",
+"0x1959c0"
+],
+"name": null,
+"t": []
+},
+"0x7d2b4": {
+"c": [
+"0x1352a4",
+"0x195200",
+"0x193e90",
+"0x7ccb0"
+],
+"name": "rasp_report_threat_code",
+"t": [
+"k:dp_string_decrypt",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2"
+]
+},
+"0x7d5a0": {
+"c": [
+"0x193e90",
+"0x1352a4",
+"0x195200",
+"0x7ccb0"
+],
+"name": "rasp_report_threat",
+"t": [
+"i:OBJC_CLASS_$_NSMutableSet",
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:addObject:",
+"o:containsObject:",
+"o:stringWithFormat:",
+"s:c885ca7b-73f6-43eb-9710-62ca89d38cb2"
+]
+},
+"0x7e724": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_objc_reregister_unique_selectors",
+"t": [
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_name",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count",
+"i:class_addMethod",
+"i:class_copyMethodList",
+"i:free",
+"i:memset",
+"i:method_getImplementation",
+"i:method_getName",
+"i:method_getTypeEncoding",
+"i:objc_copyClassNamesForImage",
+"i:objc_getClass",
+"i:object_getClass",
+"i:sel_getName",
+"i:sel_registerName",
+"i:sysctlbyname",
+"k:dp_string_decrypt",
+"s:__DATA7",
+"s:kern.osversion"
+]
+},
+"0x7f8a4": {
+"c": [
+"0x13670c",
+"0x136c74",
+"0x138e68",
+"0x136750",
+"0x13db18",
+"0x1384e4",
+"0x12b274",
+"0x1352a4",
+"0x13d688",
+"0x122678",
+"0x13cfcc",
+"0x81eb8",
+"0x12ca8c",
+"0x13d1f8"
+],
+"name": "rasp_first_run_image_section_check",
+"t": [
+"i:free",
+"i:mach_task_self_",
+"i:malloc",
+"i:memset",
+"i:task_info",
+"k:dp_decrypt_section",
+"k:dp_string_decrypt",
+"k:mbedtls_hkdf",
+"s:VTee.framework",
+"s:ios_runtime"
+]
+},
+"0x8000": {
+"c": [],
+"name": "lib_compilerrt_os_version_init_thunk",
+"t": []
+},
+"0x8008": {
+"c": [
+"0x19ad74",
+"0x19ad88"
+],
+"name": "dp_isPlatformVersionAtLeast",
+"t": [
+"i:__stack_chk_fail",
+"i:__stack_chk_guard",
+"i:_availability_version_check"
+]
+},
+"0x8190": {
+"c": [],
+"name": "lib_compilerrt_parse_SystemVersion_plist",
+"t": [
+"i:__stack_chk_fail",
+"i:__stack_chk_guard",
+"i:_availability_version_check",
+"i:dlsym",
+"i:fclose",
+"i:fopen",
+"i:fread",
+"i:free",
+"i:fseek",
+"i:ftell",
+"i:malloc",
+"i:rewind",
+"i:sscanf"
+]
+},
+"0x81eb8": {
+"c": [
+"0x119424",
+"0x119438",
+"0x119f3c",
+"0x122678",
+"0x119fc4"
+],
+"name": "dp_decrypt_section",
+"struct": [
+"dp_decrypt_section"
+],
+"t": [
+"k:mbedtls_gcm_auth_decrypt"
+]
+},
+"0x823dc": {
+"c": [
+"0x13670c",
+"0x13cfcc",
+"0x13d688",
+"0x13db18",
+"0x122678",
+"0x136750",
+"0x1384e4",
+"0x12ca8c",
+"0x136c74",
+"0x81eb8",
+"0x12b274",
+"0x138e68",
+"0x13d1f8"
+],
+"name": "dp_bind_encrypted_imports",
+"t": [
+"i:free",
+"i:mach_task_self_",
+"i:malloc",
+"i:memset",
+"i:task_info",
+"k:dp_decrypt_section",
+"k:mbedtls_hkdf"
+]
+},
+"0x84170": {
+"c": [],
+"name": "rasp_check_debugger_dyld_notifier_brk",
+"t": [
+"i:mach_task_self_",
+"i:task_info"
+]
+},
+"0x84638": {
+"c": [
+"0x848c4"
+],
+"name": "rasp_bootstrap_if_needed",
+"t": [
+"k:dp_bootstrap_lazy_init"
+]
+},
+"0x84764": {
+"c": [
+"0x848c4"
+],
+"name": "hook_malloc",
+"struct": [
+"hook_malloc"
+],
+"t": [
+"i:malloc",
+"k:dp_bootstrap_lazy_init"
+]
+},
+"0x848c4": {
+"c": [
+"0x8ec30",
+"0x8ee18",
+"0x1432b8",
+"0x13670c",
+"0x1380a0",
+"0xa6da4",
+"0x10f210",
+"0x10f5a8",
+"0x10f1f4",
+"0x138e68",
+"0x10f1e0",
+"0x12b274",
+"0x13db18",
+"0x139d2c",
+"0x1352a4",
+"0x823dc",
+"0x136c94",
+"0x136d3c",
+"0x13cfcc",
+"0x122678",
+"0x136c74",
+"0x13d688",
+"0x81eb8",
+"0x13d1f8",
+"0x1384e4",
+"0x137e5c",
+"0x11ac14",
+"0xa6d90",
+"0x12eea4",
+"0x12ca8c"
+],
+"name": "dp_bootstrap_lazy_init",
+"struct": [
+"dp_bootstrap_lazy_init"
+],
+"t": [
+"i:__error",
+"i:free",
+"i:mach_task_self_",
+"i:malloc",
+"i:memset",
+"i:sel_registerName",
+"i:setenv",
+"i:sysctlbyname",
+"i:task_info",
+"k:dp_decrypt_section",
+"k:dp_string_decrypt",
+"k:mbedtls_hkdf",
+"k:wb_aes_cbc_decrypt",
+"k:wb_set_tables",
+"n:svc3",
+"s:MPTAImplementation.framework",
+"s:MPTAInterface.framework",
+"s:OBJC_DISABLE_PREOPTIMIZATION",
+"s:YES",
+"s:__DATA",
+"s:__objc_selrefs",
+"s:kern.osversion"
+]
+},
+"0x84c0": {
+"c": [
+"0x1352a4",
+"0x141870",
+"0x136c74",
+"0x122678",
+"0x8a94"
+],
+"name": "rasp_api_getJWT",
+"t": [
+"i:free",
+"i:objc_getClass",
+"i:objc_msgSend",
+"i:sel_registerName",
+"k:dp_string_decrypt",
+"k:rasp_jwe_build",
+"s:\"iss\":\"com.licel.dexprotector:20261106-202612031342\"",
+"s:NSString",
+"s:UTF8String",
+"s:stringWithUTF8String:"
+]
+},
+"0x8a94": {
+"c": [
+"0x108d4",
+"0x119424",
+"0xa6d7c",
+"0xc4848",
+"0x136c74",
+"0x1352a4",
+"0x10370",
+"0xcfe4",
+"0xda74",
+"0x119ea4",
+"0x119438",
+"0x122678",
+"0xc474",
+"0x119fc4"
+],
+"name": "rasp_jwe_build",
+"struct": [
+"rasp_jwe_build"
+],
+"t": [
+"i:SecRandomCopyBytes",
+"i:free",
+"i:kSecRandomDefault",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"i:pthread_once",
+"k:dp_string_decrypt",
+"k:mbedtls_gcm_auth_decrypt",
+"k:wb_aes_kwp_unwrap",
+"k:wb_get_tables",
+"s:,",
+"s:,\"iid\":",
+"s:,\"nonce\":",
+"s:.",
+"s:{\"sid\":",
+"s:}"
+]
+},
+"0x8ec30": {
+"c": [],
+"name": "dp_bootstrap_bump_alloc",
+"t": []
+},
+"0x8ee18": {
+"c": [],
+"name": null,
+"t": []
+},
+"0x8ee24": {
+"c": [
+"0x1352a4",
+"0x136750",
+"0x8f280"
+],
+"name": "dp_patch_target_image",
+"t": [
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_name",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count",
+"k:dp_string_decrypt",
+"s:FaceTecSDK.framework"
+]
+},
+"0x8f280": {
+"c": [
+"0x136c74",
+"0x136d3c",
+"0x1352a4",
+"0x136be8"
+],
+"name": "dp_patch_image_code",
+"t": [
+"i:getpagesize",
+"i:mprotect",
+"k:dp_string_decrypt",
+"s:_malloc"
+]
+},
+"0x914e8": {
+"c": [
+"0x141870"
+],
+"name": "rasp_api_sessionId",
+"t": [
+"i:CFStringCreateWithCString",
+"i:kCFAllocatorDefault"
+]
+},
+"0x916f4": {
+"c": [],
+"name": "dp_bundle_of_argv0",
+"t": [
+"i:OBJC_CLASS_$_NSBundle",
+"i:OBJC_CLASS_$_NSProcessInfo",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"o:arguments",
+"o:bundleWithPath:",
+"o:objectAtIndexedSubscript:",
+"o:processInfo",
+"o:stringByDeletingLastPathComponent"
+]
+},
+"0x918a8": {
+"c": [],
+"name": "rasp_bundle_file_checksum32",
+"t": []
+},
+"0x91c10": {
+"c": [
+"0x136750"
+],
+"name": "dp_find_image_index_by_name",
+"t": [
+"i:_dyld_get_image_name",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count"
+]
+},
+"0x91ec0": {
+"c": [
+"0x136c94",
+"0x91c10",
+"0x1352a4",
+"0x136750"
+],
+"name": "dp_find_image_text_by_name",
+"t": [
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_name",
+"i:_dyld_image_count",
+"k:dp_string_decrypt",
+"s:__TEXT"
+]
+},
+"0x92ac4": {
+"c": [
+"0x916f4",
+"0x1352a4"
+],
+"name": "rasp_get_main_exe_header",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:_dyld_get_image_header",
+"i:_dyld_get_image_vmaddr_slide",
+"i:_dyld_image_count",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutorelease",
+"i:objc_retainAutoreleasedReturnValue",
+"k:dp_string_decrypt",
+"o:cStringUsingEncoding:",
+"o:stringWithUTF8String:",
+"o:valueForKey:",
+"s:executablePath"
+]
+},
+"0x92f5c": {
+"c": [],
+"name": "rasp_device_info_string",
+"t": [
+"i:OBJC_CLASS_$_NSString",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:uname",
+"o:stringByAppendingFormat:",
+"o:stringWithCString:encoding:"
+]
+},
+"0x93230": {
+"c": [],
+"name": "dp_parse_config_tlv",
+"struct": [
+"dp_parse_config_tlv"
+],
+"t": [
+"i:_os_log_default",
+"i:_os_log_error_impl",
+"i:malloc",
+"i:memcpy",
+"i:os_log_type_enabled",
+"i:strncpy"
+]
+},
+"0x996e0": {
+"c": [
+"0x10f1e0",
+"0x10f210",
+"0x10f5a8",
+"0x10f1f4",
+"0x122678",
+"0x93230",
+"0xa6da4",
+"0x138e68"
+],
+"name": "dp_load_runtime_config",
+"struct": [
+"dp_load_runtime_config"
+],
+"t": [
+"i:free",
+"i:malloc",
+"i:memcpy",
+"i:memset",
+"k:dp_parse_config_tlv",
+"k:wb_aes_cbc_decrypt"
+]
+},
+"0x9a384": {
+"c": [
+"0x92ac4"
+],
+"name": "rasp_check_main_exe_cryptid",
+"t": []
+},
+"0x9a788": {
+"c": [
+"0x92ac4",
+"0x1352a4",
+"0x136c94",
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x1432b8",
+"0x1475b0",
+"0x140640"
+],
+"name": "rasp_check_debugger_get_task_allow",
+"t": [
+"i:free",
+"i:memset",
+"k:dp_string_decrypt",
+"s:__LINKEDIT"
+]
+},
+"0x9c4f8": {
+"c": [],
+"name": "rasp_svc_osversion_is_pre_ios14",
+"t": [
+"i:__error",
+"i:memset",
+"n:svc1"
+]
+},
+"0x9cb50": {
+"c": [
+"0x1352a4",
+"0x8008"
+],
+"name": "rasp_check_devmode_sysctl",
+"t": [
+"i:__error",
+"i:sysctlbyname",
+"k:dp_string_decrypt",
+"s:security.mac.amfi.developer_mode_status"
+]
+},
+"0x9d46c": {
+"c": [
+"0x1352a4",
+"0x136c74",
+"0x8008"
+],
+"name": "rasp_check_devmode_raw_syscall",
+"t": [
+"i:__error",
+"k:dp_string_decrypt",
+"s:security.mac.amfi.developer_mode_status"
+]
+},
+"0x9e200": {
+"c": [
+"0x143534",
+"0x1352a4",
+"0x1463a0",
+"0x7d5a0"
+],
+"name": "rasp_check_jb_paths_svc_access_a",
+"t": [
+"i:__error",
+"i:free",
+"k:dp_string_decrypt",
+"n:svc14",
+"s:/Applications/Cydia.app",
+"s:/Applications/FakeCarrier.app",
+"s:/Applications/Icy.app",
+"s:/Applications/IntelliScreen.app",
+"s:/Applications/MxTube.app",
+"s:/Applications/RockApp.app",
+"s:/Applications/SBSetttings.app",
+"s:/Applications/WinterBoard.app",
+"s:/Applications/blackra1n.app",
+"s:/Library/MobileSubstrate/MobileSubstrate.dylib",
+"s:/System/Library/LaunchDaemons/com.ikey.bbot.plist",
+"s:/System/Library/LaunchDaemons/com.saurik.Cydia.Startup.plist",
+"s:/private/var/tmp/cydia.log",
+"s:/var/log/syslog"
+]
+},
+"0xa17d4": {
+"c": [
+"0x143534",
+"0x1463a0",
+"0x7d5a0",
+"0x1352a4"
+],
+"name": "rasp_check_jb_paths_svc_access_b",
+"t": [
+"i:__error",
+"i:free",
+"k:dp_string_decrypt",
+"n:svc8",
+"s:/private/var/lib/apt/",
+"s:/private/var/lib/cydia/",
+"s:/private/var/mobileLibrary/SBSettingsThemes/",
+"s:/private/var/stash/",
+"s:/usr/libexec/cydia/",
+"s:/var/cache/apt/",
+"s:/var/lib/apt/",
+"s:/var/lib/cydia/"
+]
+},
+"0xa368c": {
+"c": [
+"0x143534",
+"0x1352a4",
+"0x1463a0",
+"0x7d5a0"
+],
+"name": "rasp_check_jb_symlinks_lstat",
+"t": [
+"i:free",
+"i:lstat",
+"i:memset",
+"k:dp_string_decrypt",
+"s:/Applications",
+"s:/var/stash/Library/Ringtones",
+"s:/var/stash/Library/Wallpaper",
+"s:/var/stash/usr/arm-apple-darwin9",
+"s:/var/stash/usr/include",
+"s:/var/stash/usr/libexec",
+"s:/var/stash/usr/share"
+]
+},
+"0xa5354": {
+"c": [
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x1432b8",
+"0x1475b0",
+"0x140640"
+],
+"name": "rasp_check_debugger_p_traced",
+"t": [
+"i:free",
+"i:getpid",
+"i:memset",
+"i:sysctl"
+]
+},
+"0xa5c00": {
+"c": [
+"0x146a58",
+"0x7d5a0",
+"0x1432b8",
+"0x1475b0",
+"0x140640",
+"0x146680"
+],
+"name": "rasp_check_debugger_hw_breakpoints",
+"t": [
+"i:free",
+"i:mach_port_deallocate",
+"i:mach_task_self_",
+"i:memset",
+"i:task_threads",
+"i:thread_get_state",
+"i:vm_deallocate"
+]
+},
+"0xa6d7c": {
+"c": [],
+"name": null,
+"struct": [
+"wb_get_tables"
+],
+"t": []
+},
+"0xa6d90": {
+"c": [],
+"name": null,
+"struct": [
+"wb_set_tables"
+],
+"t": []
+},
+"0xa6da4": {
+"c": [],
+"name": "lib_wb_aes128_decrypt_ecb",
+"struct": [
+"wb_aes_cbc_decrypt"
+],
+"t": []
+},
+"0xc474": {
+"c": [
+"0xda74",
+"0x1352a4",
+"0x136c74"
+],
+"name": "rasp_jwe_header",
+"t": [
+"i:memcpy",
+"k:dp_string_decrypt",
+"s:,\"kid\":",
+"s:{\"alg\":\"A256KW\",\"enc\":\"A256GCM\",\"typ\":\"JWT\"",
+"s:}"
+]
+},
+"0xc4848": {
+"c": [
+"0x122678"
+],
+"name": "lib_wb_aes_key_unwrap",
+"struct": [
+"wb_aes_kwp_unwrap"
+],
+"t": [
+"i:free",
+"i:malloc",
+"i:memcpy"
+]
+},
+"0xcfe4": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_base64url_encode",
+"t": [
+"k:dp_string_decrypt",
+"s:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+]
+},
+"0xda74": {
+"c": [
+"0x1352a4"
+],
+"name": "dp_json_escape",
+"t": [
+"k:dp_string_decrypt",
+"s:\"",
+"s:0123456789abcdef"
+]
+},
+"0xfc4b0": {
+"c": [
+"0x1352a4",
+"0x146680",
+"0x146a58",
+"0x7d5a0",
+"0x143390",
+"0x1475b0",
+"0x140640",
+"0x11418",
+"0x100e00",
+"0x101714",
+"0xff168",
+"0x8008",
+"0x2e0f0"
+],
+"name": "rasp_check_emulator",
+"t": [
+"i:MTLCreateSystemDefaultDevice",
+"i:NSSearchPathForDirectoriesInDomains",
+"i:OBJC_CLASS_$_NSProcessInfo",
+"i:OBJC_CLASS_$_NSString",
+"i:free",
+"i:memset",
+"i:objc_msgSend",
+"i:objc_release",
+"i:objc_retainAutoreleasedReturnValue",
+"i:sysctlbyname",
+"k:dp_string_decrypt",
+"o:boolValue",
+"o:hasPrefix:",
+"o:objectAtIndex:",
+"o:processInfo",
+"o:stringWithUTF8String:",
+"o:valueForKey:",
+"s:/Users/",
+"s:hw.l1icachesize",
+"s:hw.l2cachesize",
+"s:isiOSAppOnMac"
+]
+},
+"0xff168": {
+"c": [
+"0x136c74",
+"0x1352a4",
+"0x136d70",
+"0x136c94",
+"0x1366a0"
+],
+"name": "rasp_check_vm_preboot_layout_raw",
+"t": [
+"i:__error",
+"i:strncpy",
+"k:dp_string_decrypt",
+"n:svc4",
+"s:/private/preboot/",
+"s:AppleInternal",
+"s:System",
+"s:private",
+"s:usr"
+]
+}
+},
+"globals": {
+"g_bootstrap_done": {
+"addr": "0x1bcef8",
+"rank": {
+"0x84638": [
+0,
+1
+],
+"0x84764": [
+0,
+1
+],
+"0x848c4": [
+0,
+2
+]
+},
+"users": [
+"0x84638",
+"0x84764",
+"0x848c4"
+]
+},
+"g_cfg_block_screen": {
+"addr": "0xbbf935",
+"rank": {
+"0x2e0f0": [
+3,
+4
+],
+"0x33b80": [
+1,
+2
+],
+"0x3ff20": [
+22,
+25
+],
+"0xfc4b0": [
+4,
+6
+]
+},
+"users": [
+"0x2e0f0",
+"0x33b80",
+"0x3ff20",
+"0xfc4b0"
+]
+},
+"g_cfg_cryptid_enforce": {
+"addr": "0xbbf932",
+"rank": {
+"0x3ff20": [
+19,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_cfg_devmode_enforce": {
+"addr": "0xbbf931",
+"rank": {
+"0x3ff20": [
+18,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_cfg_emulator_enforce": {
+"addr": "0xbbf930",
+"rank": {
+"0x3ff20": [
+17,
+25
+],
+"0xfc4b0": [
+3,
+6
+]
+},
+"users": [
+"0x3ff20",
+"0xfc4b0"
+]
+},
+"g_cfg_first_run_check": {
+"addr": "0xbbf9d0",
+"rank": {
+"0x3ff20": [
+24,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_cfg_ios14_devmode_enforce": {
+"addr": "0xbbf934",
+"rank": {
+"0x3ff20": [
+21,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_cfg_jailbreak_checks": {
+"addr": "0xbbf933",
+"rank": {
+"0x3ff20": [
+20,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_cfg_observe_only": {
+"addr": "0xbbf94d",
+"rank": {
+"0x39b70": [
+3,
+4
+],
+"0x3a8ec": [
+3,
+4
+],
+"0x3d04c": [
+2,
+3
+],
+"0x3ff20": [
+23,
+25
+],
+"0x4a424": [
+2,
+3
+],
+"0xfc4b0": [
+5,
+6
+]
+},
+"users": [
+"0x39b70",
+"0x3a8ec",
+"0x3d04c",
+"0x3ff20",
+"0x4a424",
+"0xfc4b0"
+]
+},
+"g_ct_log_list": {
+"addr": "0x1bce98",
+"rank": {
+"0x51a1c": [
+0,
+1
+],
+"0x5e9b0": [
+2,
+3
+]
+},
+"users": [
+"0x51a1c",
+"0x5e9b0"
+]
+},
+"g_orig_nw_endpoint_create_host": {
+"addr": "0x1bf8d0",
+"rank": {
+"0x5e594": [
+0,
+4
+],
+"0x60ffc": [
+2,
+8
+]
+},
+"users": [
+"0x5e594",
+"0x60ffc"
+]
+},
+"g_orig_send": {
+"addr": "0x1bf8c8",
+"rank": {
+"0x5db9c": [
+0,
+4
+],
+"0x60ffc": [
+1,
+8
+]
+},
+"users": [
+"0x5db9c",
+"0x60ffc"
+]
+},
+"g_orig_write": {
+"addr": "0x1bf8c0",
+"rank": {
+"0x5a718": [
+0,
+6
+],
+"0x60ffc": [
+0,
+8
+]
+},
+"users": [
+"0x5a718",
+"0x60ffc"
+]
+},
+"g_protected_file_table": {
+"addr": "0x1bce58",
+"rank": {
+"0x23fc0": [
+0,
+1
+],
+"0x26aac": [
+0,
+1
+],
+"0x28aa0": [
+0,
+1
+],
+"0x29d7c": [
+0,
+1
+],
+"0x2a554": [
+0,
+1
+],
+"0x2ab80": [
+0,
+1
+]
+},
+"users": [
+"0x23fc0",
+"0x26aac",
+"0x28aa0",
+"0x29d7c",
+"0x2a554",
+"0x2ab80"
+]
+},
+"g_rasp_api_state_bits": {
+"addr": "0x1bf1e0",
+"rank": {
+"0x1432b8": [
+0,
+1
+],
+"0x143390": [
+0,
+1
+],
+"0x143460": [
+0,
+1
+],
+"0x143534": [
+0,
+1
+],
+"0x143608": [
+0,
+1
+],
+"0x1436dc": [
+0,
+1
+],
+"0x1437b0": [
+0,
+1
+],
+"0x143880": [
+0,
+1
+],
+"0x144a64": [
+0,
+1
+],
+"0x144b98": [
+0,
+1
+],
+"0x144ccc": [
+0,
+1
+],
+"0x144df8": [
+0,
+1
+],
+"0x144f24": [
+0,
+1
+],
+"0x145050": [
+0,
+1
+],
+"0x145184": [
+0,
+1
+],
+"0x1452b8": [
+0,
+1
+],
+"0x1453ec": [
+0,
+1
+]
+},
+"users": [
+"0x1432b8",
+"0x143390",
+"0x143460",
+"0x143534",
+"0x143608",
+"0x1436dc",
+"0x1437b0",
+"0x143880",
+"0x144a64",
+"0x144b98",
+"0x144ccc",
+"0x144df8",
+"0x144f24",
+"0x145050",
+"0x145184",
+"0x1452b8",
+"0x1453ec"
+]
+},
+"g_rasp_bundle_hashes": {
+"addr": "0x1bf8a8",
+"rank": {
+"0x3ff20": [
+1,
+25
+]
+},
+"users": [
+"0x3ff20"
+]
+},
+"g_rasp_cfi_fnptr": {
+"addr": "0x1bf8b0",
+"rank": {
+"0x3f43c": [
+1,
+3
+],
+"0x3ff20": [
+2,
+25
+],
+"0x4a424": [
+0,
+3
+]
+},
+"users": [
+"0x3f43c",
+"0x3ff20",
+"0x4a424"
+]
+},
+"g_rasp_fast_monitor_started": {
+"addr": "0x1bf8a4",
+"rank": {
+"0x3f43c": [
+0,
+3
+],
+"0x48758": [
+0,
+1
+],
+"0x48c24": [
+0,
+1
+]
+},
+"users": [
+"0x3f43c",
+"0x48758",
+"0x48c24"
+]
+},
+"g_rasp_last_error_code": {
+"addr": "0x1bf8dc",
+"rank": {
+"0x3199c": [
+2,
+3
+],
+"0x3ff20": [
+11,
+25
+],
+"0x7d5a0": [
+1,
+2
+],
+"0xfc4b0": [
+1,
+6
+]
+},
+"users": [
+"0x3199c",
+"0x3ff20",
+"0x7d5a0",
+"0xfc4b0"
+]
+},
+"g_rasp_monitor_enabled": {
+"addr": "0x1bcad8",
+"rank": {
+"0x3ff20": [
+0,
+1
+],
+"0x48c24": [
+0,
+1
+],
+"0x4a424": [
+0,
+1
+],
+"0xfc4b0": [
+0,
+1
+]
+},
+"users": [
+"0x3ff20",
+"0x48c24",
+"0x4a424",
+"0xfc4b0"
+]
+},
+"g_rasp_reported_set": {
+"addr": "0x1bcef0",
+"rank": {
+"0x7d5a0": [
+0,
+1
+]
+},
+"users": [
+"0x7d5a0"
+]
+},
+"g_rasp_saved_macho_magic": {
+"addr": "0x1bf1cc",
+"rank": {
+"0x12eea4": [
+0,
+4
+],
+"0x12ef50": [
+0,
+4
+]
+},
+"users": [
+"0x12eea4",
+"0x12ef50"
+]
+},
+"g_rasp_threat_flags": {
+"addr": "0x1bf8a0",
+"rank": {
+"0x109cac": [
+0,
+4
+],
+"0x39b70": [
+1,
+4
+],
+"0x3a8ec": [
+1,
+4
+],
+"0x3d04c": [
+0,
+3
+],
+"0x3ed84": [
+0,
+1
+],
+"0x3ff20": [
+0,
+25
+],
+"0x49060": [
+0,
+1
+],
+"0x49e04": [
+0,
+1
+],
+"0x7d5a0": [
+0,
+2
+],
+"0x9a788": [
+0,
+1
+],
+"0x9e200": [
+0,
+1
+],
+"0xa17d4": [
+0,
+1
+],
+"0xa368c": [
+0,
+1
+],
+"0xa5354": [
+0,
+1
+],
+"0xa5c00": [
+0,
+1
+],
+"0xfc4b0": [
+0,
+6
+]
+},
+"users": [
+"0x109cac",
+"0x39b70",
+"0x3a8ec",
+"0x3d04c",
+"0x3ed84",
+"0x3ff20",
+"0x49060",
+"0x49e04",
+"0x7d5a0",
+"0x9a788",
+"0x9e200",
+"0xa17d4",
+"0xa368c",
+"0xa5354",
+"0xa5c00",
+"0xfc4b0"
+]
+}
+}
+}
