@@ -57,8 +57,8 @@ flowchart LR
 | `0x25` | `BBF9C0` ptr / len 198 | 2 entries | protected resource files (path + key) | `dp_init_protected_files` |
 | `0x26` | `BBF9D0` | 0 | first-run image section check | dispatcher |
 | `0x27` | `BBF9D8` ptr | empty | integrity exclusion list (substring) | `0x10BEB0` |
-| `0x28` | `BBF9E8` | 0 | DNS resolver option (network) | `sub_52960` |
-| `0x29` | `BBF9E9` | 1 | TLS probe proxy handling | `0x679AC` |
+| `0x28` | `BBF9E8` | 0 | probe every resolved address: 0 = first `getaddrinfo` result only, 1 = up to 32 addresses, one worker thread each, first success wins (network) | `sub_52960` |
+| `0x29` | `BBF9E9` | 1 | probe ClientHello cipher-suite table: 1 = list with DHE/PSK suites (`0x1A2670`), 0 = ECDHE/TLS 1.3 only (`0x1A26AA`); 15 suites sent either way; no effect on proxy use (network) | `0x679AC` |
 
 Decoded plaintext: [`data/decrypted/content11.txt`](../data/decrypted/content11.txt).
 A config with the network module enabled, built by

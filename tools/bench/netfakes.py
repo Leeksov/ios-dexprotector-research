@@ -2,10 +2,17 @@
 import os, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-import dpenv
+import dpenv, dpbuild
 import make_cfg
 
-CFG = 0xBBF928
+BI = dpbuild.for_binary(dpenv.BIN) if os.path.exists(dpenv.BIN) else dpbuild.load()
+S = BI.sym
+CFG = BI.data("g_runtime_config")
+
+
+def named(pairs):
+    """{image address: label} for the (symbol, label) pairs located in this build."""
+    return {S(n): label for n, label in pairs if BI.has_sym(n)}
 
 
 def inject_cfg(b, blob):
@@ -16,7 +23,7 @@ def inject_cfg(b, blob):
         emu.uc.reg_write(b.REG_X0, buf); emu.uc.reg_write(b.REG_X0 + 1, len(blob))
         b.ev("cfg_inject", orig_len=n0, new_len=len(blob)) if not getattr(b, "_cfg_inj", 0) else None
         b._cfg_inj = 1
-    emu.add_hook(B + 0x93230, on_parse)
+    emu.add_hook(B + S("dp_parse_config_tlv"), on_parse)
 
 
 def dump_cfg(b, tag=""):
@@ -45,15 +52,21 @@ def setup(e, a=None, b=None, overrides=None, support=b"not-a-signed-log-list", n
         bench.REG_X0 = UC_ARM64_REG_X0; bench.REG_LR = UC_ARM64_REG_LR
         bench.net = FakeNet(bench, net or {}); bench.net.install()
         install_platform(bench, net or {})
-        trace_rets(bench, {0x679AC: "rasp_mbedtls_client", 0x187AB4: "x509_crt_parse_der", 0x180974: "ct_find_log", 0x183100: "ct_verify_sct",
-                           0x4B9D8: "rasp_check_vpn_proxy", 0x7CF6C: "rasp_net_report_event", 0x52960: "net_resolve_and_probe", 0x4E098: "rasp_net_ssl_pin_evaluate",
-                           0x7BD74: "rasp_net_pin_report", 0x196008: "net_report_build(evt20)", 0x165548: "telemetry_enabled?", 0x1685E8: "telemetry_enqueue", 0x53B98: "policyA_check", 0x5CAE0: "policyB_check", 0x7384C: "policyB_probe_and_report"})
+        trace_rets(bench, named([("rasp_mbedtls_client", "rasp_mbedtls_client"), ("mbedtls_x509_crt_parse_der", "x509_crt_parse_der"),
+                                 ("ct_find_log", "ct_find_log"), ("ct_verify_sct", "ct_verify_sct"),
+                                 ("rasp_check_vpn_proxy", "rasp_check_vpn_proxy"), ("rasp_net_report_event", "rasp_net_report_event"),
+                                 ("rasp_net_resolve_and_probe_thread", "net_resolve_and_probe"),
+                                 ("rasp_net_ssl_pin_evaluate", "rasp_net_ssl_pin_evaluate"), ("rasp_net_pin_report", "rasp_net_pin_report"),
+                                 ("rasp_net_report_build_evt20", "net_report_build(evt20)"), ("rasp_telemetry_enabled", "telemetry_enabled?"),
+                                 ("rasp_telemetry_enqueue", "telemetry_enqueue"), ("rasp_net_policyA_check_host", "policyA_check"),
+                                 ("rasp_net_policyB_check_host", "policyB_check"),
+                                 ("rasp_net_policyB_probe_and_report", "policyB_probe_and_report")]))
         def enq(uc, a, s_, u):
             env_ = bench.emu.get_arg(1)
             try: t = struct.unpack("<H", bench.emu.read_bytes(env_ + 0x188, 2))[0]
             except Exception: t = None
             bench.ev("TELEMETRY_EVENT", evt_type=t, phase=bench.phase)
-        bench.emu.add_hook(bench.B + 0x1685E8, enq)
+        bench.emu.add_hook(bench.B + S("rasp_telemetry_enqueue"), enq)
         orig_ovr = bench.dlsym_override
         def ovr(n):
             r = orig_ovr(n)
@@ -63,7 +76,10 @@ def setup(e, a=None, b=None, overrides=None, support=b"not-a-signed-log-list", n
         bench.dlsym_override = ovr
         inject_cfg(bench, blob)
         if support is not None: place_support(bench, support)
-        trace_rets(bench, {0x60FFC:'+[ckHZ load]',0x5E9B0:'net_support_policy_load',0x191074:'rasp_telemetry_init',0x7AAA0:'dp_rebind_symbols_all_images',0x62F6C:'+[m2ldv load]',0x65954:'+[lR4R load]'})
+        trace_rets(bench, named([("+[ckHZ7l5jOEM6SL3ZAN load]", "+[ckHZ load]"), ("rasp_net_load_support_policy", "net_support_policy_load"),
+                                 ("rasp_telemetry_init", "rasp_telemetry_init"), ("dp_rebind_symbols_all_images", "dp_rebind_symbols_all_images"),
+                                 ("+[m2ldvCdrE5YiA1RV9aH2LXr load]", "+[m2ldv load]"),
+                                 ("+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE load]", "+[lR4R load]")]))
     e.post_instrument.append(inst)
     e.pre_init.append(report_objc_crash)
     e.pre_init.append(lambda bench: dump_cfg(bench, "after +load"))
@@ -146,6 +162,25 @@ def spki_pin(der):
     return base64.b64encode(hashlib.sha256(spki).digest()).decode()
 
 
+def parse_client_hello(d):
+    """Cipher suites, SNI and record length of a TLS ClientHello (first client flight)."""
+    try:
+        if d[0] != 0x16 or d[5] != 1: return None
+        i = 5 + 4 + 2 + 32
+        i += 1 + d[i]
+        n = struct.unpack(">H", d[i:i + 2])[0]; suites = [struct.unpack(">H", d[i + 2 + k:i + 4 + k])[0] for k in range(0, n, 2)]
+        i += 2 + n; i += 1 + d[i]
+        end = i + 2 + struct.unpack(">H", d[i:i + 2])[0]; i += 2
+        sni, exts = None, []
+        while i + 4 <= end:
+            t, ln = struct.unpack(">HH", d[i:i + 4]); exts.append(t)
+            if t == 0: sni = d[i + 9:i + 4 + ln].decode(errors="replace")
+            i += 4 + ln
+        return {"record_len": len(d), "n_suites": len(suites), "suites": ",".join("%04x" % x for x in suites), "sni": sni, "extensions": exts}
+    except Exception:
+        return None
+
+
 class TLSPeer:
     """Server side of one fake TCP connection; optional HTTP CONNECT proxy preamble."""
     def __init__(self, net, host, port, proxy=False):
@@ -178,6 +213,10 @@ class TLSPeer:
                 self._start_tls(tgt)
             return
         if self.tls is None: return
+        if not self.hs_done and not getattr(self, "hello_seen", False):
+            self.hello_seen = True
+            ch = parse_client_hello(bytes(data))
+            if ch: self.net.b.ev("client_hello", host=self.host, **ch)
         self.ib.write(bytes(data))
         self._pump()
 
@@ -223,7 +262,7 @@ class FakeNet:
         b, emu = self.b, self.b.emu
         b.intercept("_getaddrinfo", lambda *a: self.getaddrinfo())
         b.intercept("_freeaddrinfo", lambda *a: 0)
-        self.sync_threads = {b.B + 0x51A1C, b.B + 0x4E098}
+        self.sync_threads = {b.B + S("rasp_net_tls_probe_worker"), b.B + S("rasp_net_ssl_pin_evaluate")}
         self.fake_tids = set()
         pc = emu.find_symbol("_pthread_create").address
         pj = emu.find_symbol("_pthread_join").address
@@ -238,7 +277,7 @@ class FakeNet:
         emu.add_hook(pc, hk_create); emu.add_hook(pj, hk_join)
         uz = emu.find_symbol("_usleep").address
         def hk_usleep(uc, a, s, u):
-            if b.B <= uc.reg_read(b.REG_LR) < b.B + 0xD30000 and b.phase.startswith("egress"):
+            if b.B <= uc.reg_read(b.REG_LR) < b.B + BI.image_end and b.phase.startswith("egress"):
                 uc.reg_write(UC_ARM64_REG_X0, 0); uc.reg_write(UC_ARM64_REG_PC, uc.reg_read(b.REG_LR))
         emu.add_hook(uz, hk_usleep)
         st = b.sys_table
@@ -264,14 +303,18 @@ class FakeNet:
         ip = self.dns.get(node, self.dns.get("*"))
         self.b.ev("dns", host=node, port=serv, ip=ip, by=self.b.sym(emu.uc.reg_read(self.b.REG_LR)))
         if ip is None: return 8   # EAI_NONAME
-        ai = emu.create_buffer(48 + 16); emu.write_bytes(ai, b"\0" * 64)
-        sa = ai + 48
+        ips = ip if isinstance(ip, (list, tuple)) else [ip]
         port = int(serv) if serv.isdigit() else 443
-        emu.write_bytes(sa, bytes([16, 2]) + struct.pack(">H", port) + _pysock.inet_aton(ip) + b"\0" * 8)
-        emu.write_bytes(ai, struct.pack("<iiiiI", 0, 2, 1, 6, 16))
-        emu.write_u64(ai + 32, sa)
-        emu.write_u64(res, ai)
-        self.addr2host[ip] = node
+        nxt = 0
+        for a in reversed(ips):                  # struct addrinfo list, one AF_INET entry per address
+            ai = emu.create_buffer(48 + 16); emu.write_bytes(ai, b"\0" * 64)
+            sa = ai + 48
+            emu.write_bytes(sa, bytes([16, 2]) + struct.pack(">H", port) + _pysock.inet_aton(a) + b"\0" * 8)
+            emu.write_bytes(ai, struct.pack("<iiiiI", 0, 2, 1, 6, 16))
+            emu.write_u64(ai + 32, sa); emu.write_u64(ai + 40, nxt)
+            nxt = ai
+            self.addr2host[a] = node
+        emu.write_u64(res, nxt)
         return 0
 
     def pthread_create(self):
@@ -308,7 +351,7 @@ class FakeNet:
         proxy = self.spec.get("proxy")
         is_proxy = bool(proxy) and (ip == proxy.get("ip") and port == proxy.get("port"))
         self.b.ev("sock", op="connect", fd=fd, ip=ip, port=port, host=host, via_proxy=is_proxy, by=self.b.sym(self.b.emu.uc.reg_read(self.b.REG_LR)))
-        if self.spec.get("refuse"): return (61, 0)
+        if self.spec.get("refuse") or ip in self.spec.get("refuse_ips", ()): return (61, 0)
         self.fds[fd]["peer"] = TLSPeer(self, host, port, proxy=is_proxy)
         return (0, 0)
 
@@ -388,8 +431,10 @@ class FakeNet:
         return (0, n)
 
 
-# NB: tag 0x11 rebinds send() -> 0x5DB9C (orig in 0x1BF8C8); tag 0x22 rebinds write() -> 0x5A718 (orig in 0x1BF8C0)
-ORIG_SLOTS = {"send": 0x1BF8C8, "write": 0x1BF8C0, "nw_endpoint_create_host": 0x1BF8D0}
+# NB: tag 0x11 rebinds send() -> rasp_hook_send (original kept in g_orig_send);
+#     tag 0x22 rebinds write() -> rasp_hook_write (original in g_orig_write)
+ORIG_SLOTS = {"send": BI.data("g_orig_send"), "write": BI.data("g_orig_write"),
+              "nw_endpoint_create_host": BI.data("g_orig_nw_endpoint_create_host")}
 
 
 def egress(b, host, port="443", via="nw"):
@@ -402,13 +447,13 @@ def egress(b, host, port="443", via="nw"):
         if not slots["nw_endpoint_create_host"]:
             emu.write_u64(B + ORIG_SLOTS["nw_endpoint_create_host"], b.pyfunc("orig_nw_endpoint_create_host", lambda: (b.ev("orig_called", fn="nw_endpoint_create_host"), b.new_objc("NSObject"))[1]))
         try:
-            r = emu.call_address(B + 0x5E594, emu.create_string(host), emu.create_string(port))
+            r = emu.call_address(B + S("rasp_hook_nw_endpoint_create_host"), emu.create_string(host), emu.create_string(port))
             b.ev("EGRESS", via="nw_endpoint_create_host", host=host, port=port, allowed=(r != 0), ret=hex(r))
         except Exception as ex:
             b.ev("crash", fn="egress nw", err=repr(ex)[:300])
     elif via in ("A", "B"):
         out = emu.create_buffer(8); emu.write_u32(out, 0xAAAA)
-        fn = 0x53B98 if via == "A" else 0x5CAE0
+        fn = S("rasp_net_policyA_check_host") if via == "A" else S("rasp_net_policyB_check_host")
         try:
             emu.call_address(B + fn, emu.create_string(host), emu.create_string(port), out)
             v = emu.read_u32(out)
@@ -419,15 +464,15 @@ def egress(b, host, port="443", via="nw"):
 
 def inject_ct_loglist(b, names):
     """In-memory replacement for a verified support.txt: parse our DER log list with the module's own parser
-    sub_180C64 and install it as qword_1BCE98 (the global CT log list)."""
+    (ct_log_list_parse) and install it as g_ct_log_list (the global CT log list)."""
     import ctfake
     emu, B = b.emu, b.B
     der = ctfake.loglist_der(names)
     buf = emu.create_buffer(len(der) + 16); emu.write_bytes(buf, der)
     lst = emu.call_symbol("_calloc", 1, 0x48)
-    r = emu.call_address(B + 0x180C64, lst, buf, len(der))
+    r = emu.call_address(B + S("ct_log_list_parse"), lst, buf, len(der))
     if r == 0:
-        emu.write_u64(B + 0x1BCE98, lst)
+        emu.write_u64(B + BI.data("g_ct_log_list"), lst)
     b.ev("ct_loglist_inject", logs=names, der_len=len(der), parse_ret=hex(r & 0xFFFFFFFF), installed=(r == 0))
 
 
@@ -509,7 +554,7 @@ def client_hello(host):
 
 
 def egress_write(b, host, port=443):
-    """libc write() on a connected socket carrying a TLS ClientHello -> rasp_hook_write (0x5DB9C)."""
+    """libc write() on a connected socket carrying a TLS ClientHello -> rasp_hook_send."""
     emu, B, net = b.emu, b.B, b.net
     b.phase = "egress:send:%s" % host
     fd = net.next_fd; net.next_fd += 1
@@ -520,9 +565,9 @@ def egress_write(b, host, port=443):
     ch = client_hello(host)
     buf = emu.create_buffer(len(ch) + 16); emu.write_bytes(buf, ch)
     try:
-        r = emu.call_address(B + 0x5DB9C, fd, buf, len(ch), 0)
+        r = emu.call_address(B + S("rasp_hook_send"), fd, buf, len(ch), 0)
         r = r - 2**64 if r >= 2**63 else r
-        b.ev("EGRESS", via="send(TLS ClientHello, SNI) -> hook 0x5DB9C", host=host, fd=fd, ret=r, allowed=(r != -1))
+        b.ev("EGRESS", via="send(TLS ClientHello, SNI) -> hook 0x%X" % S("rasp_hook_send"), host=host, fd=fd, ret=r, allowed=(r != -1))
     except Exception as ex:
         b.ev("crash", fn="egress write", err=repr(ex)[:300])
 
@@ -530,7 +575,7 @@ def egress_write(b, host, port=443):
 def fire_rebind(b, names=("CFNetwork", "libnetwork.dylib", "Foundation")):
     """Call the fishhook add-image callback (registered by dp_rebind_symbols_all_images) for some system images."""
     emu = b.emu
-    for cb in [c for c in b.addimage_cbs if c - b.B == 0x7AE18]:
+    for cb in [c for c in b.addimage_cbs if c - b.B == S("dp_rebind_addimage_cb")]:
         for m in emu.modules:
             if m.name in names:
                 try:

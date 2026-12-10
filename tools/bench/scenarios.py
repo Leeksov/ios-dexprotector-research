@@ -1,4 +1,8 @@
 """Scenario definitions: each scenario mutates a clean, stock-iPhone (iOS 14.2.1 rootfs) environment."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import dpenv as _dpenv, dpbuild as _dpbuild
+_BI = _dpbuild.for_binary(_dpenv.BIN) if _os.path.exists(_dpenv.BIN) else _dpbuild.load()
 
 JB01_FILES = ["/System/Library/LaunchDaemons/com.saurik.Cydia.Startup.plist", "/private/var/tmp/cydia.log",
               "/Applications/RockApp.app", "/var/log/syslog", "/System/Library/LaunchDaemons/com.ikey.bbot.plist",
@@ -59,6 +63,7 @@ class Env:
         self.dladdr_inline = False
         self.pre_init, self.pre_ticks, self.post_ticks, self.post_instrument = [], [], [], []
         self._extra_images = []
+        self.real_av = False                     # real AVFCapture classes (realav.py) instead of fakes.AVFake
 
     def mount_table(self):
         ROOTFS, RDONLY, LOCAL = 0x4000, 0x1, 0x1000
@@ -243,15 +248,17 @@ def sc_int_header(e):
 @S("INT-02 (actual semantics): first instruction of libsystem_c exit() patched after start-up")
 def sc_hook_exit_patch(e):
     def mod(b):
-        a = b.emu.read_u64(b.B + 0x1B43E8)      # GOT slot of _exit (content10 import table)
+        a = b.emu.read_u64(b.B + _BI.got_slot("exit"))      # GOT slot of _exit (content10 import table)
         b.emu.write_u32(a, 0x14000002); b.ev("inject", what="exit() prologue -> B #8", at=hex(a))
     e.pre_ticks.append(mod)
 
 @S("INT-05: byte of ios_runtime __TEXT,__text patched")
 def sc_int_text(e):
     def mod(b):
-        a = b.B + 0x190000
-        b.emu.write_u32(a, b.emu.read_u32(a) ^ 0xFFFFFFFF); b.ev("inject", what="__text +0x190000 patched")
+        ta, tn = _BI.text
+        off = (ta + tn - 1) & ~0xFFFF          # last 64 KiB boundary inside __text
+        a = b.B + off
+        b.emu.write_u32(a, b.emu.read_u32(a) ^ 0xFFFFFFFF); b.ev("inject", what="__text +%#x patched" % off)
     e.pre_ticks.append(mod)
 
 # ---------------- hooking / instrumentation
@@ -447,9 +454,10 @@ def sc_net_policy(e):
         em, B = b.emu, b.B
         host = em.create_string(".revolut.com")
         ent = em.create_buffer(16); em.write_u64(ent, 1); em.write_u64(ent + 8, host)
-        em.write_u8(B + 0xBBF950, b.env.net_mode); em.write_u8(B + 0xBBF951, 0); em.write_u32(B + 0xBBF954, 0)
-        em.write_u32(B + 0xBBF958, 443); em.write_u64(B + 0xBBF960, 5); em.write_u16(B + 0xBBF968, 1)
-        em.write_u64(B + 0xBBF970, ent); em.write_u8(B + 0xBBF978, 1)
+        C = B + _BI.data("g_runtime_config")   # policy A block at cfg + 0x28 (see netcfg/make_cfg.py)
+        em.write_u8(C + 0x28, b.env.net_mode); em.write_u8(C + 0x29, 0); em.write_u32(C + 0x2C, 0)
+        em.write_u32(C + 0x30, 443); em.write_u64(C + 0x38, 5); em.write_u16(C + 0x40, 1)
+        em.write_u64(C + 0x48, ent); em.write_u8(C + 0x50, 1)
         b.ev("inject", what="cfg tag 0x18 policy A forced (mode %d, 1 host)" % b.env.net_mode)
     e.pre_objc.append(cfg)
     e.pre_ticks.append(cfg)
@@ -458,7 +466,7 @@ def sc_net_policy(e):
         em = b.emu
         try:
             out = em.create_buffer(16)
-            r = em.call_address(b.B + 0x53B98, em.create_string("api.revolut.com"), 443, out)
+            r = em.call_address(b.B + _BI.sym("rasp_net_policyA_check_host"), em.create_string("api.revolut.com"), 443, out)
             b.ev("net_policyA_call", ret=hex(r))
         except Exception as ex:
             b.ev("crash", fn="net_policyA_call", err=repr(ex)[:200])
@@ -475,6 +483,85 @@ def sc_av_swizzle_ios16(e):
 @S("E11 on an iOS 16.4 ('20') build: inline trampoline in -[AVCaptureVideoDataOutput setSampleBufferDelegate:queue:]")
 def sc_av_inline_ios16(e):
     sc_clean_ios16(e); sc_av_inline(e)
+
+
+# ---------------- camera on the real AVFCapture classes (iOS 17.2.1 device build, realav.py)
+def _real(e):
+    e.real_av = True
+    def snap(b):
+        import realav
+        realav.dump_snapshot(b)
+    e.pre_ticks.insert(0, snap)
+
+@S("control on real AVFCapture classes: snapshot taken, nothing modified")
+def sc_rav_clean(e):
+    _real(e)
+
+@S("E10 on real AVFCapture: -[AVCaptureSession startRunning] swizzled (method_setImplementation) after start-up")
+def sc_rav_swizzle(e):
+    _real(e); sc_av_swizzle(e)
+
+def _swizzle_cls_method(cls, sel):
+    def mod(b):
+        import fakes
+        em = b.emu; c = em.call_symbol("_objc_getClass", em.create_string(cls))
+        m = em.call_symbol("_class_getClassMethod", c, b.av.sel(sel))
+        new = fakes.code(em, fakes.PROLOGUE_IMP); old = em.call_symbol("_method_setImplementation", m, new)
+        b.ev("inject", what="method_setImplementation +[%s %s]" % (cls, sel), old=hex(old), new=hex(new))
+    return mod
+
+@S("E10 on real AVFCapture: +[AVCaptureStillImageOutput jpegStillImageNSDataRepresentation:] swizzled (monitored class method)")
+def sc_rav_swizzle_cls(e):
+    _real(e); e.pre_ticks.append(_swizzle_cls_method("AVCaptureStillImageOutput", "jpegStillImageNSDataRepresentation:"))
+
+@S("E10 control on real AVFCapture: +[AVCaptureVideoPreviewLayer layerWithSession:] swizzled (not in the monitored list)")
+def sc_rav_swizzle_unmonitored(e):
+    _real(e); e.pre_ticks.append(_swizzle_cls_method("AVCaptureVideoPreviewLayer", "layerWithSession:"))
+
+@S("E10 on real AVFCapture: -[CALayer addSublayer:] swizzled (inherited by AVCaptureVideoPreviewLayer)")
+def sc_rav_swizzle_calayer(e):
+    _real(e); e.pre_ticks.append(lambda b: b.av.swizzle("CALayer", "addSublayer:"))
+
+@S("E11 on real AVFCapture: inline trampoline (LDR X16,#8; BR X16) over the real prologue of -[AVCaptureVideoDataOutput setSampleBufferDelegate:queue:]")
+def sc_rav_inline(e):
+    _real(e); sc_av_inline(e)
+
+@S("E11 on real AVFCapture: ADRP X16 / ADD X16 / BR X16 over the real prologue of -[AVCaptureSession startRunning]")
+def sc_rav_inline_adrp(e):
+    _real(e)
+    def mod(b):
+        imp = b.av.current_imp("AVCaptureSession", "startRunning")
+        b.emu.write_bytes(imp, bytes.fromhex("10000090100200910002" + "1fd6"))
+        b.ev("inject", what="ADRP/ADD/BR X16 trampoline", at=hex(imp))
+    e.pre_ticks.append(mod)
+
+@S("E10 control on real AVFCapture: -[AVCapturePhotoOutput capturePhotoWithSettings:delegate:] swizzled again")
+def sc_rav_swizzle_photo(e):
+    _real(e); sc_av_swizzle_photo(e)
+
+@S("F1 on real AVFCapture: capture through the swizzled real AVCapturePhotoOutput, JPEG with Display P3 ICC profile")
+def sc_rav_photo_clean(e):
+    _real(e); e.pre_ticks.append(_photo("clean"))
+
+@S("F1 on real AVFCapture: JPEG without ICC_PROFILE")
+def sc_rav_photo_noicc(e):
+    _real(e); e.pre_ticks.append(_photo("noicc"))
+
+@S("F1 on real AVFCapture: JPEG with corrupted ICC profile bytes")
+def sc_rav_photo_badicc(e):
+    _real(e); e.pre_ticks.append(_photo("badicc"))
+
+@S("F1 on real AVFCapture: data is not a JPEG (PNG magic)")
+def sc_rav_photo_notjpeg(e):
+    _real(e); e.pre_ticks.append(_photo("notjpeg"))
+
+@S("E10 on real AVFCapture, iOS 16.4 ('20') build: -[AVCaptureSession startRunning] swizzled")
+def sc_rav_swizzle_ios16(e):
+    sc_clean_ios16(e); sc_rav_swizzle(e)
+
+@S("E11 on real AVFCapture, iOS 16.4 ('20') build: inline trampoline in -[AVCaptureVideoDataOutput setSampleBufferDelegate:queue:]")
+def sc_rav_inline_ios16(e):
+    sc_clean_ios16(e); sc_rav_inline(e)
 
 
 # ======================================================================== network module via real TLV
@@ -606,6 +693,101 @@ def sc_netB_unlisted(e): netfakes.setup(e, b=_B([_leafpin()]), net=NETB()); _go(
 
 @S("NET-AB policy A+B enforce: valid SCT and matching pin")
 def sc_netAB_ok(e): netfakes.setup(e, a=_A(), b=_B([_capin()]), net=_net()); _go(e)
+
+# ---------------- network module: ObjC entry points (swizzled URL-loading APIs), tag 0x28 (DNS addresses), tag 0x29 (probe cipher list)
+import netobjc
+URL = "https://api.revolut.com/v1/me"
+
+def _O(e, api, a=None, b=None, net=None, url=URL, logs=("logA", "logB"), **kw):
+    netfakes.setup(e, a=a, b=b, net=net or _net())
+    netobjc.setup(e)
+    if logs: e.pre_ticks.append(lambda b_: netfakes.inject_ct_loglist(b_, list(logs)))
+    e.pre_ticks.append(lambda b_: netobjc.drive(b_, api, url, **kw))
+
+@S("NET-O1 -[NSURLSessionTask resume] (resume_dxp) policy A enforce: valid SCT")
+def sc_netO_resume_ok(e): _O(e, "resume", a=_A())
+
+@S("NET-O2 -[NSURLSessionTask resume] (resume_dxp) policy A enforce: leaf without SCTs -> cancel")
+def sc_netO_resume_deny(e): _O(e, "resume", a=_A(), net=_net(scts=None))
+
+@S("NET-O3 -[NSURLSessionTask resume] (resume_dxp) policy A REPORT-ONLY: leaf without SCTs")
+def sc_netO_resume_report(e): _O(e, "resume", a=_A(mode=1), net=_net(scts=None))
+
+@S("NET-O4 -[NSURLSessionTask resume] (resume_dxp) policy A enforce: host not on list")
+def sc_netO_resume_unlisted(e): _O(e, "resume", a=_A(), net=_net(scts=None), url="https://evil.example.com/x")
+
+@S("NET-O18 -[NSURLSessionTask resume] policy A enforce, no SCTs, URL with explicit port :443 (port gate)")
+def sc_netO_resume_port(e): _O(e, "resume", a=_A(), net=_net(scts=None), url="https://api.revolut.com:443/v1/me")
+
+@S("NET-O19 -[NSURLSessionTask resume] policy A enforce, no SCTs, http:// scheme (scheme gate)")
+def sc_netO_resume_http(e): _O(e, "resume", a=_A(), net=_net(scts=None), url="http://api.revolut.com/v1/me")
+
+@S("NET-O5 -[WKWebView loadRequest:] policy A enforce: valid SCT")
+def sc_netO_web_ok(e): _O(e, "loadRequest", a=_A())
+
+@S("NET-O6 -[WKWebView loadRequest:] policy A enforce: leaf without SCTs -> nil")
+def sc_netO_web_deny(e): _O(e, "loadRequest", a=_A(), net=_net(scts=None))
+
+@S("NET-O7 -[WKWebView loadRequest:] policy A REPORT-ONLY: leaf without SCTs")
+def sc_netO_web_report(e): _O(e, "loadRequest", a=_A(mode=1), net=_net(scts=None))
+
+@S("NET-O8 WebView auth challenge (CAPWebViewDelegationHandler) policy B enforce: leaf pin matches")
+def sc_netO_auth_pin_ok(e): _O(e, "auth", b=_B([_leafpin()]), net=NETB(), logs=())
+
+@S("NET-O9 WebView auth challenge (CAPWebViewDelegationHandler) policy B enforce: pin mismatch")
+def sc_netO_auth_pin_bad(e): _O(e, "auth", b=_B(["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="]), net=NETB(), logs=())
+
+@S("NET-O10 WebView auth challenge policy B REPORT-ONLY: pin mismatch")
+def sc_netO_auth_pin_bad_report(e): _O(e, "auth", b=_B(["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="], mode=1), net=NETB(), logs=())
+
+@S("NET-O11 +[NSURLConnection sendAsynchronousRequest:queue:completionHandler:] policy A enforce: valid SCT")
+def sc_netO_conn_async_ok(e): _O(e, "conn_async", a=_A())
+
+@S("NET-O12 +[NSURLConnection sendAsynchronousRequest:queue:completionHandler:] policy A enforce: no SCTs")
+def sc_netO_conn_async_deny(e): _O(e, "conn_async", a=_A(), net=_net(scts=None))
+
+@S("NET-O13 +[NSURLConnection sendSynchronousRequest:returningResponse:error:] policy A enforce: valid SCT")
+def sc_netO_conn_sync_ok(e): _O(e, "conn_sync", a=_A())
+
+@S("NET-O14 +[NSURLConnection sendSynchronousRequest:returningResponse:error:] policy A enforce: no SCTs")
+def sc_netO_conn_sync_deny(e): _O(e, "conn_sync", a=_A(), net=_net(scts=None))
+
+@S("NET-O20 +[NSURLConnection sendSynchronousRequest:returningResponse:error:] policy A enforce: no SCTs, error pointer NULL")
+def sc_netO_conn_sync_deny_nilerr(e): _O(e, "conn_sync", a=_A(), net=_net(scts=None), nil_error=True)
+
+@S("NET-O15 -[NSURLConnection start] (dxp_start) policy B enforce: pin matches")
+def sc_netO_conn_start_ok(e): _O(e, "conn_start", b=_B([_leafpin()]), net=NETB(), logs=())
+
+@S("NET-O16 -[NSURLConnection start] (dxp_start) policy B enforce: pin mismatch -> cancel")
+def sc_netO_conn_start_deny(e): _O(e, "conn_start", b=_B(["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="]), net=NETB(), logs=())
+
+@S("NET-O17 -[NSURLConnection start] policy B REPORT-ONLY: pin mismatch")
+def sc_netO_conn_start_report(e): _O(e, "conn_start", b=_B(["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="], mode=1), net=NETB(), logs=())
+
+DNS2 = {"api.revolut.com": ["10.0.0.5", "10.0.0.8"], "*": None}
+
+@S("NET-T28a tag 0x28=0 (shipped value): host resolves to 2 addresses, first refused, second serves a valid SCT")
+def sc_net28_off(e):
+    netfakes.setup(e, a=_A(), net=_net(dns=DNS2, refuse_ips=["10.0.0.5"]), overrides={0x28: b"\x00"}); _go(e)
+
+@S("NET-T28b tag 0x28=1: host resolves to 2 addresses, first refused, second serves a valid SCT")
+def sc_net28_on(e):
+    netfakes.setup(e, a=_A(), net=_net(dns=DNS2, refuse_ips=["10.0.0.5"]), overrides={0x28: b"\x01"}); _go(e)
+
+@S("NET-T28c tag 0x28=1: host resolves to 3 addresses, all serve a leaf without SCTs")
+def sc_net28_on_allbad(e):
+    netfakes.setup(e, a=_A(), net=_net(scts=None, dns={"api.revolut.com": ["10.0.0.5", "10.0.0.8", "10.0.0.9"], "*": None}), overrides={0x28: b"\x01"}); _go(e)
+
+PROXY_NET = dict(proxy_settings=PROXY, proxy={"ip": "10.9.9.9", "port": 8888}, dns={"api.revolut.com": "10.0.0.5", "10.9.9.9": "10.9.9.9", "*": None})
+
+@S("NET-T29a tag 0x29=1 (shipped value): system HTTP proxy set, valid SCT upstream; probe ClientHello cipher list recorded")
+def sc_net29_on(e): netfakes.setup(e, a=_A(), net=_net(**PROXY_NET), overrides={0x29: b"\x01"}); _go(e)
+
+@S("NET-T29b tag 0x29=0: system HTTP proxy set, valid SCT upstream; probe ClientHello cipher list recorded")
+def sc_net29_off(e): netfakes.setup(e, a=_A(), net=_net(**PROXY_NET), overrides={0x29: b"\x00"}); _go(e)
+
+@S("NET-T29c tag 0x29=0: no system proxy, valid SCT; probe ClientHello cipher list recorded")
+def sc_net29_off_noproxy(e): netfakes.setup(e, a=_A(), net=_net(), overrides={0x29: b"\x00"}); _go(e)
 
 # ENV-01 +0x94 outlier (population B = non-DriverKit/non-UserClient services, needs > 7 entries)
 BOOT_KEXTS = [0x2, 0x3, 0x4, 0x5, 0x6, 0x7]            # 6 more boot-time kernel services -> B = 13

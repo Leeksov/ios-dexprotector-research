@@ -8,13 +8,16 @@ python3 bench.py --all            # run every scenario in a subprocess, write re
 Safety:
   * the host filesystem is never written: every mutating file op is refused unless its real path
     is inside $DP_WORK/bench_fakefs/ (the virtual app container / HOME); the rootfs is read-only.
-  * rasp_react_wipe_app_container (0x140640) and rasp_react_show_block_screen (0x2E0F0) are stubbed
-    and logged; report sinks (0x195200 / 0x193E90) are stubbed (no network); sockets are refused.
+  * rasp_react_wipe_app_container and rasp_react_show_block_screen are stubbed and logged; the
+    report sinks (rasp_report_sink_enforce / _observe) are stubbed (no network); sockets are refused.
+
+Addresses: every function and global is looked up by name in the build file that matches DP_BIN
+(tools/dpbuild.py, written by tools/locate/locate.py).
 """
 import sys, os, json, struct, logging, argparse, time, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
-import dpenv
+import dpenv, dpbuild
 from chomper import Chomper
 from chomper.const import ARCH_ARM64, OS_IOS
 from unicorn.arm64_const import *
@@ -26,62 +29,66 @@ ROOT = dpenv.ROOTFS
 CACHE = os.path.join(HERE, "cache")
 FAKEFS = dpenv.work("bench_fakefs")
 
-# ---------------------------------------------------------------- addresses (image base 0)
-G_THREAT_FLAGS = 0x1BF8A0
-G_API_BITS = 0x1BF1E0
-G_LAST_ERROR = 0x1BF8DC
-G_MONITOR_ENABLED = 0x1BCAD8
-G_FAST_STARTED = 0x1BF8A4
-INITFUNCS = [0x3cfac, 0x36308, 0x3f43c, 0x48758, 0x48884, 0x754ac, 0x75a74, 0x76cac, 0x15a6a0, 0x199e38]
-SLOW_TICK, FAST_TICK = 0x4A424, 0x49060
+# ---------------------------------------------------------------- addresses (image base 0, from the build file)
+BI = dpbuild.for_binary(BIN) if os.path.exists(BIN) else dpbuild.load()
+S, G = BI.sym, BI.data
+G_THREAT_FLAGS = G("g_rasp_threat_flags")
+G_API_BITS = G("g_rasp_api_state_bits")
+G_LAST_ERROR = G("g_rasp_last_error_code")
+G_MONITOR_ENABLED = G("g_rasp_monitor_enabled")
+G_FAST_STARTED = G("g_rasp_fast_monitor_started")
+INITFUNCS = BI.init_funcs
+SLOW_TICK, FAST_TICK = S("rasp_slow_monitor_tick"), S("rasp_fast_monitor_tick")
+IMAGE_END = BI.image_end
 
-DETECTORS = {   # addr -> (inventory id, name)   return value logged on every call
-    0x9E200: ("JB-01", "rasp_check_jb_paths_svc_access_a"),
-    0xA17D4: ("JB-02", "rasp_check_jb_paths_svc_access_b"),
-    0xA368C: ("JB-03", "rasp_check_jb_symlinks_lstat"),
-    0x1023B4: ("JB-04", "rasp_check_jb_rootfs_md0"),
-    0x102C04: ("JB-05", "rasp_check_jb_rootfs_not_apfs"),
-    0x10355C: ("JB-06", "rasp_check_jb_rootfs_not_sealed_snapshot"),
-    0x103D6C: ("JB-07", "rasp_check_jb_multiple_root_mounts"),
-    0x104780: ("JB-08", "rasp_check_jb_var_jb"),
-    0x104964: ("JB-09", "rasp_check_stub_disabled"),
-    0x104A24: ("JB-10", "rasp_check_jb_dopamine_jbserver_xpc"),
-    0x106CCC: ("JB-11", "rasp_check_jb_preboot_layout_raw"),
-    0x1059D4: ("JB-12", "rasp_check_amfi_sysctl_oid_consistency"),
-    0x101AC8: ("JB-13", "rasp_check_bundle_owner_root"),
-    0x10959C: ("JB-14", "rasp_check_localhost_port_bind"),
-    0x108AF8: ("JB-15", "rasp_check_jb_tweak_service_timing"),
-    0xFC4B0: ("EMU", "rasp_check_emulator"),
-    0xFF168: ("EMU-01", "rasp_check_vm_preboot_layout_raw"),
-    0x100E00: ("EMU-06", "rasp_check_vphone_hw_sysctl_raw"),
-    0x101714: ("EMU-07", "rasp_check_apticket_factorydata"),
-    0x11418: ("EMU-08", "rasp_check_vm_iokit_registry"),
-    0x9CB50: ("DEV-01", "rasp_check_devmode_sysctl"),
-    0x9D46C: ("DEV-02", "rasp_check_devmode_raw_syscall"),
-    0x12F198: ("INT-01", "rasp_check_code_integrity"),
-    0x12EF50: ("INT-02", "rasp_check_macho_header_integrity"),
-    0x9A384: ("INT-03", "rasp_check_main_exe_cryptid"),
-    0x10C518: ("INT-04", "rasp_hash_bundle_resources"),
-    0x49E04: ("INT-04b", "rasp_check_bundle_file_hash_block"),
-    0x109CAC: ("INT-05", "rasp_check_bundle_image_text_hash"),
-    0x7F8A4: ("INT-06", "rasp_first_run_image_section_check"),
-    0x1A094: ("ENV-01", "rasp_check_env_metrics"),
-    0xA5354: ("E1", "rasp_check_debugger_p_traced"),
-    0xA5C00: ("E2", "rasp_check_debugger_hw_breakpoints"),
-    0x84170: ("E3", "rasp_check_debugger_dyld_notifier_brk"),
-    0x9A788: ("E5", "rasp_check_debugger_get_task_allow"),
-    0x3D04C: ("E6", "rasp_dyld_addimage_injected_thread_check"),
-    0x13F2D4: ("E7", "rasp_scan_memory_signatures"),
-    0x1949C: ("E8", "rasp_check_dobby_symbols"),
-    0x39B70: ("E10", "rasp_check_avcapture_imp_swizzle"),
-    0x3A8EC: ("E11", "rasp_check_avcapture_imp_inline_hook"),
-    0x4B9D8: ("F9", "rasp_check_vpn_proxy"),
+DETECTOR_IDS = {   # name -> inventory id   return value logged on every call
+    "rasp_check_jb_paths_svc_access_a": "JB-01",
+    "rasp_check_jb_paths_svc_access_b": "JB-02",
+    "rasp_check_jb_symlinks_lstat": "JB-03",
+    "rasp_check_jb_rootfs_md0": "JB-04",
+    "rasp_check_jb_rootfs_not_apfs": "JB-05",
+    "rasp_check_jb_rootfs_not_sealed_snapshot": "JB-06",
+    "rasp_check_jb_multiple_root_mounts": "JB-07",
+    "rasp_check_jb_var_jb": "JB-08",
+    "rasp_check_stub_disabled": "JB-09",
+    "rasp_check_jb_dopamine_jbserver_xpc": "JB-10",
+    "rasp_check_jb_preboot_layout_raw": "JB-11",
+    "rasp_check_amfi_sysctl_oid_consistency": "JB-12",
+    "rasp_check_bundle_owner_root": "JB-13",
+    "rasp_check_localhost_port_bind": "JB-14",
+    "rasp_check_jb_tweak_service_timing": "JB-15",
+    "rasp_check_emulator": "EMU",
+    "rasp_check_vm_preboot_layout_raw": "EMU-01",
+    "rasp_check_vphone_hw_sysctl_raw": "EMU-06",
+    "rasp_check_apticket_factorydata": "EMU-07",
+    "rasp_check_vm_iokit_registry": "EMU-08",
+    "rasp_check_devmode_sysctl": "DEV-01",
+    "rasp_check_devmode_raw_syscall": "DEV-02",
+    "rasp_check_code_integrity": "INT-01",
+    "rasp_check_macho_header_integrity": "INT-02",
+    "rasp_check_main_exe_cryptid": "INT-03",
+    "rasp_hash_bundle_resources": "INT-04",
+    "rasp_check_bundle_file_hash_block": "INT-04b",
+    "rasp_check_bundle_image_text_hash": "INT-05",
+    "rasp_first_run_image_section_check": "INT-06",
+    "rasp_check_env_metrics": "ENV-01",
+    "rasp_check_debugger_p_traced": "E1",
+    "rasp_check_debugger_hw_breakpoints": "E2",
+    "rasp_check_debugger_dyld_notifier_brk": "E3",
+    "rasp_check_debugger_get_task_allow": "E5",
+    "rasp_dyld_addimage_injected_thread_check": "E6",
+    "rasp_scan_memory_signatures": "E7",
+    "rasp_check_dobby_symbols": "E8",
+    "rasp_check_avcapture_imp_swizzle": "E10",
+    "rasp_check_avcapture_imp_inline_hook": "E11",
+    "rasp_check_vpn_proxy": "F9",
 }
+DETECTORS = {S(n): (i, n) for n, i in DETECTOR_IDS.items() if BI.has_sym(n)}   # addr -> (id, name)
 VOID_DETS = {"JB-01", "JB-02", "JB-03", "ENV-01", "EMU", "E5", "E7", "EMU-08", "INT-05", "E6", "E10", "E11"}   # void: result via flags/events only
 INVERTED_DETS = {"INT-03"}   # returns 1 = OK (encrypted); 0 = hit
 PTR_DETS = {"INT-04", "INT-04b"}
-API_SETTERS = {0x1432B8: "debugger", 0x143390: "emulator", 0x143460: "unencrypted", 0x143534: "jailbreak",
-               0x143608: "devmode", 0x1436DC: "jailbreak_summary", 0x1437B0: "hooking", 0x143880: "env_anomaly"}
+API_SETTERS = {S("rasp_api_set_" + n): n for n in ("debugger", "emulator", "unencrypted", "jailbreak", "devmode",
+                                                 "jailbreak_summary", "hooking", "env_anomaly")}
 FLAG_CODES = [(0x2A0, 750), (0x40, 752), (0x100, 751), (0x02, 754), (0x10, 773), (0x0C, 761),
               (0x400, 796), (0x800, 797), (0x1000, 798), (0x2000, 799), (0x4000, 4096)]
 
@@ -89,16 +96,14 @@ FLAG_CODES = [(0x2A0, 750), (0x40, 752), (0x100, 751), (0x02, 754), (0x10, 773),
 def static_material():
     """Decrypted __content1 (real string pool) + decoded __content7/__content8 ObjC names (static decryptors)."""
     os.makedirs(CACHE, exist_ok=True)
-    f = os.path.join(CACHE, "static.json")
+    f = os.path.join(CACHE, "static_%s.json" % BI.sha256[:12])
     if os.path.exists(f):
         return json.load(open(f))
     import static_decrypt as sd
     raw = open(BIN, "rb").read()
-    m = sd.MachO(raw); vs = m.vsections()
-    k_pool = bytes.fromhex("3d280019ee426ca447f634377a118644")   # WB_AES_dec(0x1BCB08)
-    k_name = bytes.fromhex("4b7f9173f3e3247d9bee20455450d2be")   # WB_AES_dec(0x1BCAF8)
-    base0, _ = m.section("__DATA0", "__content0")
-    nonce8 = m.read(base0 + 4, 8)
+    m = sd.MachO(raw); _, nonce8, vs = m.vtable()
+    k_pool = BI.keys["string_pool"]   # WB-1(blobs["string_pool"])
+    k_name = BI.keys["objc_names"]    # WB-1(blobs["objc_names"])
     _, a1, n1 = vs["__content1"]
     pool = sd.ctr(k_pool, nonce8, 1).update(m.read(a1, n1))
     out = {"pool_va": vs["__content2"][1], "pool": pool.hex(), "names": {}}
@@ -147,6 +152,10 @@ class Bench:
             return orig_crash(msg, exc)
         emu.crash = crash
         self.crash_ctx = None
+        self.root_path = ROOT
+        if self.env.real_av:
+            import realav
+            self.realav = realav.Mapped(self)
         self._setup_paths()
         self._setup_fs_guard()
         self._setup_images()
@@ -268,6 +277,8 @@ class Bench:
             imgs.append((m.macho_info.image_header, m.path.replace(ROOT, "") if m.path.startswith(ROOT) else "/usr/lib/" + m.name,
                          m.base - m.macho_info.image_base))
         imgs += [(h, p, s) for (h, p, s) in self.env.extra_images(self)]
+        if self.env.real_av:
+            imgs += self.realav.image_list()
         self.images = imgs
         arr = emu.create_buffer(0x18 * (len(imgs) + 8))
         for k, (h, p, s) in enumerate(imgs):
@@ -308,8 +319,9 @@ class Bench:
 
     def _setup_base_hooks(self):
         emu, B, env = self.emu, self.B, self.env
-        def excl(uc, a, s, u): uc.reg_write(UC_ARM64_REG_X10, 1)   # anti-emulation exclusive monitor probe
-        emu.add_hook(B + 0x8AF14, excl)
+        status = UC_ARM64_REG_X0 + BI.val("excl_status_reg")
+        def excl(uc, a, s, u): uc.reg_write(status, 1)   # anti-emulation exclusive monitor probe
+        emu.add_hook(B + S("excl_monitor_probe"), excl)
         fake = {}
         def my_dlopen(uc, a, s, u):
             try:
@@ -337,7 +349,7 @@ class Bench:
             if r: self.stubname.setdefault(r, n)
             if n.startswith("Dobby") or self.verbose: self.ev("dlsym", name=n, ret=hex(r))
             emu.set_retval(r)
-        for slot, fn in ((0x1B43D8, my_dlopen), (0x1B43E0, my_dlsym)):
+        for slot, fn in ((BI.got_slot("dlopen"), my_dlopen), (BI.got_slot("dlsym"), my_dlsym)):
             t = emu.create_buffer(8); emu.write_u32(t, 0xD65F03C0)
             emu.add_hook(t, fn); emu.write_u64(B + slot, t)
         # libc dlsym too (used at runtime by detectors, e.g. Dobby / bootstrap_look_up / xpc)
@@ -371,7 +383,7 @@ class Bench:
         fw_name = emu.create_const_string(self.fw_path); exe_name = emu.create_const_string(self.exe_path)
         def my_dladdr(*a):
             addr, info = emu.get_arg(0), emu.get_arg(1)
-            if B <= addr < B + 0xD30000:
+            if B <= addr < B + IMAGE_END:
                 emu.write_u64(info, fw_name); emu.write_u64(info + 8, B); emu.write_u64(info + 16, 0); emu.write_u64(info + 24, 0)
                 return 1
             if self.main_hdr <= addr < self.main_hdr + 0x4000:
@@ -382,6 +394,11 @@ class Bench:
                     emu.write_u64(info, emu.create_const_string(m.path.replace(ROOT, ""))); emu.write_u64(info + 8, m.macho_info.image_header)
                     emu.write_u64(info + 16, 0); emu.write_u64(info + 24, 0)
                     return 1
+            own = self.realav.owner(addr) if self.env.real_av else None
+            if own:
+                emu.write_u64(info, emu.create_const_string(own[0])); emu.write_u64(info + 8, own[1])
+                emu.write_u64(info + 16, 0); emu.write_u64(info + 24, 0)
+                return 1
             return 0
         self.intercept("_dladdr", my_dladdr)
         def copy_class_names(*a):
@@ -389,7 +406,8 @@ class Bench:
             outc = emu.get_arg(1)
             names = []
             if nm.endswith("ios_runtime") and "ios_runtime.framework" in nm:
-                for p in range(B + 0x1BA190, B + 0x1BA1E8, 8):
+                ca, cn = BI.section("__DATA,__objc_classlist")
+                for p in range(B + ca, B + ca + cn, 8):
                     c = emu.read_u64(p); ro = emu.read_u64(c + 32) & ~7
                     names.append(emu.read_u64(ro + 0x18))
             self.ev("objc_copyClassNamesForImage", image=nm, n=len(names)) if self.verbose else None
@@ -401,7 +419,7 @@ class Bench:
             return arr
         self.intercept("_objc_copyClassNamesForImage", copy_class_names)
         self.intercept("_dyld_image_header_containing_address",
-                            lambda *a: B if B <= emu.get_arg(0) < B + 0xD30000 else 0)
+                            lambda *a: B if B <= emu.get_arg(0) < B + IMAGE_END else 0)
 
     def intercept(self, name, fn):
         """Install fn as the implementation of symbol `name` (replaces Chomper's built-in hook if present)."""
@@ -446,7 +464,8 @@ class Bench:
 
     # ---- controlled VM map for vm_region_64 / vm_read_overwrite (E7)
     def vm_regions(self):
-        regs = [(self.main_hdr, 0x4000, 5), (self.B, 0x19C000, 5)]
+        sa, sn = BI.section("__TEXT,__stubs")
+        regs = [(self.main_hdr, 0x4000, 5), (self.B, (sa + sn + 0x3FFF) & ~0x3FFF, 5)]   # r-x up to the end of __stubs
         sysb = min(m.base for m in self.emu.modules if m is not self.mod)
         regs.append((sysb, 0x1000, 5))   # shared-cache text mapping starts with the cache header
         regs += [(a, n, 5) for (a, n) in self.env_regions]
@@ -531,7 +550,7 @@ class Bench:
                     err, val = r
                     nz = emu.uc.reg_read(UC_ARM64_REG_NZCV)
                     pc = emu.uc.reg_read(UC_ARM64_REG_PC)
-                    if err and not (bench.B <= pc < bench.B + 0xD30000):
+                    if err and not (bench.B <= pc < bench.B + IMAGE_END):
                         # libc wrapper: chomper semantics (cerror path is not usable in chomper)
                         emu.os.set_errno(err)
                         emu.uc.reg_write(UC_ARM64_REG_X0, 0xFFFFFFFFFFFFFFFF); emu.uc.reg_write(UC_ARM64_REG_NZCV, nz & ~(1 << 29))
@@ -550,7 +569,7 @@ class Bench:
 
     def pc_owner(self):
         lr = self.emu.uc.reg_read(UC_ARM64_REG_PC)
-        return "rt+%#x" % (lr - self.B) if self.B <= lr < self.B + 0xD30000 else "libc"
+        return "rt+%#x" % (lr - self.B) if self.B <= lr < self.B + IMAGE_END else "libc"
 
     def vpath_exists(self, p):
         """Virtual FS decision: True/False, or None = fall back to the rootfs."""
@@ -749,18 +768,23 @@ class Bench:
                 self.det_calls.setdefault(did, []).append((self.phase, r))
                 self.ev("det", id=did, fn=name, ret=hex(r) if r < 2**63 else hex(r))
             self.hook_ret(B + off, ent, ret)
-        for off, nm in ((0x60FFC, "+[ckHZ load] (network hooks)"), (0x62F6C, "+[m2ldv load] (WKWebView)"), (0x65954, "+[lR4R load] (NSURLConnection)"),
-                        (0x191074, "rasp_telemetry_init"), (0x5E9B0, "net_support_policy_load"), (0x7AAA0, "dp_rebind_symbols_all_images"),
-                        (0x53B98, "net_policyA_check"), (0x5CAE0, "net_policyB_check"), (0x52960, "net_tls_probe"), (0x7CF6C, "net_report")):
-            emu.add_hook(B + off, lambda uc, a, s, u, nm=nm: self.ev("net", fn=nm) if (self.env.net_trace or self.verbose) else None)
-        emu.add_hook(B + 0x366F4, lambda uc, a, s, u: self.ev("F1_secure_capturePhoto", delegate=hex(emu.get_arg(3))))
-        emu.add_hook(B + 0x3DFB0, lambda uc, a, s, u: self.ev("F1_proxy_imp_entered"))
-        self.hook_ret(B + 0x21C44, lambda: {"x": [emu.get_arg(i) for i in range(3)]},
+        for sym, nm in (("+[ckHZ7l5jOEM6SL3ZAN load]", "+[ckHZ load] (network hooks)"),
+                        ("+[m2ldvCdrE5YiA1RV9aH2LXr load]", "+[m2ldv load] (WKWebView)"),
+                        ("+[lR4RIvpUMpy5TaVsbOoglz10xfUpJE load]", "+[lR4R load] (NSURLConnection)"),
+                        ("rasp_telemetry_init", "rasp_telemetry_init"), ("rasp_net_load_support_policy", "net_support_policy_load"),
+                        ("dp_rebind_symbols_all_images", "dp_rebind_symbols_all_images"),
+                        ("rasp_net_policyA_check_host", "net_policyA_check"), ("rasp_net_policyB_check_host", "net_policyB_check"),
+                        ("rasp_net_resolve_and_probe_thread", "net_tls_probe"), ("rasp_net_report_event", "net_report")):
+            if BI.has_sym(sym):
+                emu.add_hook(B + S(sym), lambda uc, a, s, u, nm=nm: self.ev("net", fn=nm) if (self.env.net_trace or self.verbose) else None)
+        emu.add_hook(B + S("rasp_swizzled_capturePhoto"), lambda uc, a, s, u: self.ev("F1_secure_capturePhoto", delegate=hex(emu.get_arg(3))))
+        emu.add_hook(B + S("rasp_photo_proxy_forwardInvocation"), lambda uc, a, s, u: self.ev("F1_proxy_imp_entered"))
+        self.hook_ret(B + S("rasp_jpeg_icc_profile_verify"), lambda: {"x": [emu.get_arg(i) for i in range(3)]},
                       lambda ctx: self.ev("F1_icc_check", args=[hex(v) for v in ctx["x"]], ret=hex(emu.uc.reg_read(UC_ARM64_REG_X0) & 0xFFFFFFFF)))
         for off, nm in API_SETTERS.items():
             emu.add_hook(B + off, lambda uc, a, s, u, nm=nm: self.ev("api_set", what=nm, args=[hex(emu.get_arg(i)) for i in range(2)]))
         # event construction
-        emu.add_hook(B + 0x1463A0, lambda uc, a, s, u: self.ev("evt_build_simple", evt=emu.get_arg(0), args=[hex(emu.get_arg(i)) for i in range(1, 4)]))
+        emu.add_hook(B + S("rasp_evt_build_simple"), lambda uc, a, s, u: self.ev("evt_build_simple", evt=emu.get_arg(0), args=[hex(emu.get_arg(i)) for i in range(1, 4)]))
         self.evt_objs = {}; self.last_evt = []
         def put_tag(uc, a, s, u):
             self.evt_objs.setdefault(emu.get_arg(0), []).append(emu.get_arg(1) & 0xFFFF)
@@ -770,9 +794,9 @@ class Bench:
         def serialize(uc, a, s, u):
             self.last_evt = self.evt_objs.pop(emu.get_arg(0), [])
             self.ev("evt_serialize", content=self.last_evt)
-        emu.add_hook(B + 0x146680, put_tag)
-        emu.add_hook(B + 0x146E0C, put_val)
-        emu.add_hook(B + 0x146A58, serialize)
+        emu.add_hook(B + S("rasp_evt_put_tag"), put_tag)
+        emu.add_hook(B + S("rasp_evt_put_value"), put_val)
+        emu.add_hook(B + S("rasp_evt_serialize"), serialize)
         # reports
         def rep_ent():
             fl = emu.read_u32(B + G_THREAT_FLAGS)
@@ -781,22 +805,22 @@ class Bench:
             r = emu.uc.reg_read(UC_ARM64_REG_X0)
             code = next((c for m, c in FLAG_CODES if ctx["flags"] & m), None)
             self.ev("report_threat", flags_in=hex(ctx["flags"]), code=code, enforce=ctx["enforce"], evt=self.last_evt)
-        self.hook_ret(B + 0x7D5A0, rep_ent, rep_ret)
-        emu.add_hook(B + 0x7D2B4, lambda uc, a, s, u: self.ev("report_threat_code", args=[hex(emu.get_arg(i)) for i in range(3)], evt=self.last_evt))
+        self.hook_ret(B + S("rasp_report_threat"), rep_ent, rep_ret)
+        emu.add_hook(B + S("rasp_report_threat_code"), lambda uc, a, s, u: self.ev("report_threat_code", args=[hex(emu.get_arg(i)) for i in range(3)], evt=self.last_evt))
         def sink(kind):
             def f(uc, a, s, u):
                 self.ev("report_sink", sink=kind, args=[hex(emu.get_arg(i)) for i in range(3)])
                 return 0
             return f
-        emu.add_interceptor(B + 0x195200, sink("enforce"))
-        emu.add_interceptor(B + 0x193E90, sink("observe"))
+        emu.add_interceptor(B + S("rasp_report_sink_enforce"), sink("enforce"))
+        emu.add_interceptor(B + S("rasp_report_sink_observe"), sink("observe"))
         def block(uc, a, s, u):
             self.ev("REACT_block_screen", last_error=emu.read_u32(B + G_LAST_ERROR)); return 0
         def wipe(uc, a, s, u):
             self.ev("REACT_wipe_container", stubbed=True, last_error=emu.read_u32(B + G_LAST_ERROR)); return 0
-        emu.add_interceptor(B + 0x2E0F0, block)
-        emu.add_interceptor(B + 0x140640, wipe)
-        emu.add_hook(B + 0x1475B0, lambda uc, a, s, u: self.ev("evt_seal"))
+        emu.add_interceptor(B + S("rasp_react_show_block_screen"), block)
+        emu.add_interceptor(B + S("rasp_react_wipe_app_container"), wipe)
+        emu.add_hook(B + S("rasp_evt_seal"), lambda uc, a, s, u: self.ev("evt_seal"))
         # global writes
         watch = {G_THREAT_FLAGS: ("g_rasp_threat_flags", 4), G_API_BITS: ("g_rasp_api_state_bits", 8),
                  G_LAST_ERROR: ("g_rasp_last_error_code", 4), G_MONITOR_ENABLED: ("g_rasp_monitor_enabled", 1)}
@@ -811,18 +835,19 @@ class Bench:
                     if new != old:
                         pc = uc.reg_read(UC_ARM64_REG_PC) - B
                         self.ev("write", var=n, old=hex(old), new=hex(new), pc=hex(pc))
-        emu.uc.hook_add(UC_HOOK_MEM_WRITE, mw, begin=B + 0x1BCAD8, end=B + 0x1BF8E0)
+        lo = min(watch); hi = max(g + sz for g, (n, sz) in watch.items())
+        emu.uc.hook_add(UC_HOOK_MEM_WRITE, mw, begin=B + lo, end=B + hi)
         # cntpct (timing side channel) -> virtual clock
         def cnt(uc, a, s, u):
             self.vclock += 3
             return self.vclock
-        emu.add_interceptor(B + 0x23F9C, cnt)
+        emu.add_interceptor(B + S("rasp_timestamp"), cnt)
         def ver_at_least(uc, a, s, u):
             want = (emu.get_arg(1), emu.get_arg(2), emu.get_arg(3))
             r = int(tuple(self.env.ios_ver) >= want)
             self.ev("isPlatformVersionAtLeast", want=want, ret=r) if self.verbose else None
             return r
-        emu.add_interceptor(B + 0x8008, ver_at_least)
+        emu.add_interceptor(B + S("dp_isPlatformVersionAtLeast"), ver_at_least)
         for sc in self.env.post_instrument:
             sc(self)
 
@@ -885,7 +910,8 @@ class Bench:
         for i, w in enumerate((0xF9400810, 0xF9400400, 0x8B100000, 0xD65F03C0)):   # ldr x16,[x0,#16]; ldr x0,[x0,#8]; add x0,x0,x16; ret
             emu.write_u32(stub + 4 * i, w)
         tls = emu.create_buffer(0x100); emu.write_bytes(tls, b"\0" * 0x100)
-        for d in range(B + 0x1BCDB0, B + 0x1BCDE0, 0x18):
+        ta, tn = BI.section("__DATA,__thread_vars")
+        for d in range(B + ta, B + ta + tn, 0x18):
             emu.write_u64(d, stub); emu.write_u64(d + 8, tls)
         print("fixup: TLV descriptors -> static TLS block")
 
@@ -898,15 +924,17 @@ class Bench:
                 if y.name.startswith(("_OBJC_CLASS_$_", "_OBJC_METACLASS_$_")): classes.add(y.address)
         nso = emu.find_symbol("_OBJC_CLASS_$_NSObject").address
         nsom = emu.find_symbol("_OBJC_METACLASS_$_NSObject").address
-        ours = lambda p: B <= p < B + 0xD30000
-        for p in range(B + 0x1BA190, B + 0x1BA1E8, 8):
+        ours = lambda p: B <= p < B + IMAGE_END
+        ca, cn = BI.section("__DATA,__objc_classlist")
+        for p in range(B + ca, B + ca + cn, 8):
             c = emu.read_u64(p); sup = emu.read_u64(c + 8)
             if not (sup in classes or ours(sup)):
                 meta = emu.read_u64(c)
                 emu.write_u64(c + 8, nso); emu.write_u64(meta + 8, nsom)
                 print("fixup: class %#x: unresolved superclass %#x -> NSObject" % (c - B, sup))
         n = 0
-        for p in range(B + 0x1BC3E0, B + 0x1BC578, 8):
+        ra, rn = BI.section("__DATA,__objc_classrefs")
+        for p in range(B + ra, B + ra + rn, 8):
             c = emu.read_u64(p)
             if c and not (c in classes or ours(c)):
                 emu.write_u64(p, 0); n += 1
@@ -914,15 +942,20 @@ class Bench:
 
     def boot(self):
         for i in range(3):
-            self.call("bootstrap%d" % i, 0x848C4, 0x40)
-            if self.emu.read_u8(self.B + 0x1BCEF8): break
+            self.call("bootstrap%d" % i, S("dp_bootstrap_lazy_init"), 0x40)
+            if self.emu.read_u8(self.B + G("g_bootstrap_done")): break
         self.phase = "fixups"
         self.static_fixups(); self.tlv_fixup(); self.objc_class_fixup()
         for sc in self.env.pre_objc: sc(self)
         self.emu.ios_os.init_objc(self.mod)
         print("fixup: objc map_images/load_images for ios_runtime")
         import fakes
-        self.av = fakes.AVFake(self); self.av.install()
+        if self.env.real_av:
+            import realav
+            self.av = realav.RealAV(self)
+        else:
+            self.av = fakes.AVFake(self)
+        self.av.install()
         if self.env.osversion_post_boot:
             self.env.sysctl["kern.osversion"] = self.env.osversion_post_boot
             self.env.sysctl["kern.osproductversion"] = ".".join(map(str, self.env.ios_ver))

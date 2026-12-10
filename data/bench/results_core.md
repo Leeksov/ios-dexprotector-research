@@ -72,4 +72,32 @@ reactions seen at the stubbed reaction functions (`last_error` in parentheses); 
 | av_inline_ios16 | - | 0x2000 | 0x80 | 799 | - | 80 | fast_tick0:enforce, fast_tick1:enforce, fast_tick2:enforce | wipe_container(799)@fast_tick0, wipe_container(799)@fast_tick1, wipe_container(799)@fast_tick2 | E11 / 0x2000 / 799 / 80 / seal + wipe | yes: on a '20' build E11 enforces: 0x2000/799, evt 80, seal + wipe (process stops after the reaction: emulation ends with a crash in the stubbed UI/exit path) |
 
 
+## Camera on the real AVFCapture classes
+
+Same columns. The `rav_*` scenarios run E10, E11 and CAM-1 against the real
+AVCapture classes of an iOS 17.2.1 arm64e device build (`tools/bench/realav.py`,
+overlay from `$DP_ROOTFS_EXTRA`): real class names, superclass chain, selectors,
+type encodings and IMP addresses and bytes; class objects registered in the rootfs
+libobjc; AVFCapture code never executed; the original
+`capturePhotoWithSettings:delegate:` redirected to a routine that calls the
+delegate with a subclass of the real `AVCapturePhoto` carrying the test JPEG.
+Details in [docs/11-test-bench.md](../../docs/11-test-bench.md#real-avfoundation).
+
+| scenario | detector hits | flag bits | API bits | codes | explicit-code reports | event ids | reports (phase:mode) | reaction | expected (det / flag / code / evt / reaction) | match? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rav_clean | - | 0x0 | 0x0 | - | - | - | - | - | - / 0 / - / - / none | yes: real classes, real IMPs, snapshot taken by InitFunc_1, no flags or reports; the real arm64e prologues (PACIBSP) do not match the E11 trampoline patterns |
+| rav_swizzle | - | 0x4000 | 0x80 | 4096 | - | 54 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E10 / 0x1000 / 798 / 54 (sub 0) / seal + wipe | same as av_swizzle: evt 54, report-only 0x4000/4096 on the '18' build |
+| rav_swizzle_cls | - | 0x4000 | 0x80 | 4096 | - | 68 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E10 / 0x1000 / 798 / 68 / seal + wipe | new (not reachable with the fake classes): a monitored class method (+jpegStillImageNSDataRepresentation:, id 68) is snapshotted only on the real class; swizzling it gives evt 68, 0x4000/4096 |
+| rav_swizzle_unmonitored | - | 0x0 | 0x0 | - | - | - | - | - | - / 0 / - / - / none | yes: a method outside the 17-entry table (+[AVCaptureVideoPreviewLayer layerWithSession:]) is not checked |
+| rav_swizzle_calayer | - | 0x4000 | 0x80 | 4096 | - | 64 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E10 / 0x1000 / 798 / 64 / seal + wipe | new: entry 64 (-addSublayer:) resolves to the inherited -[CALayer addSublayer:], so swizzling CALayer itself raises the AVCapture event 64 |
+| rav_inline | - | 0x4000 | 0x80 | 4096 | - | 80 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E11 / 0x2000 / 799 / 80 (sub 1) / seal + wipe | same as av_inline: LDR X16,#8 / BR X16 over the real prologue of -[AVCaptureVideoDataOutput setSampleBufferDelegate:queue:] -> evt 80, raised from E11 |
+| rav_inline_adrp | - | 0x4000 | 0x80 | 4096 | - | 54 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E11 / 0x2000 / 799 / 54 (sub 1) / seal + wipe | yes: ADRP X16 / ADD X16 / BR X16 over -[AVCaptureSession startRunning] -> evt 54 raised from E11 (the event id is the method slot, not the detector) |
+| rav_swizzle_photo | - | 0x4000 | 0x80 | 4096 | - | 69 | fast_tick0:observe, fast_tick1:observe, fast_tick2:observe | - | E10 / 0x1000 / 798 / 69 / seal + wipe | same as av_swizzle_photo: only the protector's own IMP is whitelisted (evt 69) |
+| rav_photo_clean | - | 0x0 | 0x0 | - | - | - | - | - | F1 / 0 / - / - / none (ICC result 0x10xx) | same as photo_clean: real AVCapturePhotoOutput swizzled at init; the call reaches the original IMP with the ForwardingProxy_C delegate; ICC result 0x1000, no report |
+| rav_photo_noicc | - | 0x4000 | 0x80 | 4096 | - | 66 | photo_capture:observe | - | F1 / 0x4000 / 4096 / 66 + code / report | same as photo_noicc: ICC result 0x2000 -> 0x4000/4096, evt 66 (+v8192), observe; delegate still called |
+| rav_photo_badicc | - | 0x0 | 0x0 | - | - | - | - | - | F1 / 0x4000 / 4096 / 66 + code / report | same as photo_badicc: NOT detected (ICC result 0x1000) |
+| rav_photo_notjpeg | - | 0x4000 | 0x80 | 4096 | - | 66 | photo_capture:observe | - | F1 / 0x4000 / 4096 / 66 + code / report | same as photo_notjpeg: result 0x5001 -> 0x4000/4096, evt 66 (+v20481) |
+| rav_swizzle_ios16 | - | 0x1000 | 0x80 | 798 | - | 54 | fast_tick0:enforce, fast_tick1:enforce, fast_tick2:enforce | wipe_container(798)@fast_tick0, wipe_container(798)@fast_tick1, wipe_container(798)@fast_tick2 | E10 / 0x1000 / 798 / 54 / seal + wipe | same as av_swizzle_ios16: 0x1000/798, evt 54, seal + wipe (process stops after the reaction: emulation ends with a crash in the stubbed UI/exit path) |
+| rav_inline_ios16 | - | 0x2000 | 0x80 | 799 | - | 80 | fast_tick0:enforce, fast_tick1:enforce, fast_tick2:enforce | wipe_container(799)@fast_tick0, wipe_container(799)@fast_tick1, wipe_container(799)@fast_tick2 | E11 / 0x2000 / 799 / 80 / seal + wipe | same as av_inline_ios16: 0x2000/799, evt 80, seal + wipe (process stops after the reaction: emulation ends with a crash in the stubbed UI/exit path) |
+
 See [docs/11-test-bench.md](../../docs/11-test-bench.md) for how the bench works and [docs/05-detections.md](../../docs/05-detections.md) for the corrected inventory.

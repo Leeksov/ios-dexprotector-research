@@ -153,6 +153,41 @@ EXPECT.update({
 })
 
 
+# camera scenarios on the real AVFCapture classes (realav.py, iOS 17.2.1 device build)
+EXPECT.update({
+    "rav_clean": ("-", "0", "-", "-", "none"),
+    "rav_swizzle": ("E10", "0x1000", "798", "54 (sub 0)", "seal + wipe"),
+    "rav_swizzle_cls": ("E10", "0x1000", "798", "68", "seal + wipe"),
+    "rav_swizzle_unmonitored": ("-", "0", "-", "-", "none"),
+    "rav_swizzle_calayer": ("E10", "0x1000", "798", "64", "seal + wipe"),
+    "rav_inline": ("E11", "0x2000", "799", "80 (sub 1)", "seal + wipe"),
+    "rav_inline_adrp": ("E11", "0x2000", "799", "54 (sub 1)", "seal + wipe"),
+    "rav_swizzle_photo": ("E10", "0x1000", "798", "69", "seal + wipe"),
+    "rav_photo_clean": ("F1", "0", "-", "-", "none (ICC result 0x10xx)"),
+    "rav_photo_noicc": ("F1", "0x4000", "4096", "66 + code", "report"),
+    "rav_photo_badicc": ("F1", "0x4000", "4096", "66 + code", "report"),
+    "rav_photo_notjpeg": ("F1", "0x4000", "4096", "66 + code", "report"),
+    "rav_swizzle_ios16": ("E10", "0x1000", "798", "54", "seal + wipe"),
+    "rav_inline_ios16": ("E11", "0x2000", "799", "80", "seal + wipe"),
+})
+VERDICT.update({
+    "rav_clean": "yes: real classes, real IMPs, snapshot taken by InitFunc_1, no flags or reports; the real arm64e prologues (PACIBSP) do not match the E11 trampoline patterns",
+    "rav_swizzle": "same as av_swizzle: evt 54, report-only 0x4000/4096 on the '18' build",
+    "rav_swizzle_cls": "new (not reachable with the fake classes): a monitored class method (+jpegStillImageNSDataRepresentation:, id 68) is snapshotted only on the real class; swizzling it gives evt 68, 0x4000/4096",
+    "rav_swizzle_unmonitored": "yes: a method outside the 17-entry table (+[AVCaptureVideoPreviewLayer layerWithSession:]) is not checked",
+    "rav_swizzle_calayer": "new: entry 64 (-addSublayer:) resolves to the inherited -[CALayer addSublayer:], so swizzling CALayer itself raises the AVCapture event 64",
+    "rav_inline": "same as av_inline: LDR X16,#8 / BR X16 over the real prologue of -[AVCaptureVideoDataOutput setSampleBufferDelegate:queue:] -> evt 80, raised from E11",
+    "rav_inline_adrp": "yes: ADRP X16 / ADD X16 / BR X16 over -[AVCaptureSession startRunning] -> evt 54 raised from E11 (the event id is the method slot, not the detector)",
+    "rav_swizzle_photo": "same as av_swizzle_photo: only the protector's own IMP is whitelisted (evt 69)",
+    "rav_photo_clean": "same as photo_clean: real AVCapturePhotoOutput swizzled at init; the call reaches the original IMP with the ForwardingProxy_C delegate; ICC result 0x1000, no report",
+    "rav_photo_noicc": "same as photo_noicc: ICC result 0x2000 -> 0x4000/4096, evt 66 (+v8192), observe; delegate still called",
+    "rav_photo_badicc": "same as photo_badicc: NOT detected (ICC result 0x1000)",
+    "rav_photo_notjpeg": "same as photo_notjpeg: result 0x5001 -> 0x4000/4096, evt 66 (+v20481)",
+    "rav_swizzle_ios16": "same as av_swizzle_ios16: 0x1000/798, evt 54, seal + wipe",
+    "rav_inline_ios16": "same as av_inline_ios16: 0x2000/799, evt 80, seal + wipe",
+})
+
+
 def fmt_s(s):
     flags = set(); codes = []; evts = []
     for r in s["reports"]:

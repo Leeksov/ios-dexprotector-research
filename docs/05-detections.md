@@ -162,9 +162,9 @@ Frida/Substrate strings, URL-scheme probes, provisioning-profile / team-id check
 
 | Id | Function | Technique | Reaction |
 |---|---|---|---|
-| E10 | `0x36B2C` / `0x39B70` | snapshot of class ptr / selector / IMP for AVCaptureSession, VideoPreviewLayer, StillImageOutput, PhotoOutput, VideoDataOutput, MetadataOutput; any change ⇒ evt 54–83 | iOS 16: 798 + wipe; else 4096 report |
-| E11 | `0x3A8EC` | same methods start with `ADRP/ADD/LDR X16|X17,#8` + `BR X16|X17` | iOS 16: 799 + wipe; else report |
-| CAM-1 | `0x3ED84` → `0x21C44` | every captured photo: JPEG + ICC_PROFILE validation (no ICC → 0x2000, not JPEG → 0x5001) | 4096 report, evt 66 (delegate still called) |
+| E10 | `0x36B2C` / `0x39B70` | snapshot of class ptr / selector / IMP for 17 entries on AVCaptureSession, VideoPreviewLayer, StillImageOutput, PhotoOutput, VideoDataOutput, MetadataOutput (lookup via `class_getInstanceMethod` / `class_getClassMethod`, so inherited IMPs count); any change ⇒ evt with the entry's id (54–83). On the real iOS 17.2.1 AVFCapture classes 9 entries hold AVFCapture IMPs, entry 64 (`-addSublayer:`) holds the inherited `-[CALayer addSublayer:]` (a CALayer swizzle trips it), entry 69 is the protector's own whitelisted IMP and 6 entries are nil and never checked (`-step:` and five delegate-protocol selectors) | iOS 16: 798 + wipe; else 4096 report |
+| E11 | `0x3A8EC` | same entries start with `ADRP/ADD/LDR X16|X17,#8` + `BR X16|X17`; reported under the entry's id (bench: evt 80 and evt 54 over real AVFCapture prologues); unmodified arm64e prologues (`PACIBSP`) pass | iOS 16: 799 + wipe; else report |
+| CAM-1 | `0x3ED84` → `0x21C44` | `-[AVCapturePhotoOutput capturePhotoWithSettings:delegate:]` swizzled at init; the delegate is wrapped in ForwardingProxy_C and every captured photo gets JPEG + ICC_PROFILE validation (no ICC → 0x2000, not JPEG → 0x5001, corrupted ICC tag data passes as 0x1000). Same results on the real AVFCapture class as on the fake one | 4096 report, evt 66 (delegate still called) |
 | - | `dp_patch_target_image` | forces `FaceTecSDK.framework`'s `malloc` imports back to libSystem `malloc` | plumbing |
 
 ## Network module (present, disabled in this build)
