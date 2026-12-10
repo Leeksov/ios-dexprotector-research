@@ -70,7 +70,10 @@ copy (`cryptid 0`), for example one dumped from a device you own with
 binaries, because it hashes the plaintext `__text` of every image in the bundle.
 
 Other versions of the app ship other DexProtector builds; addresses, salts,
-keys and table offsets in this repository will differ.
+keys and table offsets in this repository will differ. `tools/locate/locate.py`
+finds them in another build from structural anchors and cryptographic checks,
+and `tools/pipeline.py` runs the whole static analysis on it (see
+[13](docs/13-tooling-and-workflow.md#porting-to-another-build)).
 
 ## Main findings
 
@@ -117,9 +120,9 @@ Full inventory: [docs/05-detections.md](docs/05-detections.md).
 
 ```
 docs/       write-up, 13 chapters
-tools/      ida/  emu/  decrypt/  whitebox/  netcfg/  bench/
-data/       decrypted sections, maps (GOT, strings, ObjC, syscalls, white-box keys),
-            IDB patch log, bench results
+tools/      locate/  ida/  emu/  decrypt/  whitebox/  netcfg/  bench/  telemetry/
+data/       build files (located addresses, names, signatures), decrypted sections, maps (GOT, strings, ObjC, syscalls, white-box keys),
+            IDB patch log, bench results, telemetry captures
 legacy/     first iteration (Hex-Rays microcode deflattener, early helpers)
 ```
 
@@ -131,12 +134,21 @@ export DP_BIN=/path/to/ios_runtime.framework/ios_runtime
 export DP_APP=/path/to/App.app
 export DP_ROOTFS=/path/to/chomper/rootfs/ios
 
+python3 tools/pipeline.py "$DP_BIN" --app "$DP_APP" --out work/run   # all static steps + summary.md
+python3 tools/pipeline.py "$DP_BIN" --app "$DP_APP" --wb             # also extract the white-box key
+python3 tools/locate/locate.py "$DP_BIN" -o work/build/build.json     # addresses of any build
+
 python3 tools/decrypt/static_decrypt.py "$DP_BIN" work/out      # sections and strings
 python3 tools/decrypt/objc_names.py     "$DP_BIN"               # ObjC names
 python3 tools/decrypt/verify_blob23.py  "$DP_BIN" "$DP_APP"     # bundle HMAC set
 python3 tools/whitebox/wb_extract.py    "$DP_BIN" data/decrypted/content9_l1.bin
 python3 tools/bench/bench.py --scenario jb_var_jb -v
 ```
+
+Each tool reads the build file that matches the binary's SHA-256: the
+committed `data/build/20261106-202612031342.json` for the analysed build, or
+one written by the locator or the pipeline into `$DP_WORK/build/`.
+`DP_BUILD=<file>` overrides the choice.
 
 The target binary and the IDA database are not included.
 
@@ -156,6 +168,7 @@ The target binary and the IDA database are not included.
 12. [Coverage audit](docs/12-coverage.md)
 13. [Tooling and workflow](docs/13-tooling-and-workflow.md)
 14. [Host app integration](docs/14-host-integration.md)
+15. [Telemetry format](docs/15-telemetry-format.md)
 
 ## Disclaimer
 

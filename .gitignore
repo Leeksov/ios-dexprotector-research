@@ -20,3 +20,6 @@ __pycache__/
 .venv/
 venv/
 *.log
+
+# per-build bench cache (static decryption material)
+tools/bench/cache/static_*.json

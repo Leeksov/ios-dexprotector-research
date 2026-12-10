@@ -2,9 +2,17 @@
 
 ## Pipeline
 
+Every tool takes its addresses from a build file written by the locator
+(`tools/locate/locate.py`). The file for the analysed build is committed as
+`data/build/20261106-202612031342.json`; for another build the locator
+produces a new one (see [Porting to another build](#porting-to-another-build)).
+
 ```mermaid
 flowchart TB
-    BIN[("ios_runtime")] --> I1
+    BIN[("ios_runtime")] --> LOC["locate/locate.py<br/>build file: addresses, keys, names"]
+    LOC -.->|build json| E1
+    LOC -.->|build json| D1
+    BIN --> I1
     subgraph IDA["IDA Pro 9.x + IDAPython + unicorn (inside IDA)"]
         I1["deflat.py / deflat2.py<br/>CFF removal"] --> I2["fold.py<br/>constant tables"]
         I2 --> I3["repair_stp.py / manual.py<br/>fixes"]
@@ -32,6 +40,9 @@ flowchart TB
 ```
 tools/
   dpenv.py          shared paths (DP_BIN, DP_APP, DP_ROOTFS, DP_WORK)
+  dpbuild.py        build file loader (DP_BUILD, or the file whose sha256 matches the binary)
+  pipeline.py       end-to-end static analysis of one build
+  locate/           locator: Mach-O parser, AArch64 xref scanner, emulation, fingerprints
   ida/              run inside IDA (set DP_TOOLS=<repo>/tools when exec()'d)
   emu/              unicorn / Chomper harnesses (lite_emu.py loads DP_BIN directly)
   decrypt/          fully static decryptors
@@ -39,6 +50,7 @@ tools/
   netcfg/           runtime-config TLV builder
   bench/            Chomper test bench
 data/
+  build/            build files (located addresses), reference names and signatures
   decrypted/        plaintext virtual sections
   maps/             GOT map, strings, ObjC names, SVC table, WB keys/matrix, cfstrings
   idb/              IDB patch log, reverted patches, rename list
@@ -62,6 +74,7 @@ export DP_ROOTFS=/path/to/chomper/rootfs/ios    # for the bench
 Static decryption (no emulation of the protector except the white-box call):
 
 ```bash
+python3 tools/pipeline.py "$DP_BIN" --app "$DP_APP" --out work/run     # all steps below, plus a summary
 python3 tools/decrypt/static_decrypt.py "$DP_BIN" work/out
 python3 tools/decrypt/objc_names.py "$DP_BIN" data/decrypted/content9_l1.bin
 python3 tools/decrypt/verify_blob23.py "$DP_BIN" "$DP_APP"
@@ -77,6 +90,7 @@ exec(open(os.environ["DP_TOOLS"] + "/ida/batch.py").read()); run("cff", apply=Tr
 exec(open(os.environ["DP_TOOLS"] + "/ida/apply_imports.py").read())
 exec(open(os.environ["DP_TOOLS"] + "/ida/apply_strings.py").read())
 exec(open(os.environ["DP_TOOLS"] + "/ida/apply_pending.py").read())
+exec(open(os.environ["DP_TOOLS"] + "/ida/apply_names.py").read())     # names from the build file
 ```
 
 Or re-apply the finished deobfuscation directly from the log:
@@ -86,6 +100,110 @@ import json, ida_bytes
 for e in json.load(open(".../data/idb/patches.json")):
     ida_bytes.patch_dword(int(e["ea"], 16), int(e["new"], 16))   # values are big-endian words
 ```
+
+## Pipeline usage
+
+```bash
+python3 tools/pipeline.py <ios_runtime> [--app App.app] [--out DIR] [--wb] [--no-emu] [--check DATA_DIR]
+```
+
+| Step | Tool | Output (under `--out`, default `$DP_WORK/pipeline/<sha256[:12]>`) |
+|---|---|---|
+| locate | `locate/locate.py` | `build/<sha256>.json` (also copied to `$DP_WORK/build/`, where `dpbuild` finds it) |
+| bootstrap | `emu/emu_boot.py` | `maps/got_map.json`, `reports/boot.json` (+ decrypted section dumps) |
+| decrypt | `decrypt/static_decrypt.py` | `decrypted/content*.{bin,txt}`, `maps/strings.tsv`, `maps/wb_unwrapped_keys.txt` |
+| ObjC names | `decrypt/objc_names.py` | `maps/objc_names.json` |
+| white-box (`--wb`, several minutes) | `whitebox/wb_extract.py` | `maps/wb_keys.json`, `maps/wb_input_matrix_M.txt` |
+| bundle HMAC (`--app`) | `decrypt/verify_blob23.py` | `reports/blob23.txt` |
+| summary | | `summary.md`, `summary.json` |
+
+The output tree mirrors `data/`. For the analysed build the pipeline compares
+every produced file with `data/` (`--check` selects another directory) and
+lists the result in the summary. On build `20261106-202612031342` all
+decrypted sections, `got_map.json`, `objc_names.json`, `wb_unwrapped_keys.txt`,
+`wb_keys.json` and `wb_input_matrix_M.txt` are identical to the committed
+files. `strings.tsv` differs in two ways: the function column carries the
+current function names (the committed file was exported from the IDB before
+most functions were named), and the call site `0x32cd4`, a `CSEL` between two
+pool blobs that the IDB export left unresolved, is decrypted. With the IDB
+export as input (`static_decrypt.py --sites data/maps/strsites.json`) the
+committed file is reproduced byte for byte.
+
+## Porting to another build
+
+```bash
+python3 tools/locate/locate.py <ios_runtime> -o work/build/<sha256>.json
+python3 tools/locate/selftest.py <ios_runtime>          # checks below
+```
+
+The locator never uses an address of a known build. Every value is derived
+from an anchor that survives recompilation, control-flow flattening and
+constant encoding, and is accepted only after a check:
+
+| Value | Anchor | Check |
+|---|---|---|
+| sections, GOT, constructors, binds, rebases | Mach-O load commands, `__mod_init_func`, dyld opcodes; sections looked up by the name hash `h*31+c` | |
+| virtual sections, CTR nonce | table at the start of `__DATA0,__content0`, nonce at `+4` | |
+| function starts | BL targets, rebased code pointers, address-taken code after a terminator or at a prologue | |
+| `hook_malloc`, `hook_read`, `hook_pread`, `hook_mmap` | `__interpose` replacement whose original slot dyld binds to the symbol | |
+| `dp_bootstrap_lazy_init`, `g_bootstrap_done` | only internal BL target and the byte global tested in `hook_malloc` | |
+| exclusive-monitor probe | `LDAXR`, `STR`, `STLXR` on one base register inside the bootstrap; the hook goes on the next instruction and sets the `STLXR` status register | unique match |
+| HKDF salt, info bytes | `x1` of BL calls into `__DATA,__data`; info byte brute force | `__content10` / `__content9` GCM tags authenticate |
+| import table, runtime GOT map | decrypted `__content10` records | emulated binder writes the same 247 slots |
+| `dp_string_decrypt`, key table, call sites | function called most often with `x0` in the `__content2` pool; pool address taken inside it; `x0` at each BL (ADRP/ADD, MOV, CSEL tracking) | |
+| WB-1, table pointer | BL target with `__data` inputs that loads a qword global | its output decrypts the `__content7` hex names to identifiers |
+| white-box inputs | `x1` of the WB-1 call sites | ObjC key: names decrypt; config key: `__content11` parses as TLV with a zero counter tail; pool key: string sites decrypt to text; Dart snapshot: WB-1 caller whose address a constructor takes |
+| WB-2, JWE blob | largest function, called with a `__data` blob in `x0`; length to the next referenced `__data` item | KWP round trips in `wb_extract.py` |
+| bundle HMAC info byte | info byte brute force | own `__text` HMAC is an entry of config tag `0x23` |
+| `dp_decrypt_section` | emulated bootstrap at a non-zero slide: callee entered with `x1` = `__content10+4`, `x2` = `__content10+16` | |
+| `dp_load_runtime_config`, `dp_parse_config_tlv`, `g_runtime_config` | sole user of the config input; its callee that receives a `__DATA` address in `x2` | |
+| ObjC methods (`-[Class sel]`) | class and category method lists, names decrypted from `__content7/8` | |
+| other named functions and globals | fingerprints against `data/build/<id>.sigs.json` | mutual best match with a score gap |
+
+Fingerprints (`tools/locate/sigs.py`) describe a function by the plaintext
+strings it decrypts, the selectors and imports it uses, calls into
+structurally located functions, its raw `SVC` count, and the matched
+identities of its callees and callers. Matching iterates a mutual-best
+weighted Jaccard score with call-graph propagation. A global is matched by
+the set of matched functions that reference its address, with the rank
+among each function's data references as a tie-break.
+
+```mermaid
+flowchart LR
+    M["Mach-O structure"] --> S["AArch64 scan<br/>functions, BL args, ADRP refs"]
+    S --> K["salt + info bytes<br/>(GCM tag check)"]
+    K --> W["white-box routine + inputs<br/>(name / TLV / string checks)"]
+    W --> D["strings, ObjC names, config"]
+    D --> F["fingerprints<br/>named functions and globals"]
+    S --> E["bootstrap emulation<br/>section decryptor, GOT map"]
+    F --> J[("build json")]
+    E --> J
+```
+
+`selftest.py` checks four properties on a binary:
+
+| Check | Result on build `20261106-202612031342` |
+|---|---|
+| output identical for emulation slides `0x100000000` and `0x2340000000` | identical |
+| no integer literal in `tools/locate/*.py` equals a located address | none |
+| located names and string sites equal the committed build file | 309/309 names, 384/384 sites |
+| fingerprint matching with 0 / 20 / 40 / 60 % of tokens and call edges removed | precision 1.000 / 0.992 / 0.996 / 0.945, recall 0.993 / 0.895 / 0.819 / 0.560 |
+
+Two of the 277 reference names are not matched even without degradation
+(`rasp_memsig_match_ldr_literal_br_trampoline`,
+`rasp_memsig_match_nzcv_save_restore_thunk`: tiny leaf functions without
+strings, imports or unique neighbours). Tools look names up through
+`dpbuild`; a name that the locator could not carry over raises a `KeyError`
+that names the missing symbol, and the bench skips detectors that are not
+located.
+
+Limits:
+
+* The white-box table layout (`wb_extract.py` round offsets) and the
+  runtime-config field offsets are those of this protector version.
+* The IDB patch log (`data/idb/patches.json`) and the `patched=True` mode of
+  `emu/lite_emu.py` only apply to the analysed build.
+* A new build needs a decrypted (`cryptid 0`) binary like the analysed one.
 
 ## Notes
 
